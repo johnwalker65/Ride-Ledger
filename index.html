@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D5E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chia tiền tour">
+<title>Chia tiền tour</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean:#0F3D5E; --lagoon:#1C7C8C; --mango:#FFB627; --paper:#FFFFFF;
+    --mist:#E8F1F4; --line:#D3E1E7; --ink:#0A2233; --muted:#5D7686;
+    --red:#C8402F; --green:#1E8A5A;
+    --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;background:var(--mist);color:var(--ink);line-height:1.5;overscroll-behavior-y:none}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+
+  .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:5;background:var(--ocean);color:#fff;padding:calc(14px + var(--safe-t)) 18px 16px}
+  .trip-btn{display:flex;align-items:center;gap:8px;background:none;border:none;color:#fff;padding:0;text-align:left;max-width:100%}
+  .trip-btn h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trip-btn svg{flex:0 0 auto;opacity:.8}
+  .trip-sub{margin:2px 0 0;font-size:14px;opacity:.75}
+
+  main{flex:1;padding:16px 16px calc(96px + var(--safe-b))}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* Expense list */
+  .day{font-size:13px;font-weight:700;color:var(--muted);margin:18px 4px 8px}
+  .day:first-child{margin-top:4px}
+  .list{background:var(--paper);border-radius:14px;overflow:hidden}
+  .item{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:none;border-bottom:1px solid var(--mist);text-align:left}
+  .item:last-child{border-bottom:none}
+  .item:active{background:var(--mist)}
+  .cat-dot{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--mist)}
+  .item-main{flex:1;min-width:0}
+  .item-title{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .empty{text-align:center;padding:48px 24px;color:var(--muted)}
+  .empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+  .empty button{margin-top:16px}
+
+  /* Buttons */
+  .btn{border:none;border-radius:12px;padding:14px 18px;font-weight:700;background:var(--ocean);color:#fff;min-height:48px}
+  .btn.block{width:100%}
+  .btn.ghost{background:var(--paper);color:var(--ocean);border:1.5px solid var(--ocean)}
+  .btn.danger{background:none;color:var(--red);border:1.5px solid #ecc4be}
+  .btn.mango{background:var(--mango);color:var(--ink)}
+  .fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(84px + var(--safe-b));z-index:6;width:60px;height:60px;border-radius:20px;border:none;background:var(--mango);color:var(--ink);font-size:32px;font-weight:500;line-height:1;box-shadow:0 6px 16px rgba(15,61,94,.28)}
+  .fab[hidden]{display:none}
+
+  /* Bottom nav */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+  nav.tabs .inner{max-width:560px;margin:0 auto;display:flex}
+  nav.tabs button{flex:1;background:none;border:none;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--muted)}
+  nav.tabs button svg{width:24px;height:24px}
+  nav.tabs button[aria-current="page"]{color:var(--ocean);font-weight:700}
+
+  /* Cards & forms */
+  .card{background:var(--paper);border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:17px;margin:0 0 12px}
+  .field{margin-bottom:14px}
+  .field > label,.field-label{display:block;font-size:13px;font-weight:500;color:#3b5566;margin-bottom:6px}
+  .input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+  .input:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 3px rgba(255,182,39,.55)}
+  .amount-input{font-size:28px;font-weight:800;letter-spacing:-.02em;padding:10px 14px}
+  .preview{font-size:13px;color:var(--lagoon);margin-top:4px;min-height:20px}
+  .row{display:flex;gap:10px}
+  .row > .grow{flex:1}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{position:relative}
+  .pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .pill span{display:inline-flex;align-items:center;gap:4px;padding:9px 14px;border-radius:999px;background:var(--mist);border:1.5px solid transparent;font-weight:500;font-size:15px;min-height:40px}
+  .pill input:checked + span{background:var(--ocean);color:#fff}
+  .pill input:focus-visible + span{outline:3px solid var(--mango);outline-offset:2px}
+  .link-btn{background:none;border:none;color:var(--lagoon);font-weight:700;font-size:13px;padding:0 0 0 8px}
+
+  .member{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--mist)}
+  .member:last-child{border-bottom:none}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--mist);color:var(--ocean);display:grid;place-items:center;font-weight:800;margin-right:12px;flex:0 0 auto}
+  .member .who{display:flex;align-items:center;min-width:0}
+  .icon-btn{background:none;border:none;color:var(--muted);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+  .icon-btn:active{background:var(--mist)}
+
+  /* Receipt: the one memorable element */
+  .receipt{background:var(--paper);padding:22px 18px 30px;margin-bottom:14px;border-radius:14px 14px 0 0;
+    -webkit-mask:radial-gradient(circle 8px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x;
+            mask:radial-gradient(circle 8px at 50% 100%,#0000 98%,#000) 50% 100%/22px 100% repeat-x}
+  .receipt .per{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--ocean);line-height:1.1;font-variant-numeric:tabular-nums}
+  .receipt .per small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+  .line:last-child{border-bottom:none}
+  .muted{color:var(--muted);font-size:14px}
+  .person{padding:10px 0;border-bottom:1px solid var(--mist)}
+  .person:last-child{border-bottom:none}
+  .person-top{display:flex;justify-content:space-between;font-weight:700}
+  .person-sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pos{color:var(--green)} .neg{color:var(--red)}
+  .transfer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--mist);border-radius:12px;margin-bottom:8px}
+  .transfer b{color:var(--ocean)}
+  .transfer .amt{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ok{background:#e3f4ea;color:var(--green);padding:12px 14px;border-radius:12px;font-weight:500}
+
+  /* Bottom sheet */
+  dialog.sheet{border:none;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:20px 20px 0 0;background:var(--paper);color:var(--ink)}
+  dialog.sheet::backdrop{background:rgba(10,34,51,.45)}
+  dialog.sheet[open]{animation:up .22s ease-out}
+  @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+  .sheet-head{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--mist);z-index:1}
+  .sheet-head h2{margin:0;font-size:18px}
+  .sheet-body{padding:16px 16px calc(20px + var(--safe-b));overflow:auto}
+  .trip-opt{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;text-align:left}
+  .trip-opt[aria-current="true"]{border-color:var(--ocean);background:var(--mist)}
+  .trip-opt .muted{font-size:13px}
+  .stack > * + *{margin-top:10px}
+  .hint{font-size:13px;color:var(--muted)}
+
+  .toast{position:fixed;left:50%;bottom:calc(150px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:100;max-width:90vw;text-align:center;font-size:14px}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="trip-btn" id="tripBtn" aria-haspopup="dialog">
+      <h1 id="tripTitle">Chuyến đi</h1>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <p class="trip-sub" id="tripSub"></p>
+  </header>
+
+  <main>
+    <section class="view active" id="view-expenses" aria-label="Khoản chi"></section>
+    <section class="view" id="view-members" aria-label="Thành viên">
+      <div class="card">
+        <h2>Thêm người đi chung</h2>
+        <form id="memberForm" class="row">
+          <input class="input grow" id="memberName" placeholder="Tên, ví dụ: Tuấn" autocomplete="off" enterkeyhint="done" aria-label="Tên thành viên">
+          <button class="btn" type="submit">Thêm</button>
+        </form>
+      </div>
+      <div class="card" id="memberList"></div>
+    </section>
+    <section class="view" id="view-summary" aria-label="Tổng kết"></section>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Thêm khoản chi">+</button>
+
+  <nav class="tabs" aria-label="Chuyển màn hình">
+    <div class="inner">
+      <button data-tab="expenses" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Khoản chi</button>
+      <button data-tab="members">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Thành viên</button>
+      <button data-tab="summary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Chia tiền</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Expense sheet -->
+<dialog class="sheet" id="expSheet" aria-labelledby="expSheetTitle">
+  <form id="expForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="expSheetTitle">Thêm khoản chi</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="expAmount">Số tiền</label>
+        <input class="input amount-input" id="expAmount" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next">
+        <div class="preview" id="amountPreview">Gõ tắt được: 150k, 1.5tr</div>
+      </div>
+      <div class="field">
+        <label for="expDesc">Chi cho việc gì</label>
+        <input class="input" id="expDesc" placeholder="Ví dụ: Homestay 2 đêm" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="field">
+        <span class="field-label">Loại</span>
+        <div class="pills" id="catPills" role="radiogroup" aria-label="Loại chi"></div>
+      </div>
+      <div class="field">
+        <span class="field-label">Ai trả</span>
+        <div class="pills" id="payerPills" role="radiogroup" aria-label="Ai trả"></div>
+      </div>
+      <div class="field">
+        <span class="field-label">Chia cho ai <button type="button" class="link-btn" id="toggleAll">Chọn / bỏ tất cả</button></span>
+        <div class="pills" id="splitPills" aria-label="Chia cho ai"></div>
+      </div>
+      <div class="field">
+        <label for="expDate">Ngày</label>
+        <input class="input" type="date" id="expDate">
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit" id="expSave">Lưu khoản chi</button>
+        <button class="btn danger block" type="button" id="expDelete" hidden>Xoá khoản này</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Trip sheet -->
+<dialog class="sheet" id="tripSheet" aria-labelledby="tripSheetTitle">
+  <div class="sheet-head">
+    <h2 id="tripSheetTitle">Các chuyến đi</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div id="tripList"></div>
+    <form id="newTripForm" class="row" style="margin:6px 0 20px">
+      <input class="input grow" id="newTripName" placeholder="Tên chuyến mới" autocomplete="off" aria-label="Tên chuyến mới">
+      <button class="btn" type="submit">Tạo</button>
+    </form>
+
+    <div class="field">
+      <label for="renameTrip">Đổi tên chuyến đang mở</label>
+      <input class="input" id="renameTrip" autocomplete="off">
+    </div>
+
+    <div class="stack">
+      <button class="btn mango block" id="installBtn" hidden>Cài app lên màn hình chính</button>
+      <p class="hint" id="iosHint" hidden>Trên iPhone: bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính" để cài app.</p>
+      <button class="btn ghost block" id="exportBtn">Xuất file chuyến này</button>
+      <button class="btn ghost block" id="importBtn">Nhập file chuyến đi</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="btn danger block" id="deleteTripBtn">Xoá chuyến này</button>
+      <p class="hint">Dữ liệu lưu ngay trên máy này. Muốn gửi cho bạn bè, dùng "Xuất file" rồi họ "Nhập file".</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEY = 'chia-tien-tour-v2';
+const CATS = [
+  {name:'Di chuyển', icon:'🚌'}, {name:'Ở', icon:'🏠'}, {name:'Ăn uống', icon:'🍜'},
+  {name:'Vé tham quan', icon:'🎟️'}, {name:'Vui chơi', icon:'🎉'}, {name:'Khác', icon:'🧾'}
+];
+const catIcon = n => (CATS.find(c => c.name === n) || CATS[5]).icon;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const newTrip = name => ({id: uid(), name, members: [], expenses: [], created: Date.now()});
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.trips && s.trips.length) return s; } catch {}
+  let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
+  const t = newTrip(old?.trip || 'Chuyến đi đầu tiên');
+  if (old) { t.members = old.members || []; t.expenses = old.expenses || []; }
+  return {currentId: t.id, trips: [t]};
+}
+let state = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const trip = () => state.trips.find(t => t.id === state.currentId) || state.trips[0];
+const nameOf = id => (trip().members.find(m => m.id === id) || {name: '(đã xoá)'}).name;
+
+function parseAmount(raw) {
+  let s = raw.trim().toLowerCase().replace(/\s|đ|vnd/g, '');
+  if (!s) return NaN;
+  let mult = 1;
+  if (/(tr|triệu|m)$/.test(s)) { mult = 1e6; s = s.replace(/(tr|triệu|m)$/, ''); }
+  else if (/(k|nghìn|ngàn|ng)$/.test(s)) { mult = 1e3; s = s.replace(/(k|nghìn|ngàn|ng)$/, ''); }
+  s = mult > 1 ? s.replace(',', '.') : s.replace(/[.,]/g, '');
+  if (!/^\d*\.?\d+$/.test(s)) return NaN;
+  const n = parseFloat(s) * mult;
+  return n > 0 ? Math.round(n) : NaN;
+}
+
+function compute(t) {
+  const bal = {}; t.members.forEach(m => bal[m.id] = {paid: 0, share: 0});
+  let total = 0; const cats = {};
+  t.expenses.forEach(e => {
+    const people = e.split.filter(id => bal[id]);
+    if (!people.length) return;
+    total += e.amount; cats[e.cat] = (cats[e.cat] || 0) + e.amount;
+    if (bal[e.payer]) bal[e.payer].paid += e.amount;
+    people.forEach(id => bal[id].share += e.amount / people.length);
+  });
+  return {bal, total, cats};
+}
+
+function settle(bal) {
+  const debt = [], cred = [];
+  Object.entries(bal).forEach(([id, b]) => {
+    const net = b.paid - b.share;
+    if (net < -0.5) debt.push({id, v: -net}); else if (net > 0.5) cred.push({id, v: net});
+  });
+  debt.sort((a, b) => b.v - a.v); cred.sort((a, b) => b.v - a.v);
+  const out = []; let i = 0, j = 0;
+  while (i < debt.length && j < cred.length) {
+    const x = Math.min(debt[i].v, cred[j].v);
+    if (x >= 1) out.push({from: debt[i].id, to: cred[j].id, amount: x});
+    debt[i].v -= x; cred[j].v -= x;
+    if (debt[i].v < 0.5) i++;
+    if (cred[j].v < 0.5) j++;
+  }
+  return out;
+}
+
+const dayLabel = d => {
+  if (!d) return 'Không ghi ngày';
+  if (d === today()) return 'Hôm nay';
+  const [y, m, dd] = d.split('-');
+  const wd = ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(+y, m - 1, +dd).getDay()];
+  return `${wd}, ${+dd}/${+m}/${y}`;
+};
+
+/* ---------- Render ---------- */
+function render() {
+  const t = trip(); const {bal, total, cats} = compute(t); const n = t.members.length;
+  $('tripTitle').textContent = t.name;
+  $('tripSub').textContent = `${n} người, tổng ${fmt(total)}` + (n ? `, mỗi người ${fmt(total / n)}` : '');
+
+  // Expenses
+  const ev = $('view-expenses');
+  if (!t.expenses.length) {
+    ev.innerHTML = n
+      ? `<div class="empty"><strong>Chưa có khoản chi nào</strong>Bấm nút + để ghi khoản đầu tiên.</div>`
+      : `<div class="empty"><strong>Bắt đầu bằng việc thêm người đi chung</strong>Có danh sách thành viên rồi mới chia tiền được.<br><button class="btn" data-goto="members">Thêm thành viên</button></div>`;
+  } else {
+    const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.ts - a.ts);
+    const groups = {};
+    sorted.forEach(e => (groups[e.date || ''] ||= []).push(e));
+    ev.innerHTML = Object.entries(groups).map(([d, list]) => {
+      const sum = list.reduce((s, e) => s + e.amount, 0);
+      return `<div class="day">${dayLabel(d)}, ${fmt(sum)}</div><div class="list">${list.map(e => {
+        const all = e.split.length === n;
+        return `<button class="item" data-edit="${e.id}">
+          <span class="cat-dot" aria-hidden="true">${catIcon(e.cat)}</span>
+          <span class="item-main"><span class="item-title">${esc(e.desc)}</span>
+          <span class="item-sub">${esc(nameOf(e.payer))} trả, ${all ? 'chia cả nhóm' : 'chia ' + e.split.length + ' người'}</span></span>
+          <span class="item-amt">${fmt(e.amount)}</span></button>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+
+  // Members
+  $('memberList').innerHTML = n ? `<h2>${n} người</h2>` + t.members.map(m => `
+    <div class="member"><span class="who"><span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>${esc(m.name)}</span>
+    <button class="icon-btn" data-del-member="${m.id}" aria-label="Xoá ${esc(m.name)}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
+    : `<div class="muted">Chưa có ai. Thêm tên từng người ở ô phía trên.</div>`;
+
+  // Summary
+  const tr = settle(bal);
+  $('view-summary').innerHTML = `
+    <div class="receipt">
+      <div class="muted">Bình quân mỗi người</div>
+      <div class="per">${n ? fmt(total / n) : '0đ'} <small>/ người</small></div>
+      <div class="muted" style="margin-bottom:12px">Tổng chuyến ${fmt(total)} cho ${n} người</div>
+      ${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="line"><span>${catIcon(c)} ${esc(c)}</span><span>${fmt(v)}</span></div>`).join('')}
+    </div>
+    <div class="card"><h2>Ai chuyển cho ai</h2>
+      ${!t.expenses.length ? '<div class="muted">Có khoản chi thì danh sách chuyển tiền sẽ hiện ở đây.</div>'
+        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from))}</b> chuyển cho <b>${esc(nameOf(x.to))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
+        : '<div class="ok">Mọi người đã trả đều nhau, không ai nợ ai.</div>'}
+      ${t.expenses.length ? '<button class="btn block" id="shareBtn" style="margin-top:8px">Gửi kết quả cho nhóm</button>' : ''}
+    </div>
+    ${n ? `<div class="card"><h2>Từng người</h2>${t.members.map(m => { const b = bal[m.id], d = b.paid - b.share;
+      return `<div class="person"><div class="person-top"><span>${esc(m.name)}</span>
+        <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : ''}">${d > 0.5 ? 'nhận lại ' + fmt(d) : d < -0.5 ? 'còn nợ ' + fmt(-d) : 'đủ rồi'}</span></div>
+        <div class="person-sub">Đã trả ${fmt(b.paid)}, phần phải chịu ${fmt(b.share)}</div></div>`; }).join('')}</div>` : ''}`;
+
+  save();
+}
+
+/* ---------- Tabs ---------- */
+let currentTab = 'expenses';
+function go(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+  document.querySelectorAll('nav.tabs button').forEach(b => {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  $('fab').hidden = tab !== 'expenses';
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2000); }
+
+/* ---------- Members ---------- */
+$('memberForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = trip(), name = $('memberName').value.trim();
+  if (!name) return;
+  if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('Tên này đã có trong nhóm'); return; }
+  t.members.push({id: uid(), name});
+  $('memberName').value = ''; render(); $('memberName').focus();
+});
+
+/* ---------- Expense sheet ---------- */
+let editingId = null;
+function pill(type, name, value, label, checked) {
+  return `<label class="pill"><input type="${type}" name="${name}" value="${value}" ${checked ? 'checked' : ''}><span>${label}</span></label>`;
+}
+function openExpense(id) {
+  const t = trip();
+  if (!t.members.length) { toast('Thêm thành viên trước đã'); go('members'); $('memberName').focus(); return; }
+  const e = id ? t.expenses.find(x => x.id === id) : null;
+  editingId = e ? e.id : null;
+  const lastPayer = localStorage.getItem(KEY + ':lastPayer');
+  const payer = e ? e.payer : (t.members.some(m => m.id === lastPayer) ? lastPayer : t.members[0].id);
+  const split = new Set(e ? e.split : t.members.map(m => m.id));
+  $('expSheetTitle').textContent = e ? 'Sửa khoản chi' : 'Thêm khoản chi';
+  $('expSave').textContent = e ? 'Lưu thay đổi' : 'Lưu khoản chi';
+  $('expDelete').hidden = !e;
+  $('expAmount').value = e ? e.amount.toLocaleString('vi-VN') : '';
+  $('expDesc').value = e ? e.desc : '';
+  $('expDate').value = e ? (e.date || '') : today();
+  $('catPills').innerHTML = CATS.map(c => pill('radio', 'cat', c.name, `${c.icon} ${c.name}`, (e ? e.cat : 'Ăn uống') === c.name)).join('');
+  $('payerPills').innerHTML = t.members.map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
+  $('splitPills').innerHTML = t.members.map(m => pill('checkbox', 'split', m.id, esc(m.name), split.has(m.id))).join('');
+  updatePreview();
+  $('expSheet').showModal();
+  if (!e) setTimeout(() => $('expAmount').focus(), 50);
+}
+function updatePreview() {
+  const v = $('expAmount').value, n = parseAmount(v);
+  $('amountPreview').textContent = !v ? 'Gõ tắt được: 150k, 1.5tr' : n ? '= ' + fmt(n) : 'Số tiền chưa đúng';
+}
+$('expAmount').addEventListener('input', updatePreview);
+$('fab').addEventListener('click', () => openExpense());
+$('toggleAll').addEventListener('click', () => {
+  const boxes = [...document.querySelectorAll('#splitPills input')];
+  const allOn = boxes.every(b => b.checked); boxes.forEach(b => b.checked = !allOn);
+});
+$('expForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = trip();
+  const amount = parseAmount($('expAmount').value);
+  const cat = document.querySelector('#catPills input:checked')?.value || 'Khác';
+  const payer = document.querySelector('#payerPills input:checked')?.value;
+  const split = [...document.querySelectorAll('#splitPills input:checked')].map(i => i.value);
+  if (!amount) { toast('Nhập số tiền, ví dụ 250000 hoặc 250k'); $('expAmount').focus(); return; }
+  if (!payer) { toast('Chọn người trả'); return; }
+  if (!split.length) { toast('Chọn ít nhất 1 người để chia'); return; }
+  const data = {desc: $('expDesc').value.trim() || cat, amount, payer, cat, split, date: $('expDate').value};
+  if (editingId) Object.assign(t.expenses.find(x => x.id === editingId), data);
+  else t.expenses.push({id: uid(), ts: Date.now(), ...data});
+  localStorage.setItem(KEY + ':lastPayer', payer);
+  $('expSheet').close(); render(); toast(editingId ? 'Đã lưu thay đổi' : 'Đã lưu khoản chi');
+});
+$('expDelete').addEventListener('click', () => {
+  if (!confirm('Xoá khoản chi này?')) return;
+  const t = trip(); t.expenses = t.expenses.filter(x => x.id !== editingId);
+  $('expSheet').close(); render(); toast('Đã xoá khoản chi');
+});
+
+/* ---------- Global clicks ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-edit],[data-del-member],[data-goto],[data-close],[data-trip],#shareBtn');
+  if (!el) return;
+  if (el.dataset.edit) openExpense(el.dataset.edit);
+  else if (el.dataset.goto) go(el.dataset.goto);
+  else if ('close' in el.dataset) el.closest('dialog').close();
+  else if (el.dataset.trip) { state.currentId = el.dataset.trip; $('tripSheet').close(); render(); go('expenses'); }
+  else if (el.id === 'shareBtn') shareResult();
+  else if (el.dataset.delMember) {
+    const t = trip(), m = el.dataset.delMember;
+    const used = t.expenses.some(ex => ex.payer === m || ex.split.includes(m));
+    if (!confirm(used ? `${nameOf(m)} đã có trong các khoản chi. Xoá người này sẽ xoá luôn khoản họ trả và chia lại phần còn lại. Tiếp tục?` : `Xoá ${nameOf(m)}?`)) return;
+    t.expenses = t.expenses.filter(ex => ex.payer !== m).map(ex => ({...ex, split: ex.split.filter(id => id !== m)})).filter(ex => ex.split.length);
+    t.members = t.members.filter(x => x.id !== m); render();
+  }
+});
+// tap on backdrop closes sheet
+document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+/* ---------- Share ---------- */
+function resultText() {
+  const t = trip(), {bal, total} = compute(t), n = t.members.length;
+  let s = `🧳 ${t.name}\nTổng: ${fmt(total)} | ${n} người | Bình quân: ${fmt(n ? total / n : 0)}/người\n\n`;
+  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (${nameOf(e.payer)} trả)\n`);
+  const tr = settle(bal);
+  s += `\n💸 Chuyển tiền:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from)} → ${nameOf(x.to)}: ${fmt(x.amount)}`).join('\n') : 'Không ai nợ ai.');
+  return s;
+}
+async function shareResult() {
+  const text = resultText();
+  if (navigator.share) { try { await navigator.share({text}); return; } catch (err) { if (err.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text); toast('Đã sao chép, dán vào Zalo/Messenger là xong'); }
+  catch { prompt('Sao chép nội dung này:', text); }
+}
+
+/* ---------- Trips ---------- */
+function openTrips() {
+  const t = trip();
+  $('tripList').innerHTML = [...state.trips].sort((a, b) => b.created - a.created).map(x => {
+    const {total} = compute(x);
+    return `<button class="trip-opt" data-trip="${x.id}" aria-current="${x.id === t.id}">
+      <span><strong>${esc(x.name)}</strong><br><span class="muted">${x.members.length} người, ${x.expenses.length} khoản</span></span>
+      <span style="font-weight:700">${fmt(total)}</span></button>`;
+  }).join('');
+  $('renameTrip').value = t.name;
+  $('tripSheet').showModal();
+}
+$('tripBtn').addEventListener('click', openTrips);
+$('renameTrip').addEventListener('input', e => { trip().name = e.target.value || 'Chuyến đi'; render(); });
+$('newTripForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('newTripName').value.trim() || 'Chuyến đi mới';
+  const t = newTrip(name);
+  const cur = trip(); // offer to reuse members
+  if (cur.members.length && confirm(`Dùng lại ${cur.members.length} thành viên của "${cur.name}"?`))
+    t.members = cur.members.map(m => ({id: uid(), name: m.name}));
+  state.trips.push(t); state.currentId = t.id;
+  $('newTripName').value = ''; $('tripSheet').close(); render();
+  go(t.members.length ? 'expenses' : 'members'); toast(`Đã tạo "${name}"`);
+});
+$('deleteTripBtn').addEventListener('click', () => {
+  const t = trip();
+  if (!confirm(`Xoá chuyến "${t.name}" cùng toàn bộ khoản chi?`)) return;
+  state.trips = state.trips.filter(x => x.id !== t.id);
+  if (!state.trips.length) state.trips.push(newTrip('Chuyến đi mới'));
+  state.currentId = state.trips[0].id;
+  $('tripSheet').close(); render(); go('expenses'); toast('Đã xoá chuyến đi');
+});
+
+$('exportBtn').addEventListener('click', async () => {
+  const t = trip();
+  const json = JSON.stringify({app: 'chia-tien-tour', version: 2, trip: t}, null, 2);
+  const fname = t.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^\w]+/g, '-').toLowerCase() + '.json';
+  const file = new File([json], fname, {type: 'application/json'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file], title: t.name}); return; } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Đã lưu file ' + fname);
+});
+$('importBtn').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const src = data.trip || data;
+    if (!Array.isArray(src.members) || !Array.isArray(src.expenses)) throw 0;
+    const t = {...newTrip(src.name || src.trip || 'Chuyến đi nhập'), members: src.members, expenses: src.expenses};
+    state.trips.push(t); state.currentId = t.id;
+    $('tripSheet').close(); render(); go('expenses'); toast(`Đã nhập "${t.name}"`);
+  } catch { toast('File không đúng định dạng của app này'); }
+});
+
+/* ---------- Install (PWA) ---------- */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
+$('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true;
+});
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+
+render(); go('expenses');
+</script>
+</body>
+</html>
