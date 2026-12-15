@@ -367,6 +367,11 @@
     background:var(--soft);color:var(--ink);font-size:16px;
   }
   .input::placeholder{color:#A39C86}
+  /* date fields: iOS/Android render them centred and shorter than text inputs, so normalise */
+  input.input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;line-height:1.25;text-align:left;text-align-last:left}
+  input.input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.25em;margin:0}
+  input.input[type="date"]::-webkit-datetime-edit{padding:0}
+  input.input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 8px;opacity:.7}
   .input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(232,89,12,.12)}
   .amount-input{
     font-family:"Barlow Condensed",sans-serif;
