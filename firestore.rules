@@ -62,6 +62,17 @@ service cloud.firestore {
       return tripOwner(tripId) == '' || isEditor(tripId);
     }
 
+    // Owner recovery. The owner keeps a secret key (stored in recovery/current, readable by nobody).
+    // A new device writes the key it was given to takeovers/{its uid} in the same batch that sets
+    // itself as owner; the rules compare both keys without ever exposing them.
+    function recoveryProven(tripId) {
+      let claim = /databases/$(database)/documents/trips/$(tripId)/takeovers/$(request.auth.uid);
+      let stored = /databases/$(database)/documents/trips/$(tripId)/recovery/current;
+      return existsAfter(claim)
+        && exists(stored)
+        && get(stored).data.key == getAfter(claim).data.key;
+    }
+
     // Strict schema validator for /trips/{tripId} (invoked on both create and update).
     function isValidTrip(data) {
       return data.keys().hasAll(['name', 'created'])
@@ -241,7 +252,8 @@ service cloud.firestore {
       allow update: if validTripId(tripId)
         && isValidTrip(request.resource.data)
         && (request.resource.data.get('ownerUid', '') == resource.data.get('ownerUid', '')
-          || (resource.data.get('ownerUid', '') == '' && signedIn() && request.resource.data.ownerUid == request.auth.uid))
+          || (resource.data.get('ownerUid', '') == '' && signedIn() && request.resource.data.ownerUid == request.auth.uid)
+          || (signedIn() && request.resource.data.ownerUid == request.auth.uid && recoveryProven(tripId)))
         && (request.resource.data.get('startDate', '') == resource.data.get('startDate', '')
           || canEditRoute(tripId));
       allow delete: if validTripId(tripId)
@@ -263,6 +275,29 @@ service cloud.firestore {
         allow delete: if validTripId(tripId)
           && signedIn()
           && (request.auth.uid == uid || isOwner(tripId));
+      }
+
+      // Write-only secrets: no client can ever read them, only the rules do.
+      match /recovery/{docId} {
+        allow read: if false;
+        allow create, update: if validTripId(tripId)
+          && docId == 'current'
+          && isOwner(tripId)
+          && request.resource.data.keys().hasOnly(['key'])
+          && request.resource.data.key is string
+          && request.resource.data.key.matches('^[A-Z2-9]{16}$');
+        allow delete: if false;
+      }
+
+      match /takeovers/{uid} {
+        allow read: if false;
+        allow create, update: if validTripId(tripId)
+          && signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['key'])
+          && request.resource.data.key is string
+          && request.resource.data.key.size() == 16;
+        allow delete: if signedIn() && request.auth.uid == uid;
       }
 
       match /days/{dayId} {

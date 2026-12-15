@@ -675,6 +675,9 @@
   .rail .stop-row.adhoc{background:linear-gradient(90deg,#FFF1E2,var(--card) 70%);box-shadow:inset 3px 0 0 var(--brand)}
   .time-tag{background:var(--cockpit);color:#fff}
   .map-btn{background:#E6F2EE;color:var(--forest)}
+  .rk-box{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;letter-spacing:.08em;text-align:center;background:var(--soft);border:2px dashed var(--brand);border-radius:14px;padding:10px;user-select:all;word-break:break-all}
+  .rk-recover{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}
+  .rk-recover summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -1030,6 +1033,22 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Owner recovery key": "Mã khôi phục quyền chủ",
+"Save this key somewhere safe. If you lose this phone or clear its data, enter the key on another device to get ownership back.": "Hãy lưu mã này ở nơi an toàn. Nếu mất điện thoại hoặc xoá dữ liệu trình duyệt, nhập mã này ở máy khác để lấy lại quyền chủ.",
+"Copy key": "Sao chép mã",
+"Make a new key": "Tạo mã mới",
+"No recovery key on this device. Create one so you can get ownership back if you lose this phone.": "Máy này chưa có mã khôi phục. Hãy tạo một mã để lấy lại quyền chủ nếu mất điện thoại.",
+"Create recovery key": "Tạo mã khôi phục",
+"I am the owner (use recovery key)": "Tôi là chủ hành trình (dùng mã khôi phục)",
+"Restore": "Khôi phục",
+"The old recovery key stops working. Make a new one?": "Mã khôi phục cũ sẽ không còn dùng được. Tạo mã mới?",
+"Recovery key created. Save it somewhere safe.": "Đã tạo mã khôi phục. Hãy lưu ở nơi an toàn.",
+"Could not create the recovery key": "Không tạo được mã khôi phục",
+"The recovery key has 16 letters and digits": "Mã khôi phục gồm 16 chữ và số",
+"Wrong recovery key": "Mã khôi phục sai",
+"Ownership restored": "Đã lấy lại quyền chủ",
+"Recovery key copied": "Đã sao chép mã khôi phục",
+"Could not copy, select and copy it by hand": "Không sao chép được, hãy bôi đen và chép tay",
 "Next stop": "Điểm tiếp theo",
 "Route complete! All stops are done.": "Hoàn thành lộ trình! Đã qua hết các điểm dừng.",
 "{0}% done": "{0}% hoàn thành",
@@ -1947,6 +1966,11 @@ async function uploadFullTripToCloud(t, code) {
   t.ownerUid = fb.uid || '';
   t.access = [];
   batch.set(fb.doc(fb.db, 'trips', code), cleanTripDoc(t));
+  if (fb.uid) {
+    const rk = genRecoveryKey();
+    batch.set(fb.doc(fb.db, 'trips', code, 'recovery', 'current'), {key: rk});
+    try { localStorage.setItem(RK_PREFIX + code, rk); } catch {}
+  }
   (t.days || []).forEach(d => batch.set(fb.doc(fb.db, 'trips', code, 'days', String(d.day)), cleanDayDoc(d)));
   t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), cleanMemberDoc(m)); });
   t.expenses.forEach(e => { const ce = cleanExpenseDoc(e); if (ce.split.length) batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), ce); });
@@ -2662,7 +2686,7 @@ function toast(msg) { msg = L(msg); const t = $('toast'); t.textContent = msg; t
 
 /* ---------- Live Sync Sheet UI ---------- */
 function refreshSyncSheet() {
-  if ($('syncSheet').open) renderSyncSheet();
+  if ($('syncSheet').open && document.activeElement?.id !== 'recoverKey') renderSyncSheet();
 }
 function accessSectionHtml(t) {
   const me = myUid(), list = [...(t.access || [])].sort((x, y) => (x.created || 0) - (y.created || 0));
@@ -2678,13 +2702,17 @@ function accessSectionHtml(t) {
           ? `<button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Remove editing')}</button>`
           : `<button class="btn sm" data-access-ok="${esc(a.id)}">${L('Allow editing')}</button>`}</span></div>`).join('')
       : `<p class="hint">${L('People appear here after they open the trip and choose their name.')}</p>`;
+    const rk = getRk(t.code);
+    h += `<hr class="divider"><h3 class="sub-h">${L('Owner recovery key')}</h3>` + (rk
+      ? `<div class="rk-box" id="rkValue">${esc(fmtRk(rk))}</div><p class="hint">${L('Save this key somewhere safe. If you lose this phone or clear its data, enter the key on another device to get ownership back.')}</p><div class="row"><button class="btn sm ghost grow" id="rkCopyBtn">${L('Copy key')}</button><button class="btn sm ghost grow" id="rkNewBtn">${L('Make a new key')}</button></div>`
+      : `<p class="hint">${L('No recovery key on this device. Create one so you can get ownership back if you lose this phone.')}</p><button class="btn block" id="rkNewBtn">${L('Create recovery key')}</button>`);
     return h;
   }
   const mine = myAccess(t);
   if (mine?.status === 'editor') return h + `<p class="hint">✅ ${L('You can edit the route, My Maps and departure times.')}</p>`;
   h += `<p class="hint">🔒 ${L('View only. The owner decides who can edit the route.')}</p>`;
-  if (mine) return h + `<p class="hint">${L('You are registered as {0}.', esc(mine.name))}</p>`;
-  return h + `<button class="btn block" id="chooseNameBtn">${L('Choose my name')}</button>`;
+  h += mine ? `<p class="hint">${L('You are registered as {0}.', esc(mine.name))}</p>` : `<button class="btn block" id="chooseNameBtn">${L('Choose my name')}</button>`;
+  return h + `<details class="rk-recover"><summary>${L('I am the owner (use recovery key)')}</summary><div class="row" style="margin-top:8px"><input class="input grow" id="recoverKey" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters"><button class="btn" id="recoverBtn">${L('Restore')}</button></div></details>`;
 }
 
 function renderSyncSheet() {
@@ -2885,12 +2913,50 @@ function departMessage(t, day, start) {
 }
 
 /* ---------- Who may edit the route ---------- */
+/* Owner recovery: a secret key the owner keeps. A new device proves it by writing the key to a write-only doc;
+   the Firestore rules compare it with the stored key (nobody can read either doc) and then allow the ownerUid change. */
+const RK_PREFIX = 'ride-ledger-rk-';
+const getRk = code => { try { return localStorage.getItem(RK_PREFIX + code) || ''; } catch { return ''; } };
+const fmtRk = k => (k.match(/.{1,4}/g) || []).join('-');
+const genRecoveryKey = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, b => chars[b % chars.length]).join('');
+};
+async function setRecoveryKey(t, silent) {
+  if (!fb || !t.code || !isOwnerOf(t)) return '';
+  const key = genRecoveryKey();
+  try {
+    await fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'recovery', 'current'), {key});
+    try { localStorage.setItem(RK_PREFIX + t.code, key); } catch {}
+    if (!silent) toast('Recovery key created. Save it somewhere safe.');
+    renderSyncSheet();
+    return key;
+  } catch { toast('Could not create the recovery key'); return ''; }
+}
+async function recoverOwnership(t, raw) {
+  const key = String(raw || '').toUpperCase().replace(/[^A-Z2-9]/g, '');
+  const me = myUid();
+  if (!fb || !t.code || !me) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
+  if (key.length !== 16) { toast('The recovery key has 16 letters and digits'); return; }
+  const claim = fb.doc(fb.db, 'trips', t.code, 'takeovers', me);
+  const batch = fb.writeBatch(fb.db);
+  batch.set(claim, {key});
+  batch.set(fb.doc(fb.db, 'trips', t.code), {ownerUid: me}, {merge: true});
+  try { await batch.commit(); } catch { toast('Wrong recovery key'); return; }
+  try { await fb.deleteDoc(claim); } catch {}
+  t.ownerUid = me;
+  toast('Ownership restored');
+  await setRecoveryKey(t, true);
+}
 const accessRef = (t, uid) => fb.doc(fb.db, 'trips', t.code, 'access', uid);
 async function claimOwnership(t) {
   if (!fb || !t.code || !myUid()) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
   try {
     await fb.setDoc(fb.doc(fb.db, 'trips', t.code), {ownerUid: myUid()}, {merge: true});
     toast('You are now the owner of this trip');
+    t.ownerUid = myUid();
+    setRecoveryKey(t, true);
   } catch { toast('Could not claim ownership'); }
 }
 /* Every device that opens a shared trip tells the owner who it is (once), so the owner can grant editing by name. */
@@ -3251,7 +3317,7 @@ document.addEventListener('click', async e => {
     '[data-toggle-stop],[data-edit-stop],[data-toggle-gear],[data-cycle-gear],[data-del-gear],' +
     '[data-edit-member],[data-add-pillion],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
     '#shareBtn,#shareFullPlanBtn,#sharePlanBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn,' +
-    '[data-day-start],[data-access-ok],[data-access-del],[data-lineup-up],[data-lineup-down],#shareLineupBtn,#claimOwnerBtn,#chooseNameBtn,' +
+    '[data-day-start],[data-access-ok],[data-access-del],[data-lineup-up],[data-lineup-down],#shareLineupBtn,#claimOwnerBtn,#chooseNameBtn,#rkNewBtn,#rkCopyBtn,#recoverBtn,' +
     '#addFirstStopBtn,#adhocStopBtn,#openSyncBtn,#alertPermBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
   );
   if (!el) return;
@@ -3276,6 +3342,14 @@ document.addEventListener('click', async e => {
   else if (el.id === 'shareLineupBtn') shareText(lineupText(t));
   else if (el.id === 'claimOwnerBtn') claimOwnership(t);
   else if (el.id === 'chooseNameBtn') openWhoSheet();
+  else if (el.id === 'rkNewBtn') {
+    if (getRk(t.code) && !askOk(L('The old recovery key stops working. Make a new one?'))) return;
+    setRecoveryKey(t);
+  }
+  else if (el.id === 'rkCopyBtn') {
+    try { await navigator.clipboard.writeText(fmtRk(getRk(t.code))); toast('Recovery key copied'); } catch { toast('Could not copy, select and copy it by hand'); }
+  }
+  else if (el.id === 'recoverBtn') recoverOwnership(t, $('recoverKey')?.value);
   else if (el.dataset.accessOk) setAccessLevel(t, el.dataset.accessOk, true);
   else if (el.dataset.accessDel) setAccessLevel(t, el.dataset.accessDel, false);
   else if (el.dataset.toggleStop) {
