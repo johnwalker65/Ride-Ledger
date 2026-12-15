@@ -1,10 +1,10 @@
 // Chốt Cung - service worker: lưu app, font và Firebase SDK để chạy offline trên đèo.
-const VERSION = 'v6.2.0';
+const VERSION = 'v6.3.0';
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = 'runtime-v4';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
+  './icons/logo-emblem.png', './icons/logo-full.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', e => {

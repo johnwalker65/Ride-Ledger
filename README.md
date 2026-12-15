@@ -19,12 +19,16 @@ Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
 ## Tính năng mới (v6.1)
 
 - **Nút chuyển Anh / Việt** ở thanh trên cùng (`EN / VI`). Lựa chọn được nhớ trên từng máy; tin nhắn chia sẻ và bảng chốt sổ cũng đổi theo ngôn ngữ đang chọn.
-- **Nhập lộ trình từ Google My Maps:** trong My Maps bấm menu ⋮ cạnh tên bản đồ, chọn *Export to KML/KMZ*, rồi vào tab Lộ trình bấm **Nhập từ My Maps**. Mỗi lớp (layer) thành một ngày, mỗi điểm thành một điểm dừng (tự đoán loại: xăng, ăn uống, đèo, nghỉ đêm). Km lấy theo đường vẽ nếu bản đồ có, không thì tính đường chim bay. Link rút gọn `maps.app.goo.gl` không đọc trực tiếp được.
+- **Nhập lộ trình từ Google My Maps:** trong My Maps bấm menu ⋮ cạnh tên bản đồ, chọn *Export to KML/KMZ*, rồi vào tab Lộ trình bấm **Nhập từ My Maps**. Có thể chọn nhiều file cùng lúc (xếp theo tên file, ví dụ ngay1.kml, ngay2.kml), mỗi lớp trong mỗi file thành một ngày. Mỗi lớp (layer) thành một ngày, mỗi điểm thành một điểm dừng (tự đoán loại: xăng, ăn uống, đèo, nghỉ đêm). Km lấy theo đường vẽ nếu bản đồ có, không thì tính đường chim bay. Link rút gọn `maps.app.goo.gl` không đọc trực tiếp được.
 
 ## Giao diện v6.2
 
 - **Giao diện sáng** kiểu biker phiêu lưu: nền giấy cát, đường đèo ở đầu trang, màu cam hoàng hôn và xanh rừng, font Barlow Condensed cho tiêu đề và số tiền.
 - **Người ngồi sau (Pillion):** ở tab Đội xe, chọn ô *Chỗ ngồi* khi thêm người, hoặc bấm nút **+ Ngồi sau** trên thẻ của rider. Người ngồi sau được ghép với rider, tính là một thành viên của đoàn (chia tiền, xếp phòng, quỹ đoàn như bình thường). Mỗi xe tối đa một người ngồi sau; xoá rider thì người ngồi sau tự thành rider riêng. Cần deploy lại `firestore.rules` để sổ chung đồng bộ trường `pillionOf`.
+
+## Logo
+
+Logo The Nomad Republic nằm ở `assets/the-nomad-republic.png`. Chạy `python tools/make-assets.py` để tạo lại logo trong app và các icon (`icons/`) trên nền bình minh hợp với giao diện.
 
 ## Cập nhật code & luật bảo mật
 

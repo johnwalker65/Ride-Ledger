@@ -86,6 +86,9 @@
     border-radius:14px;min-height:42px;box-shadow:var(--shadow-sm);
   }
   .trip-btn:active{border-color:var(--brand)}
+  .brand-logo{width:44px;height:auto;max-height:40px;object-fit:contain;mix-blend-mode:multiply;flex:0 0 auto}
+  .brand-foot{display:flex;justify-content:center;margin-top:24px}
+  .brand-foot img{width:min(230px,72%);height:auto;mix-blend-mode:multiply}
   .route-badge{
     background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;
     font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;
@@ -530,7 +533,7 @@
   <header>
     <div class="cockpit-top">
       <button class="trip-btn" id="tripBtn" aria-haspopup="dialog">
-        <span class="route-badge">TRIP</span>
+        <img class="brand-logo" src="icons/logo-emblem.png" alt="The Nomad Republic" width="44" height="38">
         <h1 id="tripTitle">Trip</h1>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -805,10 +808,11 @@
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn danger block" id="deleteTripBtn">Delete this trip</button>
     </div>
+    <div class="brand-foot"><img src="icons/logo-full.png" alt="The Nomad Republic" loading="lazy"></div>
   </div>
 </dialog>
 
-<input type="file" id="kmlFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden>
+<input type="file" id="kmlFile" multiple accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1157,7 +1161,8 @@ const VI = {
  "Type the pillion's name, then tap Add": "Gõ tên người ngồi sau rồi bấm Thêm",
  "\nCrew ({0} riders, {1} bikes): ": "\nĐội xe ({0} người, {1} xe): ",
  "Shared log": "Sổ chung",
- "Spent · {0}% budget": "Đã chi · {0}% dự trù"
+ "Spent · {0}% budget": "Đã chi · {0}% dự trù",
+ "{0} file(s) could not be read and will be skipped.": "{0} file không đọc được và sẽ bị bỏ qua."
 };
 let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'vi' ? 'vi' : 'en'; } catch { return 'en'; } })();
 const L = (en, ...args) => {
@@ -2917,18 +2922,25 @@ function legKm(a, b, lines) {
 }
 
 $('kmlFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = '';
-  if (!f) return;
-  let parsed;
-  try { parsed = parseMyMaps(await readKmlFile(f)); }
-  catch { toast('Could not read that file. Export it from My Maps as KML or KMZ.'); return; }
+  const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
+  e.target.value = '';
+  if (!files.length) return;
+  const parsed = {days: [], lines: []};
+  let failed = 0;
+  for (const f of files) {
+    try {
+      const one = parseMyMaps(await readKmlFile(f));
+      parsed.days.push(...one.days); parsed.lines.push(...one.lines);
+    } catch { failed++; }
+  }
+  if (failed === files.length) { toast('Could not read that file. Export it from My Maps as KML or KMZ.'); return; }
   const total = parsed.days.reduce((n, d) => n + d.pts.length, 0);
   if (!total) { toast('No map points found in that file'); return; }
   if (total > 200) { toast(L('That map has too many points (max {0})', 200)); return; }
   const t = trip();
   const base = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 0), 0);
   if (base + parsed.days.length > 60) { toast('A trip can have at most 60 days'); return; }
-  if (!confirm(L('Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.', total, parsed.days.length))) return;
+  if (!confirm((failed ? L('{0} file(s) could not be read and will be skipped.', failed) + '\n\n' : '') + L('Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.', total, parsed.days.length))) return;
   const made = [];
   let approx = 0, k = 0;
   parsed.days.forEach((d, di) => d.pts.forEach((p, i) => {
