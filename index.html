@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121317">
+<meta name="theme-color" content="#FFF3DC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Ride Ledger">
 <title>Ride Ledger - Biker Trip Planner & Expense Splitter</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,336 +14,366 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --asphalt:#121317;
-    --iron:#1B1D24;
-    --steel:#242731;
-    --edge:#323644;
-    --amber:#FF7A1A;
-    --tach:#FFB800;
-    --chrome:#F1F3F7;
-    --pewter:#949CAB;
-    --redline:#F85149;
-    --green:#3FB950;
-    --cyan:#38BDF8;
+    --bg:#F4EEE2;
+    --card:#FFFFFF;
+    --soft:#FBF7EE;
+    --soft2:#F3EBDA;
+    --line:#E6DBC6;
+    --line2:#EFE7D6;
+    --ink:#1E2B25;
+    --muted:#6D6A5C;
+    --brand:#E8590C;
+    --brand2:#F59E0B;
+    --brand-ink:#FFFFFF;
+    --accent:#C2410C;
+    --forest:#1F6B4F;
+    --ok:#15803D;
+    --danger:#DC2626;
+    --sky:#0369A1;
+    --shadow:0 1px 2px rgba(70,45,10,.06),0 8px 22px rgba(70,45,10,.07);
+    --shadow-sm:0 1px 2px rgba(70,45,10,.08);
+    --r:16px;
     --safe-b:env(safe-area-inset-bottom,0px);
     --safe-t:env(safe-area-inset-top,0px);
-    --chamfer-sm:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
-    --chamfer-lg:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;color-scheme:dark}
+  html,body{margin:0;height:100%;color-scheme:light}
   body{
     font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
-    background:var(--asphalt);
-    background-image:radial-gradient(rgba(255,255,255,.03) 1px, transparent 0);
-    background-size:16px 16px;
-    color:var(--chrome);
-    line-height:1.5;
-    overscroll-behavior-y:none;
+    color:var(--ink);line-height:1.5;overscroll-behavior-y:none;
+    background-color:var(--bg);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='%23DCCFB4' stroke-width='1.4'%3E%3Cpath d='M260 60c90-6 170 54 186 140 16 88-34 170-126 198-96 29-196-14-226-96C64 218 120 70 260 60z'/%3E%3Cpath d='M262 100c70-4 134 42 146 108 12 70-28 134-100 154-76 21-154-12-178-76-26-70 18-176 132-186z'/%3E%3Cpath d='M264 142c52-2 98 30 106 80 8 52-22 98-76 112-56 14-116-10-132-60-16-52 20-126 102-132z'/%3E%3Cpath d='M266 184c34-1 62 20 66 54 4 34-16 62-52 70-38 8-76-8-86-42-10-36 16-80 72-82z'/%3E%3C/svg%3E"),
+      radial-gradient(900px 380px at 100% -8%, rgba(245,158,11,.16), transparent 62%),
+      radial-gradient(800px 420px at -12% 38%, rgba(31,107,79,.09), transparent 62%);
+    background-repeat:no-repeat,no-repeat,no-repeat;
+    background-position:right -170px top 190px,0 0,0 0;
+    background-attachment:fixed;
   }
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
   a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--tach);outline-offset:2px}
+  :focus-visible{outline:3px solid rgba(232,89,12,.45);outline-offset:2px}
 
   .display,h1,h2,h3,.odometer-val,.item-amt,.btn,.fab,.transfer .amt,.room-code{
-    font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;
+    font-family:"Barlow Condensed","Be Vietnam Pro",sans-serif;
   }
+  h1,h2,h3{letter-spacing:.01em}
 
   .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 
-  /* Moto Cockpit Header */
+  /* Header: sunrise over the ridge line */
   header{
     position:sticky;top:0;z-index:5;
-    background:var(--iron);
-    border-bottom:1px solid var(--edge);
-    padding:calc(10px + var(--safe-t)) 14px 12px;
+    background:linear-gradient(180deg,#FFF3DC 0%,#FFFFFF 100%);
+    padding:calc(10px + var(--safe-t)) 14px 26px;
+    box-shadow:0 6px 18px rgba(70,45,10,.08);
   }
   header::after{
-    content:"";display:block;height:3px;margin:10px -14px -12px;
-    background:repeating-linear-gradient(-55deg, var(--amber) 0 10px, #191B21 10px 20px);
-    opacity:.85;
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;pointer-events:none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V11l14-7 12 6 16-9 18 11 14-6 20 8 16-9 22 9 14-4 14 6v6z' fill='%23F4EEE2'/%3E%3C/svg%3E") repeat-x bottom/160px 18px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' preserveAspectRatio='none'%3E%3Cpath d='M0 18V9l10 5 16-11 14 9 20-8 12 8 22-9 18 10 16-8 14 6 18-6v9z' fill='%23F3DDB5' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x bottom/160px 18px;
   }
   .cockpit-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .trip-btn{
     display:inline-flex;align-items:center;gap:8px;
-    background:var(--asphalt);border:1.5px solid var(--edge);
-    color:var(--chrome);padding:6px 10px;text-align:left;min-width:0;flex:1;
-    border-radius:6px;min-height:40px;
+    background:var(--card);border:1.5px solid var(--line);
+    color:var(--ink);padding:6px 12px 6px 8px;text-align:left;min-width:0;flex:1;
+    border-radius:14px;min-height:42px;box-shadow:var(--shadow-sm);
   }
-  .trip-btn:active{border-color:var(--amber)}
+  .trip-btn:active{border-color:var(--brand)}
   .route-badge{
-    background:var(--amber);color:#121317;
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:11px;
-    padding:2px 6px;border-radius:3px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;
+    padding:3px 8px;border-radius:8px;flex:0 0 auto;
   }
   .trip-btn h1{
-    margin:0;font-size:18px;font-weight:700;
+    margin:0;font-size:21px;font-weight:700;line-height:1.1;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .trip-btn svg{flex:0 0 auto;color:var(--amber)}
+  .trip-btn svg{flex:0 0 auto;color:var(--brand)}
 
   .sync-pill{
     display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
-    background:var(--asphalt);border:1.5px solid var(--edge);border-radius:6px;
-    padding:6px 10px;font-size:12px;font-weight:600;color:var(--pewter);
-    min-height:40px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:6px 10px;font-size:12px;font-weight:600;color:var(--muted);
+    min-height:42px;box-shadow:var(--shadow-sm);max-width:44%;
   }
-  .sync-pill:active{border-color:var(--amber)}
-  .sync-pill.live{border-color:rgba(63,185,80,.5);color:var(--chrome)}
-  .sync-pill.pending{border-color:rgba(255,184,0,.55);color:var(--tach)}
-  .led{width:8px;height:8px;border-radius:50%;background:#5E6575;flex:0 0 auto}
-  .sync-pill.live .led{background:var(--green);box-shadow:0 0 8px var(--green)}
-  .sync-pill.pending .led{background:var(--tach);box-shadow:0 0 8px var(--tach)}
+  .sync-pill > span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sync-pill:active{border-color:var(--brand)}
+  .sync-pill.live{border-color:rgba(21,128,61,.4);color:var(--ink);background:#F0FAF3}
+  .sync-pill.pending{border-color:rgba(245,158,11,.6);color:#92400E;background:#FFF8E6}
+  .led{width:9px;height:9px;border-radius:50%;background:#B9B29E;flex:0 0 auto}
+  .sync-pill.live .led{background:var(--ok);box-shadow:0 0 0 4px rgba(21,128,61,.18)}
+  .sync-pill.pending .led{background:var(--brand2);box-shadow:0 0 0 4px rgba(245,158,11,.22)}
+  .lang-btn{
+    flex:0 0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:6px 8px;font-size:12px;font-weight:600;color:var(--muted);min-height:42px;white-space:nowrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .lang-btn b{color:var(--brand)}
+  .lang-btn:active{border-color:var(--brand)}
 
-  .gauges{
-    display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:6px;margin-top:8px;
-  }
+  .gauges{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:6px;margin-top:10px}
   .gauge-cell{
-    background:var(--asphalt);border:1px solid #282B36;border-left:3px solid var(--edge);
-    padding:6px 8px;border-radius:4px;min-width:0;
+    background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow-sm);
+    padding:7px 8px;border-radius:14px;min-width:0;
   }
-  .gauge-cell.primary{border-left-color:var(--amber)}
-  .gauge-label{font-size:11px;color:var(--pewter);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gauge-cell.primary{
+    background:linear-gradient(135deg,var(--brand2) 0%,var(--brand) 100%);
+    border-color:transparent;box-shadow:0 6px 14px rgba(232,89,12,.28);
+  }
+  .gauge-label{font-size:10.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .odometer-val{
-    font-size:16px;font-weight:700;color:var(--chrome);
-    font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px;
+    font-size:18px;font-weight:700;color:var(--ink);
+    font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .gauge-cell.primary .odometer-val{color:var(--tach)}
+  .gauge-cell.primary .gauge-label{color:rgba(255,255,255,.85)}
+  .gauge-cell.primary .odometer-val{color:#fff}
 
-  main{flex:1;padding:14px 14px calc(104px + var(--safe-b))}
+  main{flex:1;padding:12px 14px calc(108px + var(--safe-b))}
   .view{display:none}
   .view.active{display:block}
 
-  /* Mechanical Segmented Sub-switch */
+  /* Segmented sub-switch */
   .seg{
-    display:flex;gap:4px;background:var(--asphalt);border:1px solid var(--edge);
-    padding:4px;border-radius:8px;margin-bottom:14px;
+    display:flex;gap:4px;background:var(--soft2);
+    padding:4px;border-radius:14px;margin-bottom:14px;
   }
   .seg button{
-    flex:1;background:none;border:none;border-radius:5px;padding:8px 6px;
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;
-    color:var(--pewter);min-height:38px;
+    flex:1;background:none;border:none;border-radius:11px;padding:8px 6px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;
+    color:var(--muted);min-height:38px;
   }
   .seg button[aria-selected="true"]{
-    background:var(--amber);color:#121317;
+    background:var(--card);color:var(--accent);box-shadow:0 2px 8px rgba(70,45,10,.12);
   }
 
-  /* Day header & Lists */
+  /* Day header & lists */
   .day{
     display:flex;justify-content:space-between;align-items:baseline;
-    font-size:13px;font-weight:600;color:var(--pewter);
-    margin:18px 2px 8px;padding-bottom:4px;border-bottom:1px dashed var(--edge);
+    font-family:"Barlow Condensed",sans-serif;font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--forest);margin:20px 4px 8px;
   }
   .day:first-child{margin-top:2px}
-  .day span:last-child{font-family:"Chakra Petch",sans-serif;color:var(--chrome);font-variant-numeric:tabular-nums}
+  .day span:last-child{color:var(--accent);font-variant-numeric:tabular-nums}
 
   .list{
-    background:var(--iron);border:1px solid var(--edge);border-radius:8px;overflow:hidden;
+    background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
   }
   .item{
-    display:flex;align-items:center;gap:11px;width:100%;padding:12px 13px;
-    background:none;border:none;border-bottom:1px solid #262934;text-align:left;
+    display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;
+    background:none;border:none;border-bottom:1px solid var(--line2);text-align:left;
   }
   .item:last-child{border-bottom:none}
-  .item:active{background:var(--steel)}
+  .item:active{background:var(--soft)}
   .cat-dot{
-    flex:0 0 38px;height:38px;
-    background:var(--asphalt);border:1px solid var(--edge);color:var(--amber);
+    flex:0 0 40px;height:40px;border-radius:12px;
+    background:#FFF1E2;color:var(--brand);
     display:grid;place-items:center;
-    clip-path:var(--chamfer-sm);
   }
-  .cat-dot svg{width:19px;height:19px}
+  .cat-dot svg{width:20px;height:20px}
   .item-main{flex:1;min-width:0}
-  .item-title{display:block;font-weight:600;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .item-sub{display:block;font-size:13px;color:var(--pewter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .item-amt{font-size:16px;font-weight:700;color:var(--chrome);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item-title{display:block;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-sub{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-amt{font-size:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  /* Route Timeline */
+  /* Route timeline */
   .stop-row{
-    display:flex;align-items:flex-start;gap:10px;padding:12px 13px;
-    border-bottom:1px solid #262934;
+    position:relative;display:flex;align-items:flex-start;gap:11px;padding:13px 14px;
+    border-bottom:1px solid var(--line2);
   }
   .stop-row:last-child{border-bottom:none}
-  .stop-row.done .stop-title{text-decoration:line-through;color:var(--pewter)}
+  .stop-row.done .stop-title{text-decoration:line-through;color:var(--muted)}
   .check-btn{
-    flex:0 0 28px;height:28px;margin-top:2px;border-radius:6px;
-    background:var(--asphalt);border:1.5px solid var(--edge);color:transparent;
+    flex:0 0 28px;height:28px;margin-top:2px;border-radius:50%;
+    background:var(--card);border:2px solid #D4C7AB;color:transparent;
     display:grid;place-items:center;padding:0;
   }
-  .check-btn.on{background:rgba(63,185,80,.18);border-color:var(--green);color:var(--green)}
-  .check-btn svg{width:16px;height:16px}
+  .check-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+  .check-btn svg{width:15px;height:15px}
   .stop-body{flex:1;min-width:0;cursor:pointer}
   .stop-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px}
   .time-tag{
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;
-    background:var(--asphalt);border:1px solid var(--edge);color:var(--tach);
-    padding:1px 6px;border-radius:4px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;
+    background:#FFF1E2;color:var(--accent);padding:0 8px;border-radius:999px;
   }
-  .km-tag{
-    font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:12px;
-    color:var(--amber);
-  }
-  .kind-tag{font-size:12px;color:var(--pewter)}
-  .stop-title{font-weight:600;color:var(--chrome);word-break:break-word}
-  .stop-note{font-size:13px;color:var(--pewter);margin-top:2px;word-break:break-word}
+  .km-tag{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;color:var(--forest)}
+  .kind-tag{font-size:12px;color:var(--muted)}
+  .stop-title{font-weight:600;color:var(--ink);word-break:break-word}
+  .stop-note{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-word}
   .map-btn{
     flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
-    background:var(--asphalt);border:1px solid var(--edge);color:var(--cyan);
-    padding:6px 9px;border-radius:6px;font-size:12px;font-weight:600;min-height:34px;
+    background:#E8F3FA;border:none;color:var(--sky);
+    padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;min-height:34px;
   }
-  .map-btn:active{border-color:var(--cyan)}
+  .map-btn:active{filter:brightness(.95)}
   .map-btn svg{width:15px;height:15px}
 
-  /* Gear Checklist & Rooming */
+  /* Gear & rooms */
   .gear-row{
-    display:flex;align-items:center;gap:10px;padding:11px 12px;
-    border-bottom:1px solid #262934;
+    display:flex;align-items:center;gap:11px;padding:12px 14px;
+    border-bottom:1px solid var(--line2);
   }
   .gear-row:last-child{border-bottom:none}
-  .gear-row.done .gear-title{text-decoration:line-through;color:var(--pewter)}
+  .gear-row.done .gear-title{text-decoration:line-through;color:var(--muted)}
   .gear-main{flex:1;min-width:0}
   .gear-title{font-weight:500;word-break:break-word}
   .assign-btn{
     display:inline-flex;align-items:center;gap:4px;margin-top:3px;
-    background:var(--asphalt);border:1px solid var(--edge);border-radius:4px;
-    padding:2px 8px;font-size:12px;color:var(--pewter);
+    background:var(--soft);border:1px dashed #D4C7AB;border-radius:999px;
+    padding:2px 10px;font-size:12px;color:var(--muted);
   }
-  .assign-btn.taken{border-color:rgba(255,122,26,.45);color:var(--amber);font-weight:600}
+  .assign-btn.taken{border:1px solid rgba(232,89,12,.3);background:#FFF1E2;color:var(--accent);font-weight:600}
 
   .room-card{
-    background:var(--iron);border:1px solid var(--edge);border-left:3px solid var(--amber);
-    border-radius:8px;padding:14px;margin-bottom:12px;
+    background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+    border-left:5px solid var(--forest);
+    padding:14px;margin-bottom:12px;
   }
   .room-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
-  .room-head h3{margin:0;font-size:17px;color:var(--chrome)}
+  .room-head h3{margin:0;font-size:20px;color:var(--ink)}
   .room-badges{display:flex;flex-wrap:wrap;gap:6px}
   .rider-chip{
     display:inline-flex;align-items:center;gap:5px;
-    background:var(--asphalt);border:1px solid var(--edge);border-radius:6px;
-    padding:5px 10px;font-size:13px;font-weight:500;color:var(--chrome);
+    background:#EAF5EF;border-radius:999px;
+    padding:5px 11px;font-size:13px;font-weight:500;color:var(--forest);
   }
   .unassigned-box{
-    background:rgba(255,184,0,.08);border:1px dashed rgba(255,184,0,.45);
-    border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;
+    background:#FFF8E6;border:1.5px dashed rgba(245,158,11,.6);
+    border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;
   }
 
-  /* Crew Roster */
+  /* Crew roster */
   .member{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:12px 0;border-bottom:1px solid #262934;
+    padding:12px 0;border-bottom:1px solid var(--line2);
   }
   .member:last-child{border-bottom:none}
+  .member.pillion{margin-left:22px;padding-left:12px;border-left:3px solid #F6D9B0}
   .avatar{
-    width:40px;height:40px;background:var(--asphalt);border:1.5px solid var(--amber);
-    color:var(--amber);display:grid;place-items:center;
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;
-    margin-right:11px;flex:0 0 auto;clip-path:var(--chamfer-sm);
+    width:42px;height:42px;border-radius:14px;
+    background:linear-gradient(135deg,#FFE3C0,#FFC98A);color:var(--accent);
+    display:grid;place-items:center;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;
+    margin-right:11px;flex:0 0 auto;
+  }
+  .member.pillion .avatar{
+    width:36px;height:36px;border-radius:50%;font-size:17px;
+    background:linear-gradient(135deg,#D8EFE3,#B6DEC9);color:var(--forest);
   }
   .member .who{display:flex;align-items:center;min-width:0;flex:1;cursor:pointer}
   .who-info{min-width:0;flex:1}
   .who-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}
   .role-tag{
-    font-family:"Chakra Petch",sans-serif;font-size:11px;font-weight:700;
-    padding:1px 6px;border-radius:3px;background:rgba(255,122,26,.18);color:var(--amber);
+    font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:.03em;
+    padding:0 8px;border-radius:999px;background:#FFF1E2;color:var(--accent);
   }
-  .role-tag.lead{background:var(--amber);color:#121317}
-  .role-tag.sweep{background:rgba(248,81,73,.2);color:var(--redline)}
-  .role-tag.fund{background:rgba(255,184,0,.2);color:var(--tach)}
-  .role-tag.tech{background:rgba(56,189,248,.18);color:var(--cyan)}
-  .who-sub{font-size:12px;color:var(--pewter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .role-tag.lead{background:var(--brand);color:#fff}
+  .role-tag.sweep{background:#FEE4E2;color:var(--danger)}
+  .role-tag.fund{background:#FEF3C7;color:#92400E}
+  .role-tag.tech{background:#E8F3FA;color:var(--sky)}
+  .role-tag.seat{background:#E4F3EB;color:var(--forest)}
+  .who-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .m-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
   .call-btn{
     display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
-    background:rgba(63,185,80,.14);border:1px solid rgba(63,185,80,.4);color:var(--green);
-    padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600;min-height:36px;
+    background:#E7F6EC;color:var(--ok);
+    padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;min-height:36px;
   }
   .call-btn svg{width:14px;height:14px}
+  .pillion-btn{
+    background:var(--soft);border:1.5px dashed #D4C7AB;color:var(--forest);
+    padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;min-height:36px;white-space:nowrap;
+  }
+  .pillion-btn:active{border-color:var(--forest)}
 
   .empty{
-    text-align:center;padding:34px 18px;color:var(--pewter);
-    background:var(--iron);border:1px dashed var(--edge);border-radius:8px;
+    text-align:center;padding:34px 18px;color:var(--muted);
+    background:rgba(255,255,255,.7);border:2px dashed #DCCFB4;border-radius:var(--r);
   }
-  .empty svg{width:42px;height:42px;color:var(--amber);margin-bottom:8px;opacity:.9}
-  .empty strong{display:block;color:var(--chrome);font-family:"Chakra Petch",sans-serif;font-size:18px;margin-bottom:6px}
+  .empty svg{width:46px;height:46px;color:var(--brand);margin-bottom:8px}
+  .empty strong{display:block;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-bottom:6px}
   .empty .actions-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 
-  /* Machined Buttons */
+  /* Buttons */
   .btn{
-    border:none;padding:12px 16px;font-weight:700;font-size:15px;
-    background:var(--amber);color:#121317;min-height:46px;
-    clip-path:var(--chamfer-sm);
+    border:none;padding:12px 18px;font-weight:700;font-size:18px;letter-spacing:.02em;
+    background:linear-gradient(135deg,var(--brand2) 0%,var(--brand) 100%);color:#fff;min-height:46px;
+    border-radius:14px;box-shadow:0 6px 14px rgba(232,89,12,.26);
   }
-  .btn.sm{padding:8px 12px;font-size:13px;min-height:36px}
-  .btn:active{filter:brightness(.92)}
+  .btn.sm{padding:7px 13px;font-size:15px;min-height:36px;border-radius:12px;box-shadow:none}
+  .btn:active{filter:brightness(.94);transform:translateY(1px)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.block{width:100%}
   .btn.ghost{
-    background:var(--steel);color:var(--chrome);
-    clip-path:none;border:1.5px solid var(--edge);border-radius:6px;
+    background:var(--card);color:var(--ink);box-shadow:none;
+    border:1.5px solid var(--line);
   }
   .btn.danger{
-    background:rgba(248,81,73,.1);color:var(--redline);
-    clip-path:none;border:1.5px solid rgba(248,81,73,.35);border-radius:6px;
+    background:#FEF2F2;color:var(--danger);box-shadow:none;
+    border:1.5px solid #FBCFCB;
   }
-  .btn.mango{background:var(--tach);color:#121317}
+  .btn.mango{background:linear-gradient(135deg,#34A07A,var(--forest));color:#fff;box-shadow:0 6px 14px rgba(31,107,79,.25)}
 
   .fab{
-    position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(82px + var(--safe-b));z-index:6;
-    width:58px;height:58px;border:none;
-    background:var(--amber);color:#121317;
-    font-size:32px;font-weight:700;line-height:1;
-    clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
-    filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
+    position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(86px + var(--safe-b));z-index:6;
+    width:60px;height:60px;border:none;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand2) 0%,var(--brand) 100%);color:#fff;
+    font-size:34px;font-weight:600;line-height:1;
+    box-shadow:0 10px 22px rgba(232,89,12,.4);
   }
-  .fab:active{transform:scale(.96)}
+  .fab:active{transform:scale(.95)}
   .fab[hidden]{display:none}
 
-  /* 5-Tab Bottom Navigation */
+  /* Bottom navigation */
   nav.tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:6;
-    background:var(--iron);border-top:1px solid var(--edge);padding-bottom:var(--safe-b);
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+    box-shadow:0 -6px 22px rgba(70,45,10,.1);
+    border-radius:20px 20px 0 0;padding:6px 6px calc(6px + var(--safe-b));
   }
-  nav.tabs .inner{max-width:560px;margin:0 auto;display:flex}
+  nav.tabs .inner{max-width:560px;margin:0 auto;display:flex;gap:2px}
   nav.tabs button{
-    flex:1;background:none;border:none;border-top:3px solid transparent;
-    padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;
-    font-size:11px;font-weight:500;color:var(--pewter);min-width:0;
+    flex:1;background:none;border:none;border-radius:14px;
+    padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:11px;font-weight:500;color:var(--muted);min-width:0;
   }
-  nav.tabs button svg{width:21px;height:21px}
+  nav.tabs button svg{width:22px;height:22px}
   nav.tabs button[aria-current="page"]{
-    color:var(--amber);border-top-color:var(--amber);font-weight:600;
-    background:linear-gradient(180deg, rgba(255,122,26,.1), transparent);
+    color:var(--accent);font-weight:700;background:#FFF1E2;
   }
 
-  /* Panels & Forms */
+  /* Cards & forms */
   .card{
-    background:var(--iron);border:1px solid var(--edge);border-radius:8px;
-    padding:15px;margin-bottom:13px;
+    background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:16px;margin-bottom:14px;
   }
-  .card h2{font-size:17px;margin:0 0 11px;color:var(--chrome)}
-  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+  .card h2{font-size:21px;margin:0 0 11px;color:var(--ink)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:11px}
   .card-head h2{margin:0}
   .field{margin-bottom:13px}
-  .field > label,.field-label{display:block;font-size:13px;font-weight:500;color:var(--pewter);margin-bottom:5px}
+  .field > label,.field-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
   .input{
-    width:100%;padding:11px 13px;border:1.5px solid var(--edge);border-radius:6px;
-    background:var(--asphalt);color:var(--chrome);font-size:16px;
+    width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--soft);color:var(--ink);font-size:16px;
   }
-  .input::placeholder{color:#5E6575}
-  .input:focus{outline:none;border-color:var(--amber)}
+  .input::placeholder{color:#A39C86}
+  .input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(232,89,12,.12)}
   .amount-input{
-    font-family:"Chakra Petch",sans-serif;
-    font-size:28px;font-weight:700;color:var(--tach);padding:10px 13px;
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:34px;font-weight:700;color:var(--accent);padding:8px 14px;
   }
   .code-input{
-    font-family:"Chakra Petch",sans-serif;
-    font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
   }
-  .preview{font-size:13px;color:var(--amber);margin-top:4px;min-height:19px}
+  .preview{font-size:13px;color:var(--accent);margin-top:4px;min-height:19px}
   .row{display:flex;gap:8px}
   .row > .grow{flex:1;min-width:0}
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -352,141 +382,145 @@
   .pill{position:relative}
   .pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
   .pill span{
-    display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
-    border-radius:6px;background:var(--asphalt);border:1.5px solid var(--edge);
-    color:var(--pewter);font-weight:500;font-size:14px;min-height:38px;
+    display:inline-flex;align-items:center;gap:6px;padding:8px 13px;
+    border-radius:999px;background:var(--soft);border:1.5px solid var(--line);
+    color:var(--muted);font-weight:500;font-size:14px;min-height:38px;
   }
   .pill span svg{width:16px;height:16px;flex:0 0 auto}
   .pill input:checked + span{
-    background:rgba(255,122,26,.16);border-color:var(--amber);color:var(--chrome);font-weight:600;
+    background:#FFF1E2;border-color:var(--brand);color:var(--accent);font-weight:700;
   }
-  .pill input:checked + span svg{color:var(--amber)}
-  .pill input:focus-visible + span{outline:2px solid var(--tach);outline-offset:2px}
-  .link-btn{background:none;border:none;color:var(--amber);font-weight:600;font-size:13px;padding:0 0 0 8px}
+  .pill input:checked + span svg{color:var(--brand)}
+  .pill input:focus-visible + span{outline:3px solid rgba(232,89,12,.45);outline-offset:2px}
+  .pill input:disabled + span{opacity:.45}
+  .link-btn{background:none;border:none;color:var(--brand);font-weight:700;font-size:13px;padding:0 0 0 8px}
 
   .icon-btn{
-    background:none;border:none;color:var(--pewter);width:40px;height:40px;
-    border-radius:6px;display:grid;place-items:center;flex:0 0 auto;
+    background:none;border:none;color:var(--muted);width:40px;height:40px;
+    border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
   }
-  .icon-btn:active{background:var(--steel);color:var(--chrome)}
+  .icon-btn:active{background:var(--soft2);color:var(--ink)}
 
-  /* Progress & Fund Stat Boxes */
+  /* Stat boxes */
   .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-  .stat-box{background:var(--asphalt);border:1px solid var(--edge);border-radius:6px;padding:9px}
-  .stat-box .lbl{font-size:11px;color:var(--pewter)}
-  .stat-box .val{font-family:"Chakra Petch",sans-serif;font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .stat-box{background:var(--card);border-radius:14px;padding:10px 11px;box-shadow:var(--shadow-sm)}
+  .stat-box .lbl{font-size:11px;color:var(--muted)}
+  .stat-box .val{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;margin-top:1px;font-variant-numeric:tabular-nums}
 
-  /* Riveted Garage Work-Order Plate ("Settlement slip") */
+  /* Settlement ticket */
   .work-plate{
-    position:relative;
-    background:linear-gradient(180deg, #22252F 0%, #191B22 100%);
-    border:1.5px solid var(--edge);
-    padding:20px 16px 18px;margin-bottom:14px;
-    clip-path:var(--chamfer-lg);
+    position:relative;background:var(--card);
+    border-radius:20px;box-shadow:var(--shadow);overflow:hidden;
+    padding:20px 18px 18px;margin-bottom:14px;
   }
   .work-plate::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    border-top:3px solid var(--amber);
+    content:"";position:absolute;left:0;right:0;top:0;height:8px;
+    background:repeating-linear-gradient(135deg,var(--brand) 0 12px,var(--brand2) 12px 24px);
   }
   .rivets{
     display:flex;justify-content:space-between;align-items:center;
-    font-size:12px;color:var(--pewter);margin-bottom:8px;
+    font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--forest);margin:6px 0 8px;
   }
   .rivet-dot{
-    display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:#121317;border:1.5px solid #4A5062;
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:#E6DBC6;
   }
   .work-plate .per{
-    font-family:"Chakra Petch",sans-serif;
-    font-size:38px;font-weight:700;color:var(--tach);
-    line-height:1.1;font-variant-numeric:tabular-nums;
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:48px;font-weight:700;color:var(--accent);
+    line-height:1.05;font-variant-numeric:tabular-nums;
   }
-  .work-plate .per small{font-size:15px;font-weight:600;color:var(--pewter)}
-  .cat-bar-row{padding:8px 0;border-bottom:1px dashed #2D313E}
-  .cat-bar-row:last-child{border-bottom:none}
+  .work-plate .per small{font-size:18px;font-weight:600;color:var(--muted)}
+  .cat-bar-row{padding:8px 0}
   .cat-bar-top{
     display:flex;justify-content:space-between;align-items:center;gap:10px;
     font-size:14px;font-variant-numeric:tabular-nums;
   }
   .cat-bar-name{display:inline-flex;align-items:center;gap:7px}
-  .cat-bar-name svg{width:16px;height:16px;color:var(--amber)}
-  .cat-track{height:6px;background:var(--asphalt);border-radius:3px;margin-top:6px;overflow:hidden}
-  .cat-fill{height:100%;background:linear-gradient(90deg, var(--amber), var(--tach))}
-  .cat-fill.over{background:var(--redline)}
+  .cat-bar-name svg{width:16px;height:16px;color:var(--brand)}
+  .cat-track{height:8px;background:var(--soft2);border-radius:999px;margin-top:6px;overflow:hidden}
+  .cat-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand2),var(--brand))}
+  .cat-fill.over{background:var(--danger)}
 
-  .muted{color:var(--pewter);font-size:13px}
-  .person{padding:11px 0;border-bottom:1px solid #262934}
+  .muted{color:var(--muted);font-size:13px}
+  .person{padding:11px 0;border-bottom:1px solid var(--line2)}
   .person:last-child{border-bottom:none}
   .person-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
-  .person-sub{font-size:12px;color:var(--pewter);font-variant-numeric:tabular-nums;margin-top:2px}
-  .pos{color:var(--green);font-family:"Chakra Petch",sans-serif;font-weight:700}
-  .neg{color:var(--redline);font-family:"Chakra Petch",sans-serif;font-weight:700}
+  .person-sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
+  .pos{color:var(--ok);font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700}
+  .neg{color:var(--danger);font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700}
 
   .transfer{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 13px;background:var(--asphalt);
-    border:1px solid var(--edge);border-left:3px solid var(--amber);
-    border-radius:4px;margin-bottom:8px;
+    padding:12px 14px;background:var(--soft);
+    border-left:5px solid var(--brand);
+    border-radius:12px;margin-bottom:8px;
   }
-  .transfer b{color:var(--chrome)}
-  .transfer .verb{color:var(--pewter);font-size:13px;margin:0 4px}
-  .transfer .amt{font-size:17px;font-weight:700;color:var(--tach);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .transfer b{color:var(--ink)}
+  .transfer .verb{color:var(--muted);font-size:13px;margin:0 5px}
+  .transfer .amt{font-size:21px;font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
   .ok{
-    background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.35);
-    color:var(--green);padding:12px 14px;border-radius:6px;font-weight:500;
+    background:#E7F6EC;border:1px solid #BFE5CB;
+    color:var(--ok);padding:12px 14px;border-radius:12px;font-weight:600;
   }
 
   .room-box{
-    background:var(--asphalt);border:1.5px solid var(--amber);
-    padding:16px;border-radius:8px;text-align:center;margin-bottom:14px;
+    background:linear-gradient(180deg,#FFF3DC,#FFFFFF);border:2px dashed var(--brand);
+    padding:16px;border-radius:var(--r);text-align:center;margin-bottom:14px;
   }
   .room-code{
-    font-size:34px;font-weight:700;color:var(--tach);
-    letter-spacing:.14em;line-height:1.2;margin:4px 0;
+    font-size:44px;font-weight:700;color:var(--accent);
+    letter-spacing:.14em;line-height:1.1;margin:4px 0;
   }
   .room-url{
-    font-size:12px;color:var(--pewter);word-break:break-all;
-    background:var(--iron);padding:8px 10px;border-radius:4px;margin-top:8px;
+    font-size:12px;color:var(--muted);word-break:break-all;
+    background:var(--soft2);padding:8px 10px;border-radius:10px;margin-top:8px;
   }
   .tag-cloud{
-    display:inline-block;font-size:11px;font-weight:600;
-    padding:1px 7px;border-radius:4px;margin-left:6px;
-    background:rgba(63,185,80,.16);color:var(--green);vertical-align:middle;
+    display:inline-block;font-size:11px;font-weight:700;
+    padding:1px 8px;border-radius:999px;margin-left:6px;
+    background:#E7F6EC;color:var(--ok);vertical-align:middle;
   }
 
-  /* Bottom sheet */
+  /* Bottom sheets */
   dialog.sheet{
-    border:1px solid var(--edge);border-bottom:none;padding:0;margin:auto auto 0;
+    border:none;padding:0;margin:auto auto 0;
     width:100%;max-width:560px;max-height:92vh;
-    border-radius:16px 16px 0 0;background:var(--iron);color:var(--chrome);
+    border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);
+    box-shadow:0 -12px 40px rgba(30,43,37,.25);
   }
-  dialog.sheet::backdrop{background:rgba(0,0,0,.72)}
-  dialog.sheet[open]{animation:up .2s ease-out}
+  dialog.sheet::backdrop{background:rgba(30,43,37,.5);backdrop-filter:blur(2px)}
+  dialog.sheet[open]{animation:up .22s ease-out}
   @keyframes up{from{transform:translateY(36px);opacity:.6}to{transform:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
   .sheet-head{
-    position:sticky;top:0;background:var(--iron);
+    position:sticky;top:0;background:var(--bg);
     display:flex;align-items:center;justify-content:space-between;
-    padding:13px 16px 11px;border-bottom:1px solid var(--edge);z-index:1;
+    padding:14px 16px 10px;z-index:1;
   }
-  .sheet-head h2{margin:0;font-size:18px}
-  .sheet-body{padding:15px 16px calc(22px + var(--safe-b));overflow:auto}
+  .sheet-head::before{
+    content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;
+    border-radius:999px;background:#D4C7AB;
+  }
+  .sheet-head h2{margin:0;font-size:23px}
+  .sheet-body{padding:6px 16px calc(24px + var(--safe-b));overflow:auto}
   .trip-opt{
     display:flex;justify-content:space-between;align-items:center;width:100%;
-    padding:12px 14px;border:1.5px solid var(--edge);border-radius:6px;
-    background:var(--asphalt);margin-bottom:8px;text-align:left;
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--card);margin-bottom:8px;text-align:left;
   }
-  .trip-opt[aria-current="true"]{border-color:var(--amber);background:rgba(255,122,26,.1)}
-  .divider{border:none;border-top:1px solid var(--edge);margin:16px 0}
+  .trip-opt[aria-current="true"]{border-color:var(--brand);background:#FFF6EA}
+  .divider{border:none;border-top:1px dashed #D4C7AB;margin:16px 0}
   .stack > * + *{margin-top:10px}
-  .hint{font-size:12px;color:var(--pewter)}
+  .hint{font-size:12px;color:var(--muted)}
 
   .toast{
-    position:fixed;left:50%;bottom:calc(152px + var(--safe-b));transform:translateX(-50%);
-    background:var(--steel);border:1px solid var(--amber);color:var(--chrome);
-    padding:10px 16px;border-radius:6px;opacity:0;transition:opacity .2s;
+    position:fixed;left:50%;bottom:calc(158px + var(--safe-b));transform:translateX(-50%);
+    background:var(--ink);color:#fff;
+    padding:11px 18px;border-radius:999px;opacity:0;transition:opacity .2s;
     pointer-events:none;z-index:100;max-width:90vw;text-align:center;font-size:14px;
-    box-shadow:0 8px 20px rgba(0,0,0,.6);
+    box-shadow:0 10px 26px rgba(30,43,37,.35);
   }
   .toast.show{opacity:1}
 </style>
@@ -500,6 +534,7 @@
         <h1 id="tripTitle">Trip</h1>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language"><b>EN</b> / VI</button>
       <button class="sync-pill" id="syncBtn" aria-haspopup="dialog">
         <span class="led" aria-hidden="true"></span>
         <span id="syncLabel">Shared log</span>
@@ -515,7 +550,7 @@
         <div class="odometer-val" id="gaugeTotal">0₫</div>
       </div>
       <div class="gauge-cell primary">
-        <div class="gauge-label" id="gaugePerLbl">Per bike</div>
+        <div class="gauge-label" id="gaugePerLbl">Per rider</div>
         <div class="odometer-val" id="gaugePer">0₫</div>
       </div>
     </div>
@@ -531,12 +566,15 @@
     <!-- TAB 3: ĐỘI XE -->
     <section class="view" id="view-members" aria-label="Crew">
       <div class="card">
-        <h2>Add a rider to the crew</h2>
-        <form id="memberForm" class="row">
-          <input class="input grow" id="memberName" placeholder="Name or nickname, e.g. Tom" autocomplete="off" enterkeyhint="done" aria-label="Member name">
-          <button class="btn" type="submit">Add</button>
+        <h2>Add to the crew</h2>
+        <form id="memberForm">
+          <div class="row">
+            <input class="input grow" id="memberName" placeholder="Name or nickname, e.g. Tom" autocomplete="off" enterkeyhint="done" aria-label="Member name">
+            <button class="btn" type="submit">Add</button>
+          </div>
+          <select class="input" id="memberSeat" aria-label="Seat" style="margin-top:8px"></select>
         </form>
-        <div class="hint" style="margin-top:8px">Tap a rider below to set a role (Lead, Sweep, Treasurer), bike/plate and a phone number for quick calls.</div>
+        <div class="hint" style="margin-top:8px">Tap a person below to set role, bike/plate, phone and seat. Pillion passengers count as crew members too.</div>
       </div>
       <div class="card" id="memberList"></div>
     </section>
@@ -675,6 +713,11 @@
         <div class="pills" id="memRolePills"></div>
       </div>
       <div class="field">
+        <span class="field-label">Seat</span>
+        <div class="pills" id="memSeatPills"></div>
+        <div class="hint" id="memSeatHint" style="margin-top:6px" hidden></div>
+      </div>
+      <div class="field">
         <label for="memEditBike">Bike model & plate</label>
         <input class="input" id="memEditBike" maxlength="80" placeholder="e.g. CB500X - 59A3-123.45" autocomplete="off">
       </div>
@@ -765,9 +808,367 @@
   </div>
 </dialog>
 
+<input type="file" id="kmlFile" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const LANG_KEY = 'ride-ledger-lang';
+const VI = {
+ "TRIP": "CUNG",
+ "Name or nickname, e.g. Tom": "Tên hoặc biệt danh, vd: Tí",
+ "Member name": "Tên thành viên",
+ "Add": "Thêm",
+ "Add new": "Thêm mới",
+ "Switch screen": "Chuyển màn hình",
+ "Route": "Lộ trình",
+ "Prep": "Chuẩn bị",
+ "Crew": "Đội xe",
+ "Expenses": "Chi tiêu",
+ "Settle up": "Chốt sổ",
+ "Close": "Đóng",
+ "Log an expense": "Ghi khoản chi",
+ "Edit expense": "Sửa khoản chi",
+ "Amount": "Số tiền",
+ "Shortcuts work: 150k, 1.5m": "Gõ tắt được: 150k, 1.5tr",
+ "Maximum amount is 10 billion": "Số tiền tối đa là 10 tỷ",
+ "Invalid amount": "Số tiền không hợp lệ",
+ "What was it for": "Chi cho việc gì",
+ "e.g. Fuel at the pass, hotpot dinner...": "Ví dụ: Đổ xăng đèo Bảo Lộc, lẩu gà...",
+ "Category": "Hạng mục",
+ "Expense category": "Loại chi",
+ "Paid from": "Ai đứng ra trả",
+ "Who paid": "Ai trả",
+ "Split between": "Chia cho ai",
+ "Select / clear all": "Chọn / bỏ tất cả",
+ "Ride date": "Ngày chạy",
+ "Save expense": "Lưu khoản chi",
+ "Save changes": "Lưu thay đổi",
+ "Delete this expense": "Xoá khoản này",
+ "Add a leg / stop": "Thêm chặng / điểm dừng",
+ "Edit stop / leg": "Sửa chặng / điểm dừng",
+ "Day number": "Ngày thứ",
+ "Planned time": "Giờ dự kiến",
+ "Stop type": "Loại điểm dừng",
+ "Leg / activity name": "Tên chặng / hoạt động",
+ "e.g. Meet at the gas station, Hai Van Pass...": "Ví dụ: Tập trung ở cây xăng, đèo Hải Vân...",
+ "Distance (km)": "Quãng đường (km)",
+ "e.g. 115": "vd: 115",
+ "Place / Maps link": "Địa điểm / link Maps",
+ "Place name or paste a link": "Tên địa điểm hoặc dán link",
+ "Road notes": "Ghi chú đường",
+ "e.g. Speed traps at 50 km/h here, fill the tank": "Ví dụ: Chỗ này bắn tốc độ 50 km/h, đổ đầy bình",
+ "Save to route": "Lưu vào lộ trình",
+ "Delete this stop": "Xoá điểm dừng này",
+ "Rider profile": "Hồ sơ thành viên",
+ "Name / Nickname": "Tên / Biệt danh",
+ "Role in the crew": "Vai trò trong đoàn",
+ "Bike model & plate": "Dòng xe & biển số",
+ "e.g. CB500X - 59A3-123.45": "Ví dụ: CB500X - 59A3-123.45",
+ "Phone number (quick call if separated)": "Số điện thoại (gọi nhanh khi lạc đoàn)",
+ "e.g. 0909123456": "Ví dụ: 0909123456",
+ "Save rider profile": "Lưu hồ sơ",
+ "Remove from crew": "Xoá khỏi đoàn",
+ "Overnight rooms / tents": "Phòng / lều qua đêm",
+ "Room or tent name": "Tên phòng hoặc lều",
+ "e.g. Double room 1, Triple room, Tent A...": "Ví dụ: Phòng đôi 1, Phòng 3 người, Lều A...",
+ "Notes (bed type, homestay name...)": "Ghi chú (loại giường, tên homestay...)",
+ "e.g. Pine Hill Homestay - 2 single beds": "Ví dụ: Homestay Đồi Thông - 2 giường đơn",
+ "Choose who shares this room": "Chọn ai ở chung phòng này",
+ "Anyone already in another room will be moved here.": "Ai đã ở phòng khác sẽ được chuyển sang phòng này.",
+ "Save room": "Lưu phòng",
+ "Delete this room": "Xoá phòng này",
+ "Add a new room / tent": "Thêm phòng / lều mới",
+ "Edit room / tent": "Sửa phòng / lều",
+ "Live shared log": "Sổ chung trực tuyến",
+ "Your trips": "Danh sách cung đường",
+ "New trip name, e.g. Ha Giang 4D3N": "Tên cung mới, ví dụ: Hà Giang 4N3Đ",
+ "New trip name": "Tên cung mới",
+ "Create": "Tạo",
+ "ENTER TRIP CODE (E.G. K7M4P9)": "NHẬP MÃ CUNG (VD: K7M4P9)",
+ "Enter trip code": "Nhập mã cung",
+ "Join trip": "Vào cung",
+ "Rename current trip": "Đổi tên cung hiện tại",
+ "Install app to home screen": "Cài app ra màn hình chính",
+ "On iPhone: tap Safari's Share button, then \"Add to Home Screen\" to install.": "Trên iPhone: bấm nút Chia sẻ của Safari, rồi chọn \"Thêm vào Màn hình chính\" để cài.",
+ "Export backup file (.json)": "Xuất file sao lưu (.json)",
+ "Import trip file": "Nhập file cung",
+ "Delete this trip": "Xoá cung này",
+ "Switch language": "Đổi ngôn ngữ",
+ "Ride Ledger - Biker Trip Planner & Expense Splitter": "Chốt Cung - Lên kế hoạch & chia tiền tour biker",
+ "Da Lat mountain ride": "Chuyến chạy Đà Lạt",
+ "Group fund": "Quỹ đoàn",
+ "(deleted)": "(đã xoá)",
+ "Offline {0}": "Mất sóng {0}",
+ "Syncing {0}": "Đang đồng bộ {0}",
+ "Sync is still loading, try again in 2 seconds": "Đang tải đồng bộ, thử lại sau 2 giây",
+ "Route ({0} bikes)": "Lộ trình ({0} xe)",
+ "{0} riders": "{0} người",
+ "Total spent": "Tổng chi",
+ "No date": "Chưa có ngày",
+ "Today": "Hôm nay",
+ "Day {0}": "Ngày {0}",
+ "Sunday": "Chủ nhật",
+ "Monday": "Thứ hai",
+ "Tuesday": "Thứ ba",
+ "Wednesday": "Thứ tư",
+ "Thursday": "Thứ năm",
+ "Friday": "Thứ sáu",
+ "Saturday": "Thứ bảy",
+ "Sun": "CN",
+ "Mon": "T2",
+ "Tue": "T3",
+ "Wed": "T4",
+ "Thu": "T5",
+ "Fri": "T6",
+ "Sat": "T7",
+ "Route plan": "Lộ trình",
+ "Share itinerary": "Chia sẻ lịch trình",
+ "Import My Maps": "Nhập từ My Maps",
+ "Start date": "Ngày khởi hành",
+ "Ride progress": "Tiến độ chạy",
+ "{0}/{1} stops": "{0}/{1} điểm dừng",
+ "{0} stops": "{0} điểm dừng",
+ "No route planned yet": "Chưa có lộ trình",
+ "Add start times, gas stops, pass viewpoints and homestays for each day. Tap once to open Google Maps while riding.": "Thêm giờ xuất phát, trạm xăng, đèo, điểm ngắm cảnh và homestay cho từng ngày. Bấm 1 chạm để mở Google Maps khi đang chạy.",
+ "+ Add the first leg": "+ Thêm chặng đầu tiên",
+ "Drew your route in Google My Maps? Open the map, tap the ⋮ menu next to its title, choose Export to KML/KMZ, then tap Import My Maps above.": "Đã vẽ lộ trình bằng Google My Maps? Mở bản đồ, bấm menu ⋮ cạnh tên bản đồ, chọn Xuất sang KML/KMZ, rồi bấm Nhập từ My Maps ở trên.",
+ "Mark stop as done": "Đánh dấu đã qua trạm này",
+ "Open Google Maps": "Mở Google Maps",
+ "Ride": "Chạy xe",
+ "Fuel": "Đổ xăng",
+ "Food / Coffee": "Ăn / Cà phê",
+ "Pass / Viewpoint": "Đèo / Điểm ngắm",
+ "Overnight": "Nghỉ đêm",
+ "Gear & Bike ({0}/{1})": "Đồ đoàn & Xe ({0}/{1})",
+ "Rooms ({0})": "Chia phòng ({0})",
+ "{0}/{1} done": "{0}/{1} xong",
+ "Shared group gear": "Đồ chung của đoàn",
+ "Bike check & personal gear": "Kiểm tra xe & đồ cá nhân",
+ "Mark as prepared": "Đánh dấu đã chuẩn bị",
+ "{0} is bringing this": "{0} sẽ mang",
+ "+ Tap to claim": "+ Bấm để nhận mang",
+ "Each rider checks their own": "Mỗi xe tự kiểm tra",
+ "Remove this item": "Xoá mục này",
+ "Add gear / to-do": "Thêm đồ / việc cần làm",
+ "+ Biker preset": "+ Bộ đồ biker",
+ "e.g. Tire repair kit, Rain jacket, Check the chain...": "Ví dụ: Bộ vá lốp, Áo mưa, Kiểm tra sên...",
+ "Each bike prepares its own": "Mỗi xe tự chuẩn bị",
+ "Gear group": "Nhóm đồ",
+ "Who brings it": "Ai mang",
+ "Unassigned": "Chưa phân",
+ "{0} brings it": "{0} mang",
+ "The gear checklist is empty": "Danh sách đồ đang trống",
+ "Tap <b>+ Biker preset</b> above to load 8 essentials (tire repair, electric pump, first aid, oil and brakes...) and assign who carries what.": "Bấm <b>+ Bộ đồ biker</b> ở trên để nạp 8 món cần thiết (vá lốp, bơm điện, y tế, nhớt và phanh...) rồi phân ai mang gì.",
+ "Pair up / group by room": "Chia cặp / xếp theo phòng",
+ "+ Add room": "+ Thêm phòng",
+ "Plan who shares a room or tent so check-in at the homestay is quick.": "Sắp trước ai ở chung phòng hoặc lều để nhận phòng homestay cho nhanh.",
+ "Auto-pair (2 per room)": "Tự chia cặp (2 người/phòng)",
+ "Groups of 3": "Nhóm 3 người",
+ "No room yet ({0} riders):": "Chưa có phòng ({0} người):",
+ "({0} riders)": "({0} người)",
+ "Assign riders": "Xếp người",
+ "Nobody assigned yet": "Chưa xếp ai",
+ "No overnight rooms yet": "Chưa có phòng qua đêm",
+ "Tap <b>Auto-pair (2 per room)</b> to split pairs fast, or create rooms yourself.": "Bấm <b>Tự chia cặp (2 người/phòng)</b> để chia nhanh, hoặc tự tạo phòng.",
+ "Add your crew in the Crew tab first.": "Hãy thêm anh em ở tab Đội xe trước.",
+ "Member": "Thành viên",
+ "Tap to add role, bike & phone": "Bấm để thêm vai trò, xe & số điện thoại",
+ "Call {0}": "Gọi {0}",
+ "Call": "Gọi",
+ "Nobody in the crew yet. Add names in the box above.": "Chưa có ai trong đoàn. Thêm tên ở ô phía trên.",
+ "Spent ({0})": "Đã chi ({0})",
+ "Budget": "Dự trù",
+ "No expenses logged yet": "Chưa có khoản chi nào",
+ "Tap the orange + button to log fuel, food and lodging (pay from the <b>Group fund</b> or have a rider cover it).": "Bấm nút + màu cam để ghi xăng, ăn uống, nghỉ đêm (trả từ <b>Quỹ đoàn</b> hoặc một người ứng trước).",
+ "Nobody in the crew yet": "Chưa có ai trong đoàn",
+ "Add your crew first, then you can split costs on the road.": "Hãy thêm anh em trước, rồi mới chia tiền dọc đường được.",
+ "Build the crew": "Lập đội xe",
+ "Paid from group fund": "Trả từ quỹ đoàn",
+ "{0} paid": "{0} trả",
+ "split with everyone": "chia đều cho cả đoàn",
+ "split {0} people": "chia cho {0} người",
+ "Build your crew first": "Lập đội xe trước đã",
+ "Add riders to the crew to collect the group fund.": "Thêm anh em vào đoàn để thu quỹ.",
+ "Collected": "Đã thu",
+ "Spent from fund": "Đã chi từ quỹ",
+ "Fund balance": "Quỹ còn lại",
+ "Group fund setup": "Thiết lập quỹ đoàn",
+ "Treasurer holding the cash": "Thủ quỹ giữ tiền",
+ "Contribution per rider": "Mức đóng mỗi người",
+ "e.g. 500k": "vd: 500k",
+ "Mark everyone as paid in full": "Đánh dấu cả đoàn đã đóng đủ",
+ "When logging an expense, pick <b>Group fund</b> as the source. Any leftover (or shortfall) held by the treasurer is settled automatically in the Settle up tab!": "Khi ghi khoản chi, chọn <b>Quỹ đoàn</b> làm nguồn trả. Tiền dư (hoặc thiếu) trong tay thủ quỹ sẽ tự cấn trừ ở tab Chốt sổ!",
+ "Paid into the fund": "Đã đóng vào quỹ",
+ "Holds fund": "Giữ quỹ",
+ "Paid {0}": "Đã đóng {0}",
+ "Not paid yet": "Chưa đóng",
+ "Enter amount": "Nhập số tiền",
+ "Total budget": "Tổng dự trù",
+ "Budget / rider": "Dự trù / người",
+ "Under budget": "Còn dưới dự trù",
+ "Over budget": "Vượt dự trù",
+ "Spent {0} / Budget {1}": "Đã chi {0} / Dự trù {1}",
+ "Add a pre-trip budget item": "Thêm khoản dự trù trước chuyến",
+ "e.g. Fuel for 600 km, Homestay...": "Ví dụ: Xăng cho 600 km, Homestay...",
+ "Total (e.g. 1.2m)": "Tổng (vd: 1.2tr)",
+ "Budget category": "Hạng mục dự trù",
+ "/rider": "/người",
+ "Delete budget item": "Xoá khoản dự trù",
+ "No budget yet": "Chưa có dự trù",
+ "Estimate fuel, food and lodging before the trip so everyone knows roughly how much to bring.": "Ước tính xăng, ăn uống, nghỉ đêm trước chuyến để ai cũng biết cần mang bao nhiêu tiền.",
+ "Settlement slip": "Phiếu chốt sổ",
+ "Average spend per rider": "Chi tiêu trung bình mỗi người",
+ "/ rider": "/ người",
+ "Total spent {0} across {1} riders ({2} expenses)": "Tổng chi {0} cho {1} người ({2} khoản)",
+ "Original budget: {0} ({1})": "Dự trù ban đầu: {0} ({1})",
+ "Group fund reconciliation": "Đối soát quỹ đoàn",
+ "Treasurer <b>{0}</b> collected <b>{1}</b>, spent <b>{2}</b> from the fund, so the fund now {3}. This balance is already included in the transfers below, so one round of payments settles everything!": "Thủ quỹ <b>{0}</b> đã thu <b>{1}</b>, chi <b>{2}</b> từ quỹ, nên quỹ hiện {3}. Số này đã được tính vào danh sách chuyển khoản bên dưới, chuyển một lượt là xong hết!",
+ "has a surplus of <b style=\"color:var(--ok)\">{0}</b>": "đang dư <b style=\"color:var(--ok)\">{0}</b>",
+ "is short by <b style=\"color:var(--danger)\">{0}</b>": "đang thiếu <b style=\"color:var(--danger)\">{0}</b>",
+ "Final transfers": "Chuyển khoản cuối cùng",
+ "Log some expenses and the app will work out the fewest transfers here.": "Ghi vài khoản chi, app sẽ tính ra số lệnh chuyển khoản ít nhất ở đây.",
+ "pays": "chuyển cho",
+ "Everyone is square, nobody owes anyone.": "Cả đoàn huề nhau, không ai nợ ai.",
+ "Share the settlement summary": "Gửi bảng chốt sổ",
+ "Share the full trip plan": "Gửi kế hoạch tour đầy đủ",
+ "Balance per rider": "Số dư từng người",
+ "fund {0}": "quỹ {0}",
+ "paid directly {0}": "tự trả {0}",
+ "holding surplus fund {0}": "đang giữ quỹ dư {0}",
+ "covering fund deficit {0}": "đang ứng bù quỹ thiếu {0}",
+ "nothing paid": "chưa trả gì",
+ "(gets back)": "(được nhận lại)",
+ "(owes)": "(còn nợ)",
+ "even": "huề",
+ "Share {0} ({1})": "Phần chia {0} ({1})",
+ "Add a route leg": "Thêm chặng lộ trình",
+ "Turn <strong>{0}</strong> into a shared log so the whole crew can open it on their phones: see the Maps route, claim gear, check rooms and log expenses in real time. It still works with no signal on a mountain pass and syncs once you are back online.": "Biến <strong>{0}</strong> thành sổ chung để cả đoàn mở trên điện thoại: xem lộ trình Maps, nhận đồ, xem phòng và ghi chi tiêu theo thời gian thực. Mất sóng trên đèo vẫn dùng được, có sóng lại sẽ tự đồng bộ.",
+ "Create a shared code for this trip": "Tạo mã chung cho cung này",
+ "Creating shared log...": "Đang tạo sổ chung...",
+ "Or join a shared log a friend created": "Hoặc vào sổ chung do bạn bè tạo",
+ "TRIP CODE (E.G. K7M4P9)": "MÃ CUNG (VD: K7M4P9)",
+ "Join": "Vào",
+ "Crew trip code": "Mã cung của đoàn",
+ "Offline: keep working as normal, it will sync when you have signal": "Mất sóng: cứ dùng bình thường, có sóng sẽ tự đồng bộ",
+ "Syncing to the cloud...": "Đang đồng bộ lên đám mây...",
+ "Connected live in real time": "Đã kết nối thời gian thực",
+ "Send the invite link to the crew": "Gửi link mời cho cả đoàn",
+ "Copy trip code ({0})": "Sao chép mã cung ({0})",
+ "Disconnect shared log (keep a private copy on this device)": "Ngắt sổ chung (giữ bản riêng trên máy này)",
+ "Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>{0}</strong> once and it will sync automatically every time you open the icon.": "Mẹo: trên iPhone, nếu cài app ra màn hình chính, hãy mở app và nhập mã <strong>{0}</strong> một lần, sau đó mỗi lần mở biểu tượng sẽ tự đồng bộ.",
+ "Trip codes are 6-12 letters/digits (no 0, 1, I or O)": "Mã cung gồm 6-12 chữ/số (không có 0, 1, I, O)",
+ "Joined shared log {0}": "Đã vào sổ chung {0}",
+ "Enter a leg or stop name": "Nhập tên chặng hoặc điểm dừng",
+ "Route updated": "Đã cập nhật lộ trình",
+ "Added to the route": "Đã thêm vào lộ trình",
+ "Remove this stop from the route?": "Xoá điểm dừng này khỏi lộ trình?",
+ "Stop deleted": "Đã xoá điểm dừng",
+ "That name is already in the crew": "Tên này đã có trong đoàn",
+ "Name cannot be empty": "Tên không được để trống",
+ "Rider profile saved": "Đã lưu hồ sơ",
+ "{0} is in existing expenses. Removing them also deletes the expenses they paid and re-splits the rest. Continue?": "{0} đang có trong các khoản chi. Xoá người này sẽ xoá luôn các khoản họ đã trả và chia lại phần còn lại. Tiếp tục?",
+ "Remove {0} from the crew?": "Xoá {0} khỏi đoàn?",
+ "Add your crew first to assign rooms": "Hãy thêm anh em trước để xếp phòng",
+ "Room {0}": "Phòng {0}",
+ "Rooms saved": "Đã lưu phòng",
+ "Delete this room?": "Xoá phòng này?",
+ "Room deleted": "Đã xoá phòng",
+ "Add your crew before assigning rooms": "Hãy thêm anh em trước khi xếp phòng",
+ "Everyone already has a room. Re-split from scratch in groups of {0}?": "Ai cũng đã có phòng. Chia lại từ đầu theo nhóm {0}?",
+ "Room {0} ({1} riders)": "Phòng {0} ({1} người)",
+ "Double room": "Phòng đôi",
+ "Single room / add more": "Phòng đơn / thêm người",
+ "Room for {0}": "Phòng cho {0} người",
+ "Set up {0} rooms": "Đã tạo {0} phòng",
+ "Add your crew first": "Hãy thêm anh em trước",
+ "{0} left": "còn {0}",
+ "Enter a valid amount, e.g. 250000 or 250k": "Nhập số tiền hợp lệ, vd: 250000 hoặc 250k",
+ "Choose who paid": "Chọn ai trả",
+ "Pick at least 1 person to split with": "Chọn ít nhất 1 người để chia",
+ "Changes saved": "Đã lưu thay đổi",
+ "Expense saved": "Đã lưu khoản chi",
+ "Delete this expense?": "Xoá khoản chi này?",
+ "Expense deleted": "Đã xoá khoản chi",
+ "The biker preset is already in your list": "Bộ đồ biker đã có trong danh sách",
+ "Loaded {0} biker items": "Đã nạp {0} món đồ biker",
+ "Add riders in the Crew tab to assign gear": "Thêm anh em ở tab Đội xe để phân đồ",
+ "Enter a valid contribution per rider first (e.g. 500k)": "Nhập mức đóng mỗi người hợp lệ trước (vd: 500k)",
+ "Recorded everyone's {0}/rider contribution": "Đã ghi cả đoàn đóng {0}/người",
+ "Amount {0} has paid into the Group fund (enter 0 if unpaid, shortcuts like 500k work):": "Số tiền {0} đã đóng vào quỹ đoàn (nhập 0 nếu chưa đóng, gõ tắt như 500k được):",
+ "Updated {0}'s fund": "Đã cập nhật quỹ của {0}",
+ "Shared log enabled, code {0}": "Đã bật sổ chung, mã {0}",
+ "🏍️ Trip plan & shared expense log \"{0}\" (Code: {1})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n{2}": "🏍️ Kế hoạch tour & sổ chi tiêu chung \"{0}\" (Mã: {1})\nBấm link để xem lộ trình Maps, nhận đồ, xem phòng và ghi chi tiêu trực tiếp:\n{2}",
+ "Copied code {0}": "Đã sao chép mã {0}",
+ "Trip code:": "Mã cung:",
+ "Disconnect this device from shared log {0}? The current data stays on this device as a private copy.": "Ngắt máy này khỏi sổ chung {0}? Dữ liệu hiện tại vẫn giữ trên máy như một bản riêng.",
+ "Switched to private storage on this device": "Đã chuyển sang lưu riêng trên máy này",
+ "Enter a valid budget amount, e.g. 1.2m": "Nhập số tiền dự trù hợp lệ, vd: 1.2tr",
+ "Budget item added": "Đã thêm khoản dự trù",
+ "🏍️ TRIP SETTLEMENT: {0}\nTotal spent: {1} | {2} riders | Average: {3}/rider\n": "🏍️ CHỐT SỔ TOUR: {0}\nTổng chi: {1} | {2} người | Trung bình: {3}/người\n",
+ "Group fund (held by {0}): collected {1}, spent {2}, balance {3}\n": "Quỹ đoàn (thủ quỹ {0} giữ): đã thu {1}, đã chi {2}, còn {3}\n",
+ "• {0}: {1} (paid by {2})\n": "• {0}: {1} ({2} trả)\n",
+ "\n⚡ Final transfers:\n": "\n⚡ Chuyển khoản cuối cùng:\n",
+ "- {0} pays {1}: {2}": "- {0} chuyển cho {1}: {2}",
+ "\n\n🔗 Shared log ({0}): {1}": "\n\n🔗 Sổ chung ({0}): {1}",
+ "🏍️ TRIP PLAN: {0}\n": "🏍️ KẾ HOẠCH TOUR: {0}\n",
+ "Departure: {0}": "Khởi hành: {0}",
+ "Total route: ~{0} km": "Tổng lộ trình: ~{0} km",
+ "Not set yet": "Chưa có",
+ "\n📍 ITINERARY:\n": "\n📍 LỊCH TRÌNH:\n",
+ "\n🛏️ ROOMS / TENTS:\n": "\n🛏️ PHÒNG / LỀU:\n",
+ "Empty": "Trống",
+ "\n🧰 GROUP GEAR ASSIGNMENTS:\n": "\n🧰 PHÂN CÔNG ĐỒ ĐOÀN:\n",
+ "\n💰 BUDGET: {0} (~{1}/rider)": "\n💰 DỰ TRÙ: {0} (~{1}/người)",
+ " | Fund contribution: {0}/rider": " | Đóng quỹ: {0}/người",
+ "\n🔗 Open the live shared log ({0}): {1}": "\n🔗 Mở sổ chung trực tuyến ({0}): {1}",
+ "Copied, paste it into your group chat": "Đã sao chép, dán vào nhóm chat nhé",
+ "Copy this text:": "Sao chép đoạn này:",
+ "Leave shared log {0} on this device": "Rời sổ chung {0} trên máy này",
+ "New trip": "Cung mới",
+ "Keep the same {0} riders (with bike & phone info) from \"{1}\" in the new trip?": "Giữ nguyên {0} người (kèm xe & số điện thoại) từ \"{1}\" cho cung mới?",
+ "Opened trip \"{0}\"": "Đã mở cung \"{0}\"",
+ "Remove shared log \"{0}\" ({1}) from this device? The cloud data stays for the whole crew, and you can rejoin any time with code {1}.": "Gỡ sổ chung \"{0}\" ({1}) khỏi máy này? Dữ liệu trên mạng vẫn còn cho cả đoàn, bạn có thể vào lại bất cứ lúc nào bằng mã {1}.",
+ "Delete trip \"{0}\" with its whole route and expenses on this device?": "Xoá cung \"{0}\" cùng toàn bộ lộ trình và chi tiêu trên máy này?",
+ "Left the shared log on this device": "Đã rời sổ chung trên máy này",
+ "Trip deleted": "Đã xoá cung",
+ "Saved file {0}": "Đã lưu file {0}",
+ "Imported \"{0}\"": "Đã nhập \"{0}\"",
+ "That file is not in this app's format": "File này không đúng định dạng của app",
+ "{0} expenses": "{0} khoản chi",
+ "Could not read that file. Export it from My Maps as KML or KMZ.": "Không đọc được file này. Hãy xuất từ My Maps ở dạng KML hoặc KMZ.",
+ "No map points found in that file": "Không tìm thấy điểm nào trong file này",
+ "That map has too many points (max {0})": "Bản đồ có quá nhiều điểm (tối đa {0})",
+ "A trip can have at most 60 days": "Một cung tối đa 60 ngày",
+ "Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.": "Nhập {0} điểm từ {1} lớp bản đồ thành điểm dừng lộ trình? Mỗi lớp thành một ngày, thêm sau các ngày đang có.",
+ "Imported {0} stops from My Maps": "Đã nhập {0} điểm dừng từ My Maps",
+ "Imported {0} stops. {1} leg(s) without a route line use straight-line distance.": "Đã nhập {0} điểm dừng. {1} chặng không có đường vẽ nên tính km theo đường chim bay.",
+ "Point {0}": "Điểm {0}",
+ "Avg per rider": "TB mỗi người",
+ "Per rider": "Mỗi người",
+ "Riding crew ({0} riders, {1} bikes)": "Đội xe ({0} người, {1} xe)",
+ "Add to the crew": "Thêm vào đoàn",
+ "Tap a person below to set role, bike/plate, phone and seat. Pillion passengers count as crew members too.": "Bấm vào tên bên dưới để gắn vai trò, dòng xe/biển số, số điện thoại và chỗ ngồi. Người ngồi sau cũng được tính là thành viên của đoàn.",
+ "Seat": "Chỗ ngồi",
+ "Own bike (rider)": "Tự lái xe (rider)",
+ "Pillion of {0}": "Ngồi sau xe {0}",
+ "Pillion": "Ngồi sau",
+ "+ Pillion": "+ Ngồi sau",
+ "This rider has a pillion, so they must ride their own bike.": "Người này đang chở một người ngồi sau nên phải tự lái xe.",
+ "Type the pillion's name, then tap Add": "Gõ tên người ngồi sau rồi bấm Thêm",
+ "\nCrew ({0} riders, {1} bikes): ": "\nĐội xe ({0} người, {1} xe): ",
+ "Shared log": "Sổ chung",
+ "Spent · {0}% budget": "Đã chi · {0}% dự trù"
+};
+let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'vi' ? 'vi' : 'en'; } catch { return 'en'; } })();
+const L = (en, ...args) => {
+  let out = (lang === 'vi' && VI[en]) || en;
+  if (args.length) out = out.replace(/\{(\d+)\}/g, (m, i) => (args[i] ?? ''));
+  return out;
+};
+const numLoc = n => Math.round(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
+const askOk = m => confirm(L(m));
+const askText = (m, d) => prompt(L(m), d);
+
 const KEY = 'chia-tien-tour-v2';
 const FUND_ID = '__FUND__';
 const FIREBASE_CONFIG = {
@@ -806,7 +1207,8 @@ const LEGACY_SVG = {
   'Vui chơi': ICONS.coffee, 'Khác': ICONS.ticket
 };
 const CAT_EN = {'Xăng dầu':'Fuel','Ăn uống':'Food','Nghỉ đêm':'Lodging','Sửa xe':'Bike repair','Cà phê / Trạm':'Coffee / Stops','Vé / Khác':'Tickets / Other','Di chuyển':'Transport','Ở':'Lodging','Vé tham quan':'Tickets','Vui chơi':'Fun','Khác':'Other'};
-const catLabel = n => CAT_EN[n] || n;
+const catLabel = n => lang === 'vi' ? n : (CAT_EN[n] || n);
+const roleName = r => lang === 'vi' ? (r.id || 'Thành viên') : r.label;
 const catSvg = n => (CATS.find(c => c.name === n)?.svg) || LEGACY_SVG[n] || ICONS.ticket;
 
 const STOP_KINDS = [
@@ -844,7 +1246,7 @@ const genRoomCode = () => {
 const validRoomCode = c => /^[A-Z2-9]{6,12}$/.test(c);
 
 const $ = id => document.getElementById(id);
-const fmt = n => Math.round(n).toLocaleString('en-US') + '₫';
+const fmt = n => numLoc(n) + '₫';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 
@@ -857,7 +1259,8 @@ const normalizeTrip = raw => ({
   fundTarget: Number(raw.fundTarget) || 0,
   members: Array.isArray(raw.members) ? raw.members.map((m, i) => ({
     id: m.id || uid(), name: m.name || 'Rider', created: Number(m.created) || (Date.now() + i),
-    role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0
+    role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0,
+    pillionOf: m.pillionOf || ''
   })) : [],
   expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
   stops: Array.isArray(raw.stops) ? raw.stops : [],
@@ -884,13 +1287,23 @@ function load() {
     }
   } catch {}
   let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
-  const t = normalizeTrip({name: old?.trip || 'Da Lat mountain ride', members: old?.members || [], expenses: old?.expenses || []});
+  const t = normalizeTrip({name: old?.trip || L('Da Lat mountain ride'), members: old?.members || [], expenses: old?.expenses || []});
   return {currentId: t.id, trips: [t]};
 }
 let state = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const trip = () => state.trips.find(t => t.id === state.currentId) || state.trips[0];
-const nameOf = (id, t = trip()) => id === FUND_ID ? 'Group fund' : (t.members.find(m => m.id === id) || {name: '(deleted)'}).name;
+const nameOf = (id, t = trip()) => id === FUND_ID ? L('Group fund') : (t.members.find(m => m.id === id) || {name: L('(deleted)')}).name;
+
+/* Pillion passengers are crew members whose pillionOf points at the rider they sit behind. */
+const riderOf = (m, t = trip()) => m.pillionOf ? t.members.find(x => x.id === m.pillionOf && x.id !== m.id && !x.pillionOf) : undefined;
+const pillionsOf = (rid, t = trip()) => t.members.filter(x => x.pillionOf === rid && riderOf(x, t));
+const bikeCount = (t = trip()) => t.members.filter(m => !riderOf(m, t)).length;
+const crewOrder = (t = trip()) => {
+  const out = [];
+  t.members.filter(m => !riderOf(m, t)).forEach(m => { out.push(m); pillionsOf(m.id, t).forEach(p => out.push(p)); });
+  return out;
+};
 
 function getTreasurerId(t) {
   if (t.treasurerId && t.members.some(m => m.id === t.treasurerId)) return t.treasurerId;
@@ -933,11 +1346,11 @@ function updateSyncPill() {
   const t = trip();
   const btn = $('syncBtn'), lbl = $('syncLabel');
   btn.classList.remove('live', 'pending');
-  if (!t.code) { lbl.textContent = 'Enable shared log'; return; }
+  if (!t.code) { lbl.textContent = L('Shared log'); return; }
   const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
   if (anyPending) {
     btn.classList.add('pending');
-    lbl.textContent = (!isOnline ? 'Offline ' : 'Syncing ') + t.code;
+    lbl.textContent = L(!isOnline ? 'Offline {0}' : 'Syncing {0}', t.code);
   } else {
     btn.classList.add('live');
     lbl.textContent = t.code;
@@ -969,7 +1382,8 @@ function cleanMemberDoc(m) {
     role: String(m.role || '').slice(0, 40),
     bike: String(m.bike || '').trim().slice(0, 80),
     phone: String(m.phone || '').trim().slice(0, 24),
-    fundPaid: Math.max(0, Math.min(10000000000, Math.round(Number(m.fundPaid) || 0)))
+    fundPaid: Math.max(0, Math.min(10000000000, Math.round(Number(m.fundPaid) || 0))),
+    ...(m.pillionOf ? {pillionOf: String(m.pillionOf).slice(0, 40)} : {})
   };
 }
 function cleanExpenseDoc(e) {
@@ -1199,20 +1613,20 @@ function settle(bal) {
 }
 
 const dayLabel = d => {
-  if (!d) return 'No date';
-  if (d === today()) return 'Today';
+  if (!d) return L('No date');
+  if (d === today()) return L('Today');
   const [y, m, dd] = d.split('-');
-  const wd = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+y, m - 1, +dd).getDay()];
+  const wd = L(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+y, m - 1, +dd).getDay()]);
   return `${wd}, ${+dd}/${+m}/${y}`;
 };
 
 function routeDayTitle(startDate, dayNum) {
-  if (!startDate) return `Day ${dayNum}`;
+  if (!startDate) return L('Day {0}', dayNum);
   const [y, m, d] = startDate.split('-').map(Number);
-  if (!y || !m || !d) return `Day ${dayNum}`;
+  if (!y || !m || !d) return L('Day {0}', dayNum);
   const dt = new Date(y, m - 1, d + (dayNum - 1));
-  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
-  return `Day ${dayNum} (${wd}, ${dt.getDate()}/${dt.getMonth() + 1})`;
+  const wd = L(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()]);
+  return `${L('Day {0}', dayNum)} (${wd}, ${dt.getDate()}/${dt.getMonth() + 1})`;
 }
 
 const mapsHref = place => {
@@ -1241,15 +1655,16 @@ function render(fromSnapshot = false) {
   const calc = compute(t);
   const {bal, total, cats, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal, budgetCats} = calc;
   const n = t.members.length;
+  const bikes = bikeCount(t);
   const totalKm = (t.stops || []).reduce((s, x) => s + (Number(x.km) || 0), 0);
   const doneStops = (t.stops || []).filter(x => x.done).length;
 
   $('tripTitle').textContent = t.name;
-  $('gaugeRouteLbl').textContent = totalKm > 0 ? `Route (${n} bikes)` : 'Crew';
-  $('gaugeRouteVal').textContent = totalKm > 0 ? `${totalKm} km` : `${n} riders`;
-  $('gaugeTotalLbl').textContent = budgetTotal > 0 ? `Spent / Budget ${Math.round(total / budgetTotal * 100)}%` : 'Total spent';
+  $('gaugeRouteLbl').textContent = totalKm > 0 ? L('Route ({0} bikes)', bikes) : L('Crew');
+  $('gaugeRouteVal').textContent = totalKm > 0 ? `${totalKm} km` : L('{0} riders', n);
+  $('gaugeTotalLbl').textContent = budgetTotal > 0 ? L('Spent · {0}% budget', Math.round(total / budgetTotal * 100)) : L('Total spent');
   $('gaugeTotal').textContent = total > 0 ? fmt(total) : (budgetTotal > 0 ? '~' + fmt(budgetTotal) : '0₫');
-  $('gaugePerLbl').textContent = total > 0 ? 'Avg per bike' : (budgetTotal > 0 ? 'Budget / bike' : 'Per bike');
+  $('gaugePerLbl').textContent = total > 0 ? L('Avg per rider') : (budgetTotal > 0 ? L('Budget / rider') : L('Per rider'));
   $('gaugePer').textContent = n ? fmt((total > 0 ? total : budgetTotal) / n) : '0₫';
 
   syncUrlBar(t);
@@ -1275,17 +1690,17 @@ function renderRouteView(t, totalKm, doneStops) {
   const headHtml = `
     <div class="card">
       <div class="card-head">
-        <h2>Route plan</h2>
-        ${stops.length ? '<button class="btn sm ghost" id="sharePlanBtn">Share itinerary</button>' : ''}
+        <h2>${L('Route plan')}</h2>
+        <div class="row" style="gap:6px;flex:0 0 auto">${stops.length ? `<button class="btn sm ghost" id="sharePlanBtn">${L('Share itinerary')}</button>` : ''}<button class="btn sm ghost" id="importKmlBtn">${L('Import My Maps')}</button></div>
       </div>
       <div class="grid-2" style="align-items:end">
         <div>
-          <label class="field-label" for="routeStartDate">Start date</label>
+          <label class="field-label" for="routeStartDate">${L('Start date')}</label>
           <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}">
         </div>
         <div class="stat-box" style="padding:11px 12px">
-          <div class="lbl">Ride progress</div>
-          <div class="val" style="color:var(--tach)">${stops.length ? `${doneStops}/${stops.length} stops` : '0 stops'}${totalKm ? `, ${totalKm}km` : ''}</div>
+          <div class="lbl">${L('Ride progress')}</div>
+          <div class="val" style="color:var(--accent)">${stops.length ? L('{0}/{1} stops', doneStops, stops.length) : L('{0} stops', 0)}${totalKm ? `, ${totalKm}km` : ''}</div>
         </div>
       </div>
     </div>`;
@@ -1294,9 +1709,10 @@ function renderRouteView(t, totalKm, doneStops) {
     el.innerHTML = headHtml + `
       <div class="empty">
         ${ICONS.road}
-        <strong>No route planned yet</strong>
-        Add start times, gas stops, pass viewpoints and homestays for each day. Tap once to open Google Maps while riding.
-        <div class="actions-row"><button class="btn" id="addFirstStopBtn">+ Add the first leg</button></div>
+        <strong>${L('No route planned yet')}</strong>
+        ${L('Add start times, gas stops, pass viewpoints and homestays for each day. Tap once to open Google Maps while riding.')}
+        <div class="actions-row"><button class="btn" id="addFirstStopBtn">${L('+ Add the first leg')}</button></div>
+        <div class="hint" style="margin-top:12px">${L('Drew your route in Google My Maps? Open the map, tap the ⋮ menu next to its title, choose Export to KML/KMZ, then tap Import My Maps above.')}</div>
       </div>`;
     return;
   }
@@ -1306,23 +1722,23 @@ function renderRouteView(t, totalKm, doneStops) {
   el.innerHTML = headHtml + Object.keys(byDay).sort((a, b) => a - b).map(day => {
     const list = byDay[day];
     const dayKm = list.reduce((sum, x) => sum + (Number(x.km) || 0), 0);
-    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : list.length + ' stops'}</span></div>
+    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : L('{0} stops', list.length)}</span></div>
       <div class="list">${list.map(s => {
         const k = STOP_KINDS.find(x => x.id === s.kind) || STOP_KINDS[0];
         const mUrl = mapsHref(s.place);
         return `<div class="stop-row ${s.done ? 'done' : ''}">
-          <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="Mark stop as done">${ICONS.check}</button>
+          <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="${esc(L('Mark stop as done'))}">${ICONS.check}</button>
           <div class="stop-body" data-edit-stop="${esc(s.id)}">
             <div class="stop-meta">
               ${s.time ? `<span class="time-tag">${esc(s.time)}</span>` : ''}
-              <span class="kind-tag">${esc(k.label)}</span>
+              <span class="kind-tag">${esc(L(k.label))}</span>
               ${s.km ? `<span class="km-tag">+${Number(s.km)} km</span>` : ''}
             </div>
             <div class="stop-title">${esc(s.title)}</div>
             ${s.place && !/^https?:\/\//i.test(s.place) ? `<div class="stop-note">📍 ${esc(s.place)}</div>` : ''}
             ${s.note ? `<div class="stop-note">${esc(s.note)}</div>` : ''}
           </div>
-          ${mUrl ? `<a class="map-btn" href="${esc(mUrl)}" target="_blank" rel="noopener" aria-label="Open Google Maps">${ICONS.pin}Maps</a>` : ''}
+          ${mUrl ? `<a class="map-btn" href="${esc(mUrl)}" target="_blank" rel="noopener" aria-label="${esc(L('Open Google Maps'))}">${ICONS.pin}Maps</a>` : ''}
         </div>`;
       }).join('')}</div>`;
   }).join('');
@@ -1340,24 +1756,24 @@ function renderPrepView(t) {
 
   const switchHtml = `
     <div class="seg" role="tablist">
-      <button role="tab" data-prep-sub="gear" aria-selected="${prepSub === 'gear'}">Gear & Bike (${doneGears}/${gears.length})</button>
-      <button role="tab" data-prep-sub="rooms" aria-selected="${prepSub === 'rooms'}">Rooms (${rooms.length})</button>
+      <button role="tab" data-prep-sub="gear" aria-selected="${prepSub === 'gear'}">${esc(L('Gear & Bike ({0}/{1})', doneGears, gears.length))}</button>
+      <button role="tab" data-prep-sub="rooms" aria-selected="${prepSub === 'rooms'}">${esc(L('Rooms ({0})', rooms.length))}</button>
     </div>`;
 
   if (prepSub === 'gear') {
     const renderGearGroup = (grp, title) => {
       const items = gears.filter(g => (g.group || 'team') === grp);
       if (!items.length) return '';
-      return `<div class="day"><span>${title}</span><span>${items.filter(x => x.done).length}/${items.length} done</span></div>
+      return `<div class="day"><span>${title}</span><span>${L('{0}/{1} done', items.filter(x => x.done).length, items.length)}</span></div>
         <div class="list">${items.map(g => {
           const hasOwner = g.assignee && t.members.some(m => m.id === g.assignee);
           return `<div class="gear-row ${g.done ? 'done' : ''}">
-            <button class="check-btn ${g.done ? 'on' : ''}" data-toggle-gear="${esc(g.id)}" aria-label="Mark as prepared">${ICONS.check}</button>
+            <button class="check-btn ${g.done ? 'on' : ''}" data-toggle-gear="${esc(g.id)}" aria-label="${esc(L('Mark as prepared'))}">${ICONS.check}</button>
             <div class="gear-main">
               <div class="gear-title">${esc(g.title)}</div>
-              ${grp === 'team' ? `<button class="assign-btn ${hasOwner ? 'taken' : ''}" data-cycle-gear="${esc(g.id)}">${hasOwner ? '🎒 ' + esc(nameOf(g.assignee, t)) + ' is bringing this' : '+ Tap to claim'}</button>` : '<span class="muted" style="font-size:12px">Each rider checks their own</span>'}
+              ${grp === 'team' ? `<button class="assign-btn ${hasOwner ? 'taken' : ''}" data-cycle-gear="${esc(g.id)}">${hasOwner ? '🎒 ' + esc(L('{0} is bringing this', nameOf(g.assignee, t))) : esc(L('+ Tap to claim'))}</button>` : `<span class="muted" style="font-size:12px">${L('Each rider checks their own')}</span>`}
             </div>
-            <button class="icon-btn" data-del-gear="${esc(g.id)}" aria-label="Remove this item">
+            <button class="icon-btn" data-del-gear="${esc(g.id)}" aria-label="${esc(L('Remove this item'))}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>`;
         }).join('')}</div>`;
@@ -1366,83 +1782,110 @@ function renderPrepView(t) {
     el.innerHTML = switchHtml + `
       <div class="card">
         <div class="card-head">
-          <h2>Add gear / to-do</h2>
-          <button class="btn sm ghost" id="presetGearBtn">+ Biker preset</button>
+          <h2>${L('Add gear / to-do')}</h2>
+          <button class="btn sm ghost" id="presetGearBtn">${L('+ Biker preset')}</button>
         </div>
         <form id="gearForm">
           <div class="row" style="margin-bottom:8px">
-            <input class="input grow" id="gearTitle" maxlength="160" placeholder="e.g. Tire repair kit, Rain jacket, Check the chain..." autocomplete="off">
-            <button class="btn" type="submit">Add</button>
+            <input class="input grow" id="gearTitle" maxlength="160" placeholder="${esc(L('e.g. Tire repair kit, Rain jacket, Check the chain...'))}" autocomplete="off">
+            <button class="btn" type="submit">${L('Add')}</button>
           </div>
           <div class="grid-2">
-            <select class="input" id="gearGroup" aria-label="Gear group">
-              <option value="team">Shared group gear</option>
-              <option value="bike">Each bike prepares its own</option>
+            <select class="input" id="gearGroup" aria-label="${esc(L('Gear group'))}">
+              <option value="team">${L('Shared group gear')}</option>
+              <option value="bike">${L('Each bike prepares its own')}</option>
             </select>
-            <select class="input" id="gearAssignee" aria-label="Who brings it">
-              <option value="">Unassigned</option>
-              ${t.members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} brings it</option>`).join('')}
+            <select class="input" id="gearAssignee" aria-label="${esc(L('Who brings it'))}">
+              <option value="">${L('Unassigned')}</option>
+              ${t.members.map(m => `<option value="${esc(m.id)}">${esc(L('{0} brings it', m.name))}</option>`).join('')}
             </select>
           </div>
         </form>
       </div>
       ${gears.length
-        ? renderGearGroup('team', 'Shared group gear') + renderGearGroup('bike', 'Bike check & personal gear')
-        : `<div class="empty">${ICONS.wrench}<strong>The gear checklist is empty</strong>Tap <b>+ Biker preset</b> above to load 8 essentials (tire repair, electric pump, first aid, oil and brakes...) and assign who carries what.</div>`}`;
+        ? renderGearGroup('team', L('Shared group gear')) + renderGearGroup('bike', L('Bike check & personal gear'))
+        : `<div class="empty">${ICONS.wrench}<strong>${L('The gear checklist is empty')}</strong>${L('Tap <b>+ Biker preset</b> above to load 8 essentials (tire repair, electric pump, first aid, oil and brakes...) and assign who carries what.')}</div>`}`;
   } else {
     el.innerHTML = switchHtml + `
       <div class="card">
         <div class="card-head">
-          <h2>Pair up / group by room</h2>
-          <button class="btn sm" id="addRoomBtn">+ Add room</button>
+          <h2>${L('Pair up / group by room')}</h2>
+          <button class="btn sm" id="addRoomBtn">${L('+ Add room')}</button>
         </div>
-        <div class="muted" style="margin-bottom:10px">Plan who shares a room or tent so check-in at the homestay is quick.</div>
+        <div class="muted" style="margin-bottom:10px">${L('Plan who shares a room or tent so check-in at the homestay is quick.')}</div>
         <div class="row">
-          <button class="btn sm ghost grow" data-autopair="2">Auto-pair (2 per room)</button>
-          <button class="btn sm ghost grow" data-autopair="3">Groups of 3</button>
+          <button class="btn sm ghost grow" data-autopair="2">${L('Auto-pair (2 per room)')}</button>
+          <button class="btn sm ghost grow" data-autopair="3">${L('Groups of 3')}</button>
         </div>
       </div>
-      ${t.members.length && unassigned.length ? `<div class="unassigned-box"><strong style="color:var(--tach)">No room yet (${unassigned.length} riders):</strong> ${unassigned.map(m => esc(m.name)).join(', ')}</div>` : ''}
+      ${t.members.length && unassigned.length ? `<div class="unassigned-box"><strong style="color:var(--accent)">${esc(L('No room yet ({0} riders):', unassigned.length))}</strong> ${unassigned.map(m => esc(m.name)).join(', ')}</div>` : ''}
       ${rooms.length ? rooms.map(r => {
         const validMems = (r.members || []).filter(id => t.members.some(m => m.id === id));
         return `<div class="room-card">
           <div class="room-head">
             <div>
-              <h3>${esc(r.name)} <span class="muted" style="font-weight:500">(${validMems.length} riders)</span></h3>
+              <h3>${esc(r.name)} <span class="muted" style="font-weight:500">${esc(L('({0} riders)', validMems.length))}</span></h3>
               ${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}
             </div>
-            <button class="btn sm ghost" data-edit-room="${esc(r.id)}">Assign riders</button>
+            <button class="btn sm ghost" data-edit-room="${esc(r.id)}">${L('Assign riders')}</button>
           </div>
           <div class="room-badges">
-            ${validMems.length ? validMems.map(id => `<span class="rider-chip">🛏️ ${esc(nameOf(id, t))}</span>`).join('') : '<span class="muted">Nobody assigned yet</span>'}
+            ${validMems.length ? validMems.map(id => `<span class="rider-chip">🛏️ ${esc(nameOf(id, t))}</span>`).join('') : `<span class="muted">${L('Nobody assigned yet')}</span>`}
           </div>
         </div>`;
-      }).join('') : `<div class="empty">${ICONS.camp}<strong>No overnight rooms yet</strong>${t.members.length ? 'Tap <b>Auto-pair (2 per room)</b> to split pairs fast, or create rooms yourself.' : 'Add your crew in the Crew tab first.'}</div>`}`;
+      }).join('') : `<div class="empty">${ICONS.camp}<strong>${L('No overnight rooms yet')}</strong>${t.members.length ? L('Tap <b>Auto-pair (2 per room)</b> to split pairs fast, or create rooms yourself.') : L('Add your crew in the Crew tab first.')}</div>`}`;
   }
 }
 
 /* 3. Render Đội Xe */
+function seatOptions(t, forId = null) {
+  const me = forId ? t.members.find(x => x.id === forId) : null;
+  const iHavePillion = me ? pillionsOf(me.id, t).length > 0 : false;
+  const list = [{value: '', label: L('Own bike (rider)'), ok: true}];
+  if (!iHavePillion) {
+    crewOrder(t).filter(r => !riderOf(r, t) && r.id !== forId).forEach(r => {
+      const taken = pillionsOf(r.id, t).some(p => p.id !== forId);
+      list.push({value: r.id, label: L('Pillion of {0}', r.name), ok: !taken});
+    });
+  }
+  return {list, iHavePillion};
+}
+function renderSeatSelect(t) {
+  const sel = $('memberSeat');
+  if (!sel) return;
+  const {list} = seatOptions(t);
+  const keep = sel.value;
+  sel.innerHTML = list.filter(o => o.ok).map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+  if (list.some(o => o.ok && o.value === keep)) sel.value = keep;
+}
 function renderMembersView(t) {
   const n = t.members.length;
-  $('memberList').innerHTML = n ? `<h2>Riding crew (${n} riders)</h2>` + t.members.map(m => {
+  renderSeatSelect(t);
+  $('memberList').innerHTML = n ? `<h2>${esc(L('Riding crew ({0} riders, {1} bikes)', n, bikeCount(t)))}</h2>` + crewOrder(t).map(m => {
     const rObj = ROLES.find(r => r.id === m.role);
     const cleanTel = String(m.phone || '').replace(/[^\d+]/g, '');
     const roomObj = (t.rooms || []).find(r => (r.members || []).includes(m.id));
-    const subParts = [m.bike, roomObj ? roomObj.name : '', m.phone].filter(Boolean);
-    return `<div class="member">
+    const rider = riderOf(m, t);
+    const subParts = [rider ? L('Pillion of {0}', rider.name) : m.bike, roomObj ? roomObj.name : '', m.phone].filter(Boolean);
+    const canAddPillion = !rider && !pillionsOf(m.id, t).length;
+    return `<div class="member ${rider ? 'pillion' : ''}">
       <div class="who" data-edit-member="${esc(m.id)}">
         <span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>
         <div class="who-info">
           <div class="who-name">
             <span>${esc(m.name)}</span>
-            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(rObj?.label || m.role)}</span>` : ''}
+            ${rider ? `<span class="role-tag seat">${esc(L('Pillion'))}</span>` : ''}
+            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(rObj ? roleName(rObj) : m.role)}</span>` : ''}
           </div>
-          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : 'Tap to add role, bike & phone'}</div>
+          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : esc(L('Tap to add role, bike & phone'))}</div>
         </div>
       </div>
-      ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="Call ${esc(m.name)}">${ICONS.phone}Call</a>` : ''}
+      <div class="m-actions">
+        ${canAddPillion ? `<button class="pillion-btn" data-add-pillion="${esc(m.id)}">${esc(L('+ Pillion'))}</button>` : ''}
+        ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="${esc(L('Call {0}', m.name))}">${ICONS.phone}${L('Call')}</a>` : ''}
+      </div>
     </div>`;
-  }).join('') : `<div class="muted">Nobody in the crew yet. Add names in the box above.</div>`;
+  }).join('') : `<div class="muted">${L('Nobody in the crew yet. Add names in the box above.')}</div>`;
 }
 
 /* 4. Render Chi Tiêu (Thực chi | Group fund | Dự trù) */
@@ -1453,17 +1896,17 @@ function renderExpensesView(t, calc) {
 
   const segHtml = `
     <div class="seg" role="tablist">
-      <button role="tab" data-exp-sub="log" aria-selected="${expSub === 'log'}">Spent (${t.expenses.length})</button>
-      <button role="tab" data-exp-sub="fund" aria-selected="${expSub === 'fund'}">Group fund</button>
-      <button role="tab" data-exp-sub="budget" aria-selected="${expSub === 'budget'}">Budget</button>
+      <button role="tab" data-exp-sub="log" aria-selected="${expSub === 'log'}">${esc(L('Spent ({0})', t.expenses.length))}</button>
+      <button role="tab" data-exp-sub="fund" aria-selected="${expSub === 'fund'}">${L('Group fund')}</button>
+      <button role="tab" data-exp-sub="budget" aria-selected="${expSub === 'budget'}">${L('Budget')}</button>
     </div>`;
 
   if (expSub === 'log') {
     if (!t.expenses.length) {
       const motoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l3 4.5h2.5M13 6h3l2.5 11.5M8 10l-2-3H4"/></svg>';
       el.innerHTML = segHtml + (n
-        ? `<div class="empty">${motoSvg}<strong>No expenses logged yet</strong>Tap the orange + button to log fuel, food and lodging (pay from the <b>Group fund</b> or have a rider cover it).</div>`
-        : `<div class="empty">${motoSvg}<strong>Nobody in the crew yet</strong>Add your crew first, then you can split costs on the road.<div class="actions-row"><button class="btn" data-goto="members">Build the crew</button></div></div>`);
+        ? `<div class="empty">${motoSvg}<strong>${L('No expenses logged yet')}</strong>${L('Tap the orange + button to log fuel, food and lodging (pay from the <b>Group fund</b> or have a rider cover it).')}</div>`
+        : `<div class="empty">${motoSvg}<strong>${L('Nobody in the crew yet')}</strong>${L('Add your crew first, then you can split costs on the road.')}<div class="actions-row"><button class="btn" data-goto="members">${L('Build the crew')}</button></div></div>`);
       return;
     }
     const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.ts - a.ts));
@@ -1477,45 +1920,45 @@ function renderExpensesView(t, calc) {
         return `<button class="item" data-edit="${esc(e.id)}">
           <span class="cat-dot" aria-hidden="true">${catSvg(e.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(e.desc)}</span>
-          <span class="item-sub">${isFund ? 'Paid from group fund' : esc(nameOf(e.payer, t)) + ' paid'}, ${all ? 'split with everyone' : 'split ' + e.split.length + ' people'}</span></span>
+          <span class="item-sub">${isFund ? L('Paid from group fund') : esc(L('{0} paid', nameOf(e.payer, t)))}, ${all ? L('split with everyone') : L('split {0} people', e.split.length)}</span></span>
           <span class="item-amt">${fmt(e.amount)}</span></button>`;
       }).join('')}</div>`;
     }).join('');
   } else if (expSub === 'fund') {
     el.innerHTML = segHtml + (!n
-      ? `<div class="empty">${ICONS.fund}<strong>Build your crew first</strong>Add riders to the crew to collect the group fund.<div class="actions-row"><button class="btn" data-goto="members">Build the crew</button></div></div>`
+      ? `<div class="empty">${ICONS.fund}<strong>${L('Build your crew first')}</strong>${L('Add riders to the crew to collect the group fund.')}<div class="actions-row"><button class="btn" data-goto="members">${L('Build the crew')}</button></div></div>`
       : `<div class="stat-grid">
-          <div class="stat-box"><div class="lbl">Collected</div><div class="val" style="color:var(--chrome)">${fmt(fundCollected)}</div></div>
-          <div class="stat-box"><div class="lbl">Spent from fund</div><div class="val" style="color:var(--amber)">${fmt(fundSpent)}</div></div>
-          <div class="stat-box"><div class="lbl">Fund balance</div><div class="val" style="color:${fundRemaining < 0 ? 'var(--redline)' : 'var(--green)'}">${fmt(fundRemaining)}</div></div>
+          <div class="stat-box"><div class="lbl">${L('Collected')}</div><div class="val" style="color:var(--ink)">${fmt(fundCollected)}</div></div>
+          <div class="stat-box"><div class="lbl">${L('Spent from fund')}</div><div class="val" style="color:var(--brand)">${fmt(fundSpent)}</div></div>
+          <div class="stat-box"><div class="lbl">${L('Fund balance')}</div><div class="val" style="color:${fundRemaining < 0 ? 'var(--danger)' : 'var(--ok)'}">${fmt(fundRemaining)}</div></div>
         </div>
         <div class="card">
-          <h2>Group fund setup</h2>
+          <h2>${L('Group fund setup')}</h2>
           <div class="grid-2" style="margin-bottom:10px">
             <div>
-              <label class="field-label" for="treasurerSelect">Treasurer holding the cash</label>
+              <label class="field-label" for="treasurerSelect">${L('Treasurer holding the cash')}</label>
               <select class="input" id="treasurerSelect">
                 ${t.members.map(m => `<option value="${esc(m.id)}" ${m.id === treasId ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="field-label" for="fundTargetInput">Contribution per rider</label>
-              <input class="input" id="fundTargetInput" inputmode="decimal" placeholder="e.g. 500k" value="${t.fundTarget ? t.fundTarget.toLocaleString('en-US') : ''}">
+              <label class="field-label" for="fundTargetInput">${L('Contribution per rider')}</label>
+              <input class="input" id="fundTargetInput" inputmode="decimal" placeholder="${esc(L('e.g. 500k'))}" value="${t.fundTarget ? numLoc(t.fundTarget) : ''}">
             </div>
           </div>
-          <button class="btn sm ghost block" id="collectAllFundBtn">Mark everyone as paid in full</button>
-          <div class="hint" style="margin-top:8px">When logging an expense, pick <b>Group fund</b> as the source. Any leftover (or shortfall) held by the treasurer is settled automatically in the Settle up tab!</div>
+          <button class="btn sm ghost block" id="collectAllFundBtn">${L('Mark everyone as paid in full')}</button>
+          <div class="hint" style="margin-top:8px">${L('When logging an expense, pick <b>Group fund</b> as the source. Any leftover (or shortfall) held by the treasurer is settled automatically in the Settle up tab!')}</div>
         </div>
         <div class="card">
-          <h2>Paid into the fund</h2>
+          <h2>${L('Paid into the fund')}</h2>
           ${t.members.map(m => {
             const paid = Number(m.fundPaid) || 0;
             const ok = t.fundTarget > 0 && paid >= t.fundTarget;
             return `<div class="member">
-              <div><strong>${esc(m.name)}</strong>${m.id === treasId ? ' <span class="role-tag fund">Holds fund</span>' : ''}<br>
-                <span class="${paid > 0 ? 'pos' : 'muted'}" style="font-size:13px">${paid > 0 ? 'Paid ' + fmt(paid) : 'Not paid yet'}${ok ? ' ✓' : ''}</span>
+              <div><strong>${esc(m.name)}</strong>${m.id === treasId ? ' <span class="role-tag fund">' + esc(L('Holds fund')) + '</span>' : ''}<br>
+                <span class="${paid > 0 ? 'pos' : 'muted'}" style="font-size:13px">${paid > 0 ? L('Paid {0}', fmt(paid)) : L('Not paid yet')}${ok ? ' ✓' : ''}</span>
               </div>
-              <button class="btn sm ghost" data-set-fund="${esc(m.id)}">Enter amount</button>
+              <button class="btn sm ghost" data-set-fund="${esc(m.id)}">${L('Enter amount')}</button>
             </div>`;
           }).join('')}
         </div>`);
@@ -1524,26 +1967,26 @@ function renderExpensesView(t, calc) {
     const diff = budgetTotal - total;
     el.innerHTML = segHtml + `
       <div class="stat-grid">
-        <div class="stat-box"><div class="lbl">Total budget</div><div class="val" style="color:var(--tach)">${fmt(budgetTotal)}</div></div>
-        <div class="stat-box"><div class="lbl">Budget / rider</div><div class="val">${n ? fmt(budgetTotal / n) : '0₫'}</div></div>
-        <div class="stat-box"><div class="lbl">${diff >= 0 ? 'Under budget' : 'Over budget'}</div><div class="val" style="color:${diff >= 0 ? 'var(--green)' : 'var(--redline)'}">${fmt(Math.abs(diff))}</div></div>
+        <div class="stat-box"><div class="lbl">${L('Total budget')}</div><div class="val" style="color:var(--accent)">${fmt(budgetTotal)}</div></div>
+        <div class="stat-box"><div class="lbl">${L('Budget / rider')}</div><div class="val">${n ? fmt(budgetTotal / n) : '0₫'}</div></div>
+        <div class="stat-box"><div class="lbl">${diff >= 0 ? L('Under budget') : L('Over budget')}</div><div class="val" style="color:${diff >= 0 ? 'var(--ok)' : 'var(--danger)'}">${fmt(Math.abs(diff))}</div></div>
       </div>
       ${budgetTotal > 0 ? `<div class="card" style="padding:12px 15px">
-        <div class="cat-bar-top"><span>Spent ${fmt(total)} / Budget ${fmt(budgetTotal)}</span><span class="display" style="font-weight:700;color:${pct > 100 ? 'var(--redline)' : 'var(--tach)'}">${pct}%</span></div>
+        <div class="cat-bar-top"><span>${L('Spent {0} / Budget {1}', fmt(total), fmt(budgetTotal))}</span><span class="display" style="font-weight:700;color:${pct > 100 ? 'var(--danger)' : 'var(--accent)'}">${pct}%</span></div>
         <div class="cat-track" style="height:8px;margin-top:8px"><div class="cat-fill ${pct > 100 ? 'over' : ''}" style="width:${Math.min(100, pct)}%"></div></div>
       </div>` : ''}
       <div class="card">
-        <h2>Add a pre-trip budget item</h2>
+        <h2>${L('Add a pre-trip budget item')}</h2>
         <form id="budgetForm">
           <div class="grid-2" style="margin-bottom:8px">
-            <input class="input" id="budTitle" maxlength="160" placeholder="e.g. Fuel for 600 km, Homestay..." autocomplete="off">
-            <input class="input" id="budAmount" inputmode="decimal" placeholder="Total (e.g. 1.2m)" autocomplete="off">
+            <input class="input" id="budTitle" maxlength="160" placeholder="${esc(L('e.g. Fuel for 600 km, Homestay...'))}" autocomplete="off">
+            <input class="input" id="budAmount" inputmode="decimal" placeholder="${esc(L('Total (e.g. 1.2m)'))}" autocomplete="off">
           </div>
           <div class="row">
-            <select class="input grow" id="budCat" aria-label="Budget category">
+            <select class="input grow" id="budCat" aria-label="${esc(L('Budget category'))}">
               ${CATS.map(c => `<option value="${esc(c.name)}">${esc(catLabel(c.name))}</option>`).join('')}
             </select>
-            <button class="btn" type="submit">Add</button>
+            <button class="btn" type="submit">${L('Add')}</button>
           </div>
         </form>
       </div>
@@ -1551,12 +1994,12 @@ function renderExpensesView(t, calc) {
         <div class="item" style="cursor:default">
           <span class="cat-dot">${catSvg(b.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(b.title)}</span>
-          <span class="item-sub">${esc(catLabel(b.cat || 'Vé / Khác'))}${n ? ', ~' + fmt(b.amount / n) + '/rider' : ''}</span></span>
+          <span class="item-sub">${esc(catLabel(b.cat || 'Vé / Khác'))}${n ? ', ~' + fmt(b.amount / n) + L('/rider') : ''}</span></span>
           <span class="item-amt">${fmt(b.amount)}</span>
-          <button class="icon-btn" data-del-budget="${esc(b.id)}" aria-label="Delete budget item">
+          <button class="icon-btn" data-del-budget="${esc(b.id)}" aria-label="${esc(L('Delete budget item'))}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>`).join('')}</div>`
-      : `<div class="empty">${ICONS.ticket}<strong>No budget yet</strong>Estimate fuel, food and lodging before the trip so everyone knows roughly how much to bring.</div>`}`;
+      : `<div class="empty">${ICONS.ticket}<strong>${L('No budget yet')}</strong>${L('Estimate fuel, food and lodging before the trip so everyone knows roughly how much to bring.')}</div>`}`;
   }
 }
 
@@ -1570,11 +2013,11 @@ function renderSummaryView(t, calc) {
 
   $('view-summary').innerHTML = `
     <div class="work-plate">
-      <div class="rivets"><span class="rivet-dot"></span><span>Settlement slip${t.code ? ' (' + esc(t.code) + ')' : ''}</span><span class="rivet-dot"></span></div>
-      <div class="muted">Average spend per rider</div>
-      <div class="per">${n ? fmt(total / n) : '0₫'} <small>/ rider</small></div>
+      <div class="rivets"><span class="rivet-dot"></span><span>${L('Settlement slip')}${t.code ? ' (' + esc(t.code) + ')' : ''}</span><span class="rivet-dot"></span></div>
+      <div class="muted">${L('Average spend per rider')}</div>
+      <div class="per">${n ? fmt(total / n) : '0₫'} <small>${L('/ rider')}</small></div>
       <div class="muted" style="margin:4px 0 12px">
-        Total spent ${fmt(total)} across ${n} riders (${t.expenses.length} expenses)${budgetTotal > 0 ? `<br>Original budget: ${fmt(budgetTotal)} (${n ? fmt(budgetTotal / n) + '/rider' : ''})` : ''}
+        ${L('Total spent {0} across {1} riders ({2} expenses)', fmt(total), n, t.expenses.length)}${budgetTotal > 0 ? `<br>${L('Original budget: {0} ({1})', fmt(budgetTotal), n ? fmt(budgetTotal / n) + L('/rider') : '')}` : ''}
       </div>
       ${catEntries.map(([c, v]) => {
         const pct = total ? Math.max(4, Math.round(v / total * 100)) : 0;
@@ -1586,31 +2029,31 @@ function renderSummaryView(t, calc) {
     </div>
 
     ${hasFund && treasId ? `<div class="card">
-      <h2>Group fund reconciliation</h2>
-      <div class="muted">Treasurer <b>${esc(nameOf(treasId, t))}</b> collected <b>${fmt(fundCollected)}</b>, spent <b>${fmt(fundSpent)}</b> from the fund, so the fund now ${fundRemaining >= 0 ? `has a surplus of <b style="color:var(--green)">${fmt(fundRemaining)}</b>` : `is short by <b style="color:var(--redline)">${fmt(-fundRemaining)}</b>`}. This balance is already included in the transfers below, so one round of payments settles everything!</div>
+      <h2>${L('Group fund reconciliation')}</h2>
+      <div class="muted">${L('Treasurer <b>{0}</b> collected <b>{1}</b>, spent <b>{2}</b> from the fund, so the fund now {3}. This balance is already included in the transfers below, so one round of payments settles everything!', esc(nameOf(treasId, t)), fmt(fundCollected), fmt(fundSpent), fundRemaining >= 0 ? L('has a surplus of <b style="color:var(--ok)">{0}</b>', fmt(fundRemaining)) : L('is short by <b style="color:var(--danger)">{0}</b>', fmt(-fundRemaining)))}</div>
     </div>` : ''}
 
-    <div class="card"><h2>Final transfers</h2>
-      ${(!t.expenses.length && !fundCollected) ? '<div class="muted">Log some expenses and the app will work out the fewest transfers here.</div>'
-        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from, t))}</b><span class="verb">pays</span><b>${esc(nameOf(x.to, t))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
-        : '<div class="ok">Everyone is square, nobody owes anyone.</div>'}
+    <div class="card"><h2>${L('Final transfers')}</h2>
+      ${(!t.expenses.length && !fundCollected) ? `<div class="muted">${L('Log some expenses and the app will work out the fewest transfers here.')}</div>`
+        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from, t))}</b><span class="verb">${L('pays')}</span><b>${esc(nameOf(x.to, t))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
+        : `<div class="ok">${L('Everyone is square, nobody owes anyone.')}</div>`}
       <div class="stack" style="margin-top:12px">
-        ${(t.expenses.length || fundCollected) ? '<button class="btn block" id="shareBtn">Share the settlement summary</button>' : ''}
-        <button class="btn ghost block" id="shareFullPlanBtn">Share the full trip plan</button>
+        ${(t.expenses.length || fundCollected) ? `<button class="btn block" id="shareBtn">${L('Share the settlement summary')}</button>` : ''}
+        <button class="btn ghost block" id="shareFullPlanBtn">${L('Share the full trip plan')}</button>
       </div>
     </div>
 
-    ${n ? `<div class="card"><h2>Balance per rider</h2>${t.members.map(m => {
+    ${n ? `<div class="card"><h2>${L('Balance per rider')}</h2>${crewOrder(t).map(m => {
       const b = bal[m.id], d = b.paid - b.share;
       const isTreas = hasFund && m.id === treasId;
       const detailParts = [];
-      if (b.fundPaid > 0) detailParts.push(`fund ${fmt(b.fundPaid)}`);
-      if (b.directPaid > 0) detailParts.push(`paid directly ${fmt(b.directPaid)}`);
-      if (isTreas && fundRemaining !== 0) detailParts.push(fundRemaining > 0 ? `holding surplus fund ${fmt(fundRemaining)}` : `covering fund deficit ${fmt(-fundRemaining)}`);
-      if (!detailParts.length) detailParts.push('nothing paid');
+      if (b.fundPaid > 0) detailParts.push(L('fund {0}', fmt(b.fundPaid)));
+      if (b.directPaid > 0) detailParts.push(L('paid directly {0}', fmt(b.directPaid)));
+      if (isTreas && fundRemaining !== 0) detailParts.push(fundRemaining > 0 ? L('holding surplus fund {0}', fmt(fundRemaining)) : L('covering fund deficit {0}', fmt(-fundRemaining)));
+      if (!detailParts.length) detailParts.push(L('nothing paid'));
       return `<div class="person"><div class="person-top"><span>${esc(m.name)}</span>
-        <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : 'muted'}">${d > 0.5 ? '+' + fmt(d) + ' (gets back)' : d < -0.5 ? '-' + fmt(-d) + ' (owes)' : 'even'}</span></div>
-        <div class="person-sub"> Share ${fmt(b.share)} (${detailParts.join(', ')})</div></div>`;
+        <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : 'muted'}">${d > 0.5 ? '+' + fmt(d) + ' ' + L('(gets back)') : d < -0.5 ? '-' + fmt(-d) + ' ' + L('(owes)') : L('even')}</span></div>
+        <div class="person-sub"> ${L('Share {0} ({1})', fmt(b.share), detailParts.join(', '))}</div></div>`;
     }).join('')}</div>` : ''}`;
 }
 
@@ -1619,10 +2062,10 @@ function updateFab() {
   const fab = $('fab');
   if (currentTab === 'route') {
     fab.hidden = false;
-    fab.setAttribute('aria-label', 'Add a route leg');
+    fab.setAttribute('aria-label', L('Add a route leg'));
   } else if (currentTab === 'expenses' && expSub === 'log') {
     fab.hidden = false;
-    fab.setAttribute('aria-label', 'Log an expense');
+    fab.setAttribute('aria-label', L('Log an expense'));
   } else {
     fab.hidden = true;
   }
@@ -1644,7 +2087,7 @@ $('fab').addEventListener('click', () => {
   else openExpense();
 });
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2300); }
+function toast(msg) { msg = L(msg); const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), Math.max(2300, msg.length * 45)); }
 
 /* ---------- Live Sync Sheet UI ---------- */
 function renderSyncSheet() {
@@ -1652,16 +2095,16 @@ function renderSyncSheet() {
   const body = $('syncBody');
   if (!t.code) {
     body.innerHTML = `
-      <p class="muted" style="margin-top:0">Turn <strong>${esc(t.name)}</strong> into a shared log so the whole crew can open it on their phones: see the Maps route, claim gear, check rooms and log expenses in real time. It still works with no signal on a mountain pass and syncs once you are back online.</p>
+      <p class="muted" style="margin-top:0">${L('Turn <strong>{0}</strong> into a shared log so the whole crew can open it on their phones: see the Maps route, claim gear, check rooms and log expenses in real time. It still works with no signal on a mountain pass and syncs once you are back online.', esc(t.name))}</p>
       <div class="stack">
-        <button class="btn block" id="enableCloudBtn">Create a shared code for this trip</button>
+        <button class="btn block" id="enableCloudBtn">${L('Create a shared code for this trip')}</button>
       </div>
       <hr class="divider">
       <div class="field" style="margin-bottom:0">
-        <label for="syncJoinInput">Or join a shared log a friend created</label>
+        <label for="syncJoinInput">${L('Or join a shared log a friend created')}</label>
         <form id="syncJoinForm" class="row">
-          <input class="input code-input grow" id="syncJoinInput" placeholder="TRIP CODE (E.G. K7M4P9)" maxlength="60" autocomplete="off">
-          <button class="btn ghost" type="submit">Join</button>
+          <input class="input code-input grow" id="syncJoinInput" placeholder="${esc(L('TRIP CODE (E.G. K7M4P9)'))}" maxlength="60" autocomplete="off">
+          <button class="btn ghost" type="submit">${L('Join')}</button>
         </form>
       </div>`;
   } else {
@@ -1669,19 +2112,19 @@ function renderSyncSheet() {
     const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
     body.innerHTML = `
       <div class="room-box">
-        <div class="muted">Crew trip code</div>
+        <div class="muted">${L('Crew trip code')}</div>
         <div class="room-code">${esc(t.code)}</div>
-        <div style="font-size:13px;color:${anyPending ? 'var(--tach)' : 'var(--green)'};font-weight:600">
-          ${!isOnline ? 'Offline: keep working as normal, it will sync when you have signal' : anyPending ? 'Syncing to the cloud...' : 'Connected live in real time'}
+        <div style="font-size:13px;color:${anyPending ? 'var(--accent)' : 'var(--ok)'};font-weight:600">
+          ${!isOnline ? L('Offline: keep working as normal, it will sync when you have signal') : anyPending ? L('Syncing to the cloud...') : L('Connected live in real time')}
         </div>
         <div class="room-url">${esc(url)}</div>
       </div>
       <div class="stack">
-        <button class="btn block" id="shareLinkBtn">Send the invite link to the crew</button>
-        <button class="btn ghost block" id="copyCodeBtn">Copy trip code (${esc(t.code)})</button>
-        <button class="btn danger block" id="unlinkCloudBtn">Disconnect shared log (keep a private copy on this device)</button>
+        <button class="btn block" id="shareLinkBtn">${L('Send the invite link to the crew')}</button>
+        <button class="btn ghost block" id="copyCodeBtn">${esc(L('Copy trip code ({0})', t.code))}</button>
+        <button class="btn danger block" id="unlinkCloudBtn">${L('Disconnect shared log (keep a private copy on this device)')}</button>
       </div>
-      <p class="hint" style="margin-top:12px">Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>${esc(t.code)}</strong> once and it will sync automatically every time you open the icon.</p>`;
+      <p class="hint" style="margin-top:12px">${L('Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>{0}</strong> once and it will sync automatically every time you open the icon.', esc(t.code))}</p>`;
   }
 }
 $('syncBtn').addEventListener('click', () => { renderSyncSheet(); $('syncSheet').showModal(); });
@@ -1697,7 +2140,7 @@ function joinByCode(rawInput) {
   state.currentId = target.id;
   $('syncSheet').close(); $('tripSheet').close();
   render(); go('route');
-  toast('Joined shared log ' + code);
+  toast(L('Joined shared log {0}', code));
 }
 
 /* ---------- Route Stop Sheet ---------- */
@@ -1711,8 +2154,8 @@ function openStopSheet(id = null) {
   const s = id ? (t.stops || []).find(x => x.id === id) : null;
   editingStopId = s ? s.id : null;
   const maxDay = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 1), 1);
-  $('stopSheetTitle').textContent = s ? 'Edit stop / leg' : 'Add a leg / stop';
-  $('stopSave').textContent = s ? 'Save changes' : 'Save to route';
+  $('stopSheetTitle').textContent = s ? L('Edit stop / leg') : L('Add a leg / stop');
+  $('stopSave').textContent = s ? L('Save changes') : L('Save to route');
   $('stopDelete').hidden = !s;
   $('stopDay').value = s ? s.day : maxDay;
   $('stopTime').value = s ? (s.time || '') : '06:00';
@@ -1721,7 +2164,7 @@ function openStopSheet(id = null) {
   $('stopPlace').value = s ? (s.place || '') : '';
   $('stopNote').value = s ? (s.note || '') : '';
   const curKind = s ? (s.kind || 'run') : 'run';
-  $('stopKindPills').innerHTML = STOP_KINDS.map(k => pill('radio', 'stopKind', k.id, `${k.svg}${esc(k.label)}`, k.id === curKind)).join('');
+  $('stopKindPills').innerHTML = STOP_KINDS.map(k => pill('radio', 'stopKind', k.id, `${k.svg}${esc(L(k.label))}`, k.id === curKind)).join('');
   $('stopSheet').showModal();
   if (!s) setTimeout(() => $('stopTitle').focus(), 50);
 }
@@ -1753,7 +2196,7 @@ $('stopForm').addEventListener('submit', ev => {
 });
 
 $('stopDelete').addEventListener('click', () => {
-  if (!confirm('Remove this stop from the route?')) return;
+  if (!askOk('Remove this stop from the route?')) return;
   const t = trip(), id = editingStopId;
   t.stops = t.stops.filter(x => x.id !== id);
   $('stopSheet').close(); render(true); toast('Stop deleted');
@@ -1766,7 +2209,10 @@ $('memberForm').addEventListener('submit', e => {
   const t = trip(), name = $('memberName').value.trim().slice(0, 60);
   if (!name) return;
   if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('That name is already in the crew'); return; }
-  const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0};
+  const seat = $('memberSeat').value;
+  const seatRider = seat ? t.members.find(x => x.id === seat) : null;
+  const pillionOf = seatRider && !riderOf(seatRider, t) && !pillionsOf(seat, t).length ? seat : '';
+  const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0, pillionOf};
   t.members.push(member);
   $('memberName').value = ''; render(true); $('memberName').focus();
   if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', member.id), cleanMemberDoc(member));
@@ -1780,7 +2226,13 @@ function openMemberSheet(id) {
   $('memEditName').value = m.name;
   $('memEditBike').value = m.bike || '';
   $('memEditPhone').value = m.phone || '';
-  $('memRolePills').innerHTML = ROLES.map(r => pill('radio', 'memRole', r.id, esc(r.label), (m.role || '') === r.id)).join('');
+  $('memRolePills').innerHTML = ROLES.map(r => pill('radio', 'memRole', r.id, esc(roleName(r)), (m.role || '') === r.id)).join('');
+  const seat = seatOptions(t, m.id);
+  const curSeat = riderOf(m, t) ? m.pillionOf : '';
+  $('memSeatPills').innerHTML = seat.list.map(o => pill('radio', 'memSeat', o.value, esc(o.label), o.value === curSeat)).join('');
+  [...document.querySelectorAll('#memSeatPills input')].forEach((inp, i) => { if (!seat.list[i].ok) inp.disabled = true; });
+  $('memSeatHint').hidden = !seat.iHavePillion;
+  $('memSeatHint').textContent = L('This rider has a pillion, so they must ride their own bike.');
   $('memberSheet').showModal();
 }
 
@@ -1794,6 +2246,10 @@ $('memberEditForm').addEventListener('submit', ev => {
   m.role = document.querySelector('#memRolePills input:checked')?.value || '';
   m.bike = $('memEditBike').value.trim().slice(0, 80);
   m.phone = $('memEditPhone').value.trim().slice(0, 24);
+  const seatVal = document.querySelector('#memSeatPills input:checked')?.value || '';
+  const seatRider = seatVal ? t.members.find(x => x.id === seatVal) : null;
+  m.pillionOf = seatRider && seatRider.id !== m.id && !riderOf(seatRider, t) && !pillionsOf(m.id, t).length
+    && !pillionsOf(seatVal, t).some(p => p.id !== m.id) ? seatVal : '';
   if (m.role === 'Thủ quỹ' && !t.treasurerId) {
     t.treasurerId = m.id;
     if (fb && t.code) pushTripMeta(t);
@@ -1811,8 +2267,9 @@ $('memDeleteBtn').addEventListener('click', () => {
 function deleteMember(m) {
   const t = trip();
   const used = t.expenses.some(ex => ex.payer === m || (ex.split || []).includes(m));
-  if (!confirm(used ? `${nameOf(m, t)} is in existing expenses. Removing them also deletes the expenses they paid and re-splits the rest. Continue?` : `Remove ${nameOf(m, t)} from the crew?`)) return;
-  const removedExpIds = [], updatedExps = [], updatedRooms = [], updatedGears = [];
+  if (!askOk(used ? L('{0} is in existing expenses. Removing them also deletes the expenses they paid and re-splits the rest. Continue?', nameOf(m, t)) : L('Remove {0} from the crew?', nameOf(m, t)))) return;
+  const removedExpIds = [], updatedExps = [], updatedRooms = [], updatedGears = [], updatedMembers = [];
+  t.members.forEach(x => { if (x.pillionOf === m) { x.pillionOf = ''; updatedMembers.push(x); } });
   t.expenses = t.expenses.filter(ex => {
     if (ex.payer === m) { removedExpIds.push(ex.id); return false; }
     return true;
@@ -1844,6 +2301,7 @@ function deleteMember(m) {
     const batch = fb.writeBatch(fb.db);
     batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
     batch.delete(fb.doc(fb.db, 'trips', t.code, 'members', m));
+    updatedMembers.forEach(x => batch.set(fb.doc(fb.db, 'trips', t.code, 'members', x.id), cleanMemberDoc(x)));
     removedExpIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'expenses', id)));
     updatedExps.forEach(ex => batch.set(fb.doc(fb.db, 'trips', t.code, 'expenses', ex.id), cleanExpenseDoc(ex)));
     updatedRooms.forEach(r => batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', r.id), cleanRoomDoc(r)));
@@ -1859,12 +2317,12 @@ function openRoomSheet(id = null) {
   if (!t.members.length) { toast('Add your crew first to assign rooms'); go('members'); return; }
   const r = id ? (t.rooms || []).find(x => x.id === id) : null;
   editingRoomId = r ? r.id : null;
-  $('roomSheetTitle').textContent = r ? 'Edit room / tent' : 'Add a new room / tent';
+  $('roomSheetTitle').textContent = r ? L('Edit room / tent') : L('Add a new room / tent');
   $('roomDeleteBtn').hidden = !r;
-  $('roomName').value = r ? r.name : `Room ${(t.rooms?.length || 0) + 1}`;
+  $('roomName').value = r ? r.name : L('Room {0}', (t.rooms?.length || 0) + 1);
   $('roomNote').value = r ? (r.note || '') : '';
   const inThisRoom = new Set(r ? (r.members || []) : []);
-  $('roomMemberPills').innerHTML = t.members.map(m => {
+  $('roomMemberPills').innerHTML = crewOrder(t).map(m => {
     const otherRoom = (t.rooms || []).find(o => o.id !== editingRoomId && (o.members || []).includes(m.id));
     const label = esc(m.name) + (otherRoom ? ` <small style="opacity:.7">(${esc(otherRoom.name)})</small>` : '');
     return pill('checkbox', 'roomMem', m.id, label, inThisRoom.has(m.id));
@@ -1875,7 +2333,7 @@ function openRoomSheet(id = null) {
 $('roomForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
-  const name = ($('roomName').value.trim() || 'Room').slice(0, 80);
+  const name = ($('roomName').value.trim() || L('Room {0}', '').trim()).slice(0, 80);
   const note = $('roomNote').value.trim().slice(0, 160);
   const chosen = [...document.querySelectorAll('#roomMemberPills input:checked')].map(i => i.value);
   const changedOtherRooms = [];
@@ -1904,7 +2362,7 @@ $('roomForm').addEventListener('submit', ev => {
 });
 
 $('roomDeleteBtn').addEventListener('click', () => {
-  if (!confirm('Delete this room?')) return;
+  if (!askOk('Delete this room?')) return;
   const t = trip(), id = editingRoomId;
   t.rooms = t.rooms.filter(x => x.id !== id);
   $('roomSheet').close(); render(true); toast('Room deleted');
@@ -1916,12 +2374,12 @@ function autoPairRooms(size) {
   if (!t.members.length) { toast('Add your crew before assigning rooms'); go('members'); return; }
   const assigned = new Set();
   t.rooms.forEach(r => (r.members || []).forEach(id => assigned.add(id)));
-  let pool = t.members.filter(m => !assigned.has(m.id)).map(m => m.id);
+  let pool = crewOrder(t).filter(m => !assigned.has(m.id)).map(m => m.id);
   let wipeExisting = false;
   if (!pool.length) {
-    if (!confirm(`Everyone already has a room. Re-split from scratch in groups of ${size}?`)) return;
+    if (!askOk(L('Everyone already has a room. Re-split from scratch in groups of {0}?', size))) return;
     wipeExisting = true;
-    pool = t.members.map(m => m.id);
+    pool = crewOrder(t).map(m => m.id);
   }
   const oldIds = wipeExisting ? t.rooms.map(r => r.id) : [];
   if (wipeExisting) t.rooms = [];
@@ -1930,15 +2388,15 @@ function autoPairRooms(size) {
     const chunk = pool.slice(i, i + size);
     const r = {
       id: uid(),
-      name: `Room ${t.rooms.length + 1} (${chunk.length} riders)`,
-      note: chunk.length === 2 ? 'Double room' : chunk.length === 1 ? 'Single room / add more' : `Room for ${chunk.length}`,
+      name: L('Room {0} ({1} riders)', t.rooms.length + 1, chunk.length),
+      note: chunk.length === 2 ? L('Double room') : chunk.length === 1 ? L('Single room / add more') : L('Room for {0}', chunk.length),
       members: chunk,
       created: Date.now() + i
     };
     t.rooms.push(r);
     createdRooms.push(r);
   }
-  render(true); toast(`Set up ${createdRooms.length} rooms`);
+  render(true); toast(L('Set up {0} rooms', createdRooms.length));
   if (fb && t.code) {
     const batch = fb.writeBatch(fb.db);
     oldIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'rooms', id)));
@@ -1959,10 +2417,10 @@ function openExpense(id) {
   const defaultPayer = (lastPayer === FUND_ID || t.members.some(m => m.id === lastPayer)) ? lastPayer : (calc.fundCollected > 0 ? FUND_ID : t.members[0].id);
   const payer = e ? e.payer : defaultPayer;
   const split = new Set(e ? e.split : t.members.map(m => m.id));
-  $('expSheetTitle').textContent = e ? 'Edit expense' : 'Log an expense';
-  $('expSave').textContent = e ? 'Save changes' : 'Save expense';
+  $('expSheetTitle').textContent = e ? L('Edit expense') : L('Log an expense');
+  $('expSave').textContent = e ? L('Save changes') : L('Save expense');
   $('expDelete').hidden = !e;
-  $('expAmount').value = e ? e.amount.toLocaleString('en-US') : '';
+  $('expAmount').value = e ? numLoc(e.amount) : '';
   $('expDesc').value = e ? e.desc : '';
   $('expDate').value = e ? (e.date || '') : today();
 
@@ -1970,17 +2428,17 @@ function openExpense(id) {
   const catList = CATS.some(c => c.name === curCat) ? CATS : [...CATS, {name: curCat, svg: catSvg(curCat)}];
   $('catPills').innerHTML = catList.map(c => pill('radio', 'cat', c.name, `${c.svg}${esc(catLabel(c.name))}`, curCat === c.name)).join('');
 
-  const fundLabel = `${ICONS.fund}Group fund` + (calc.fundCollected > 0 ? ` (${fmt(calc.fundRemaining)} left)` : '');
+  const fundLabel = `${ICONS.fund}${L('Group fund')}` + (calc.fundCollected > 0 ? ` (${L('{0} left', fmt(calc.fundRemaining))})` : '');
   $('payerPills').innerHTML = pill('radio', 'payer', FUND_ID, fundLabel, payer === FUND_ID)
-    + t.members.map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
-  $('splitPills').innerHTML = t.members.map(m => pill('checkbox', 'split', m.id, esc(m.name), split.has(m.id))).join('');
+    + crewOrder(t).map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
+  $('splitPills').innerHTML = crewOrder(t).map(m => pill('checkbox', 'split', m.id, esc(m.name), split.has(m.id))).join('');
   updatePreview();
   $('expSheet').showModal();
   if (!e) setTimeout(() => $('expAmount').focus(), 50);
 }
 function updatePreview() {
   const v = $('expAmount').value, n = parseAmount(v);
-  $('amountPreview').textContent = !v ? 'Shortcuts work: 150k, 1.5m' : n > 10000000000 ? 'Maximum amount is 10 billion' : n ? '= ' + fmt(n) : 'Invalid amount';
+  $('amountPreview').textContent = !v ? L('Shortcuts work: 150k, 1.5m') : n > 10000000000 ? L('Maximum amount is 10 billion') : n ? '= ' + fmt(n) : L('Invalid amount');
 }
 $('expAmount').addEventListener('input', updatePreview);
 $('toggleAll').addEventListener('click', () => {
@@ -2012,7 +2470,7 @@ $('expForm').addEventListener('submit', ev => {
   if (fb && t.code && expObj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), cleanExpenseDoc(expObj));
 });
 $('expDelete').addEventListener('click', () => {
-  if (!confirm('Delete this expense?')) return;
+  if (!askOk('Delete this expense?')) return;
   const t = trip(), delId = editingId;
   t.expenses = t.expenses.filter(x => x.id !== delId);
   $('expSheet').close(); render(true); toast('Expense deleted');
@@ -2024,7 +2482,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest(
     '[data-edit],[data-goto],[data-close],[data-trip],[data-prep-sub],[data-exp-sub],' +
     '[data-toggle-stop],[data-edit-stop],[data-toggle-gear],[data-cycle-gear],[data-del-gear],' +
-    '[data-edit-member],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
+    '[data-edit-member],[data-add-pillion],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
     '#shareBtn,#shareFullPlanBtn,#sharePlanBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn,' +
     '#addFirstStopBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
   );
@@ -2047,13 +2505,13 @@ document.addEventListener('click', async e => {
     const existing = new Set(t.gears.map(g => g.title.toLowerCase()));
     const added = [];
     BIKER_GEAR_PRESET.forEach((p, idx) => {
-      if (!existing.has(p.title.toLowerCase())) {
-        const g = {id: uid(), title: p.title, group: p.group, assignee: '', done: false, created: Date.now() + idx};
+      if (![p.title, VI[p.title]].some(x => x && existing.has(x.toLowerCase()))) {
+        const g = {id: uid(), title: L(p.title), group: p.group, assignee: '', done: false, created: Date.now() + idx};
         t.gears.push(g); added.push(g);
       }
     });
     if (!added.length) { toast('The biker preset is already in your list'); return; }
-    render(true); toast(`Loaded ${added.length} biker items`);
+    render(true); toast(L('Loaded {0} biker items', added.length));
     if (fb && t.code) {
       const batch = fb.writeBatch(fb.db);
       added.forEach(g => batch.set(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)));
@@ -2080,6 +2538,12 @@ document.addEventListener('click', async e => {
     if (fb && t.code) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'gears', id));
   }
   else if (el.dataset.editMember) openMemberSheet(el.dataset.editMember);
+  else if (el.dataset.addPillion) {
+    $('memberSeat').value = el.dataset.addPillion;
+    $('memberName').scrollIntoView({block: 'center', behavior: 'smooth'});
+    $('memberName').focus();
+    toast('Type the pillion\'s name, then tap Add');
+  }
   else if (el.id === 'addRoomBtn') openRoomSheet();
   else if (el.dataset.editRoom) openRoomSheet(el.dataset.editRoom);
   else if (el.dataset.autopair) autoPairRooms(Number(el.dataset.autopair) || 2);
@@ -2089,7 +2553,7 @@ document.addEventListener('click', async e => {
     t.fundTarget = amt;
     if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
     t.members.forEach(m => m.fundPaid = amt);
-    render(true); toast(`Recorded everyone's ${fmt(amt)}/rider contribution`);
+    render(true); toast(L("Recorded everyone's {0}/rider contribution", fmt(amt)));
     if (fb && t.code) {
       const batch = fb.writeBatch(fb.db);
       batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
@@ -2101,13 +2565,13 @@ document.addEventListener('click', async e => {
     const m = t.members.find(x => x.id === el.dataset.setFund);
     if (!m) return;
     const def = m.fundPaid ? String(m.fundPaid) : (t.fundTarget ? String(t.fundTarget) : '500k');
-    const raw = prompt(`Amount ${m.name} has paid into the Group fund (enter 0 if unpaid, shortcuts like 500k work):`, def);
+    const raw = askText(L('Amount {0} has paid into the Group fund (enter 0 if unpaid, shortcuts like 500k work):', m.name), def);
     if (raw === null) return;
     const val = raw.trim() === '0' ? 0 : parseAmount(raw);
     if (isNaN(val) || val < 0 || val > 10000000000) { toast('Invalid amount'); return; }
     m.fundPaid = val;
     if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
-    render(true); toast(`Updated ${m.name}'s fund`);
+    render(true); toast(L("Updated {0}'s fund", m.name));
     if (fb && t.code) {
       pushTripMeta(t);
       fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
@@ -2121,23 +2585,23 @@ document.addEventListener('click', async e => {
   else if (el.id === 'shareBtn') shareText(resultText());
   else if (el.id === 'shareFullPlanBtn' || el.id === 'sharePlanBtn') shareText(fullPlanText());
   else if (el.id === 'enableCloudBtn') {
-    el.disabled = true; el.textContent = 'Creating shared log...';
+    el.disabled = true; el.textContent = L('Creating shared log...');
     const code = genRoomCode();
     const ok = await uploadFullTripToCloud(t, code);
-    if (ok) { renderSyncSheet(); render(true); toast('Shared log enabled, code ' + code); }
-    else { el.disabled = false; el.textContent = 'Create a shared code for this trip'; }
+    if (ok) { renderSyncSheet(); render(true); toast(L('Shared log enabled, code {0}', code)); }
+    else { el.disabled = false; el.textContent = L('Create a shared code for this trip'); }
   }
   else if (el.id === 'shareLinkBtn') {
     const url = shareUrl(t.code);
-    const msg = `🏍️ Trip plan & shared expense log "${t.name}" (Code: ${t.code})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n${url}`;
+    const msg = L('🏍️ Trip plan & shared expense log "{0}" (Code: {1})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n{2}', t.name, t.code, url);
     shareText(msg, url);
   }
   else if (el.id === 'copyCodeBtn') {
-    try { await navigator.clipboard.writeText(t.code); toast('Copied code ' + t.code); }
-    catch { prompt('Trip code:', t.code); }
+    try { await navigator.clipboard.writeText(t.code); toast(L('Copied code {0}', t.code)); }
+    catch { askText(L('Trip code:'), t.code); }
   }
   else if (el.id === 'unlinkCloudBtn') {
-    if (!confirm(`Disconnect this device from shared log ${t.code}? The current data stays on this device as a private copy.`)) return;
+    if (!askOk(L('Disconnect this device from shared log {0}? The current data stays on this device as a private copy.', t.code))) return;
     stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Switched to private storage on this device');
   }
 });
@@ -2208,28 +2672,28 @@ document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click
 /* ---------- Share Text Builders ---------- */
 function resultText() {
   const t = trip(), calc = compute(t), {bal, total, fundCollected, fundSpent, fundRemaining, treasId} = calc, n = t.members.length;
-  let s = `🏍️ TRIP SETTLEMENT: ${t.name}\nTotal spent: ${fmt(total)} | ${n} riders | Average: ${fmt(n ? total / n : 0)}/rider\n`;
+  let s = L('🏍️ TRIP SETTLEMENT: {0}\nTotal spent: {1} | {2} riders | Average: {3}/rider\n', t.name, fmt(total), n, fmt(n ? total / n : 0));
   if (fundCollected > 0 || fundSpent > 0) {
-    s += `Group fund (held by ${nameOf(treasId, t)}): collected ${fmt(fundCollected)}, spent ${fmt(fundSpent)}, balance ${fmt(fundRemaining)}\n`;
+    s += L('Group fund (held by {0}): collected {1}, spent {2}, balance {3}\n', nameOf(treasId, t), fmt(fundCollected), fmt(fundSpent), fmt(fundRemaining));
   }
   s += '\n';
-  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (paid by ${nameOf(e.payer, t)})\n`);
+  t.expenses.forEach(e => s += L('• {0}: {1} (paid by {2})\n', e.desc, fmt(e.amount), nameOf(e.payer, t)));
   const tr = settle(bal);
-  s += `\n⚡ Final transfers:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from, t)} pays ${nameOf(x.to, t)}: ${fmt(x.amount)}`).join('\n') : 'Everyone is square, nobody owes anyone.');
-  if (t.code) s += `\n\n🔗 Shared log (${t.code}): ${shareUrl(t.code)}`;
+  s += L('\n⚡ Final transfers:\n') + (tr.length ? tr.map(x => L('- {0} pays {1}: {2}', nameOf(x.from, t), nameOf(x.to, t), fmt(x.amount))).join('\n') : L('Everyone is square, nobody owes anyone.'));
+  if (t.code) s += L('\n\n🔗 Shared log ({0}): {1}', t.code, shareUrl(t.code));
   return s;
 }
 
 function fullPlanText() {
   const t = trip(), calc = compute(t), n = t.members.length;
   const totalKm = (t.stops || []).reduce((sum, x) => sum + (Number(x.km) || 0), 0);
-  let s = `🏍️ TRIP PLAN: ${t.name.toUpperCase()}\n`;
-  if (t.startDate) s += `Departure: ${t.startDate}`;
-  if (totalKm) s += `${t.startDate ? ' | ' : ''}Total route: ~${totalKm} km`;
-  s += `\nCrew (${n} bikes): ` + (n ? t.members.map(m => m.name + (m.role ? ` [${m.role}]` : '')).join(', ') : 'Not set yet') + '\n';
+  let s = L('🏍️ TRIP PLAN: {0}\n', t.name.toUpperCase());
+  if (t.startDate) s += L('Departure: {0}', t.startDate);
+  if (totalKm) s += `${t.startDate ? ' | ' : ''}${L('Total route: ~{0} km', totalKm)}`;
+  s += L('\nCrew ({0} riders, {1} bikes): ', n, bikeCount(t)) + (n ? crewOrder(t).map(m => m.name + (m.role ? ` [${m.role}]` : '') + (riderOf(m, t) ? ` (${L('Pillion of {0}', riderOf(m, t).name)})` : '')).join(', ') : L('Not set yet')) + '\n';
 
   if (t.stops?.length) {
-    s += `\n📍 ITINERARY:\n`;
+    s += L('\n📍 ITINERARY:\n');
     const stops = [...t.stops].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')));
     let curDay = 0;
     stops.forEach(st => {
@@ -2238,28 +2702,28 @@ function fullPlanText() {
     });
   }
   if (t.rooms?.length) {
-    s += `\n🛏️ ROOMS / TENTS:\n`;
+    s += L('\n🛏️ ROOMS / TENTS:\n');
     t.rooms.forEach(r => {
       const names = (r.members || []).map(id => nameOf(id, t)).join(', ');
-      s += `• ${r.name}${r.note ? ` (${r.note})` : ''}: ${names || 'Empty'}\n`;
+      s += `• ${r.name}${r.note ? ` (${r.note})` : ''}: ${names || L('Empty')}\n`;
     });
   }
   const teamGears = (t.gears || []).filter(g => (g.group || 'team') === 'team');
   if (teamGears.length) {
-    s += `\n🧰 GROUP GEAR ASSIGNMENTS:\n`;
-    teamGears.forEach(g => s += `• ${g.done ? '☑' : '☐'} ${g.title}${g.assignee ? ` → ${nameOf(g.assignee, t)} brings it` : ''}\n`);
+    s += L('\n🧰 GROUP GEAR ASSIGNMENTS:\n');
+    teamGears.forEach(g => s += `• ${g.done ? '☑' : '☐'} ${g.title}${g.assignee ? ` → ${L('{0} brings it', nameOf(g.assignee, t))}` : ''}\n`);
   }
   if (calc.budgetTotal > 0) {
-    s += `\n💰 BUDGET: ${fmt(calc.budgetTotal)} (~${n ? fmt(calc.budgetTotal / n) : '0₫'}/rider)${t.fundTarget ? ` | Fund contribution: ${fmt(t.fundTarget)}/rider` : ''}\n`;
+    s += L('\n💰 BUDGET: {0} (~{1}/rider)', fmt(calc.budgetTotal), n ? fmt(calc.budgetTotal / n) : '0₫') + (t.fundTarget ? L(' | Fund contribution: {0}/rider', fmt(t.fundTarget)) : '') + '\n';
   }
-  if (t.code) s += `\n🔗 Open the live shared log (${t.code}): ${shareUrl(t.code)}`;
+  if (t.code) s += L('\n🔗 Open the live shared log ({0}): {1}', t.code, shareUrl(t.code));
   return s;
 }
 
 async function shareText(text, copyFallback = text) {
   if (navigator.share) { try { await navigator.share({text}); return; } catch (err) { if (err.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(copyFallback); toast('Copied, paste it into your group chat'); }
-  catch { prompt('Copy this text:', copyFallback); }
+  catch { askText(L('Copy this text:'), copyFallback); }
 }
 
 /* ---------- Trips Management ---------- */
@@ -2270,11 +2734,11 @@ function openTrips() {
     const km = (x.stops || []).reduce((s, st) => s + (Number(st.km) || 0), 0);
     return `<button class="trip-opt" data-trip="${esc(x.id)}" aria-current="${x.id === t.id}">
       <span><strong>${esc(x.name)}</strong>${x.code ? `<span class="tag-cloud">${esc(x.code)}</span>` : ''}<br>
-      <span class="muted">${x.members.length} riders${km ? `, ${km}km` : ''}, ${x.expenses.length} expenses</span></span>
-      <span class="display" style="font-weight:700;color:var(--tach)">${fmt(total || budgetTotal)}</span></button>`;
+      <span class="muted">${esc(L('{0} riders', x.members.length))}${km ? `, ${km}km` : ''}, ${esc(L('{0} expenses', x.expenses.length))}</span></span>
+      <span class="display" style="font-weight:700;color:var(--accent)">${fmt(total || budgetTotal)}</span></button>`;
   }).join('');
   $('renameTrip').value = t.name;
-  $('deleteTripBtn').textContent = t.code ? `Leave shared log ${t.code} on this device` : 'Delete this trip';
+  $('deleteTripBtn').textContent = t.code ? L('Leave shared log {0} on this device', t.code) : L('Delete this trip');
   $('tripSheet').showModal();
 }
 $('tripBtn').addEventListener('click', openTrips);
@@ -2288,28 +2752,28 @@ $('renameTrip').addEventListener('input', e => {
 
 $('newTripForm').addEventListener('submit', e => {
   e.preventDefault();
-  const name = ($('newTripName').value.trim() || 'New trip').slice(0, 120);
+  const name = ($('newTripName').value.trim() || L('New trip')).slice(0, 120);
   const t = newTrip(name);
   const cur = trip();
-  if (cur.members.length && confirm(`Keep the same ${cur.members.length} riders (with bike & phone info) from "${cur.name}" in the new trip?`)) {
+  if (cur.members.length && askOk(L('Keep the same {0} riders (with bike & phone info) from "{1}" in the new trip?', cur.members.length, cur.name))) {
     t.members = cur.members.map((m, i) => ({
       id: uid(), name: m.name, role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: 0, created: Date.now() + i
     }));
   }
   state.trips.push(t); state.currentId = t.id;
   $('newTripName').value = ''; $('tripSheet').close(); render();
-  go('route'); toast(`Opened trip "${name}"`);
+  go('route'); toast(L('Opened trip "{0}"', name));
 });
 
 $('deleteTripBtn').addEventListener('click', () => {
   const t = trip();
   const msg = t.code
-    ? `Remove shared log "${t.name}" (${t.code}) from this device? The cloud data stays for the whole crew, and you can rejoin any time with code ${t.code}.`
-    : `Delete trip "${t.name}" with its whole route and expenses on this device?`;
-  if (!confirm(msg)) return;
+    ? L('Remove shared log "{0}" ({1}) from this device? The cloud data stays for the whole crew, and you can rejoin any time with code {1}.', t.name, t.code)
+    : L('Delete trip "{0}" with its whole route and expenses on this device?', t.name);
+  if (!askOk(msg)) return;
   if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
-  if (!state.trips.length) state.trips.push(newTrip('New trip'));
+  if (!state.trips.length) state.trips.push(newTrip(L('New trip')));
   state.currentId = state.trips[0].id;
   $('tripSheet').close(); render(); go('route');
   toast(t.code ? 'Left the shared log on this device' : 'Trip deleted');
@@ -2324,7 +2788,7 @@ $('exportBtn').addEventListener('click', async () => {
     try { await navigator.share({files: [file], title: t.name}); return; } catch (err) { if (err.name === 'AbortError') return; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Saved file ' + fname);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(L('Saved file {0}', fname));
 });
 $('importBtn').addEventListener('click', () => $('importFile').click());
 $('importFile').addEventListener('change', async e => {
@@ -2336,7 +2800,7 @@ $('importFile').addEventListener('change', async e => {
     if (!Array.isArray(src.members) || !Array.isArray(src.expenses)) throw 0;
     const t = normalizeTrip({...src, id: uid(), code: null});
     state.trips.push(t); state.currentId = t.id;
-    $('tripSheet').close(); render(); go('route'); toast(`Imported "${t.name}"`);
+    $('tripSheet').close(); render(); go('route'); toast(L('Imported "{0}"', t.name));
   } catch { toast("That file is not in this app's format"); }
 });
 
@@ -2351,6 +2815,193 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 
+
+/* ---------- Google My Maps import (KML / KMZ) ---------- */
+async function unzipKml(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('zip');
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  let pick = null;
+  for (let i = 0; i < count; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+    if (/\.kml$/i.test(name) && (!pick || /(^|\/)doc\.kml$/i.test(name))) pick = {method, csize, lho};
+    p += 46 + nlen + elen + clen;
+  }
+  if (!pick) throw new Error('kml');
+  const start = pick.lho + 30 + dv.getUint16(pick.lho + 26, true) + dv.getUint16(pick.lho + 28, true);
+  const data = u8.subarray(start, start + pick.csize);
+  if (pick.method === 0) return new TextDecoder('utf-8').decode(data);
+  const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+  return new TextDecoder('utf-8').decode(out);
+}
+
+async function readKmlFile(file) {
+  const buf = await file.arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  if (u8[0] === 0x50 && u8[1] === 0x4B) return unzipKml(u8);
+  return new TextDecoder('utf-8').decode(u8);
+}
+
+const geoM = (a, b) => {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+const kmlCoords = txt => String(txt || '').trim().split(/\s+/).map(x => x.split(',').map(Number))
+  .filter(a => a.length >= 2 && isFinite(a[0]) && isFinite(a[1])).map(a => ({lng: a[0], lat: a[1]}));
+const stripHtml = h => { const d = new DOMParser().parseFromString(String(h || '').replace(/<(br|\/p|\/div|\/li)[^>]*>/gi, ' '), 'text/html'); return (d.body.textContent || '').replace(/\s+/g, ' ').trim(); };
+const guessKind = name => {
+  const s = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  if (/(xang|petrol|fuel|gas station|\bgas\b)/.test(s)) return 'fuel';
+  if (/(homestay|hotel|resort|hostel|nha nghi|khach san|motel|villa|camp|\bleu\b|overnight)/.test(s)) return 'sleep';
+  if (/(cafe|coffee|ca phe|nha hang|restaurant|quan an|an sang|an trua|an toi|breakfast|lunch|dinner|food)/.test(s)) return 'food';
+  if (/(\bdeo\b|pass|view|ngam|check.?in|\bdinh\b|peak|\bmui\b)/.test(s)) return 'check';
+  return 'run';
+};
+
+function parseMyMaps(xml) {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('xml');
+  const days = [], seen = new Map(), lines = [];
+  const first = (el, tag) => el.getElementsByTagNameNS('*', tag)[0];
+  [...doc.getElementsByTagNameNS('*', 'Placemark')].forEach(pm => {
+    let g = pm.parentNode;
+    while (g && g.localName !== 'Folder' && g.localName !== 'Document' && g.localName !== 'kml') g = g.parentNode;
+    g = g || doc;
+    [...pm.getElementsByTagNameNS('*', 'LineString')].forEach(ls => {
+      const pts = kmlCoords(first(ls, 'coordinates')?.textContent);
+      if (pts.length > 1) {
+        const cum = [0];
+        for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + geoM(pts[i - 1], pts[i]));
+        lines.push({pts, cum});
+      }
+    });
+    const pt = first(pm, 'Point');
+    if (!pt) return;
+    const c = kmlCoords(first(pt, 'coordinates')?.textContent)[0];
+    if (!c) return;
+    if (!seen.has(g)) { const d = {pts: []}; seen.set(g, d); days.push(d); }
+    seen.get(g).pts.push({
+      lat: c.lat, lng: c.lng,
+      name: (first(pm, 'name')?.textContent || '').trim(),
+      note: stripHtml(first(pm, 'description')?.textContent)
+    });
+  });
+  return {days: days.filter(d => d.pts.length), lines};
+}
+
+function legKm(a, b, lines) {
+  let best = null;
+  for (const ln of lines) {
+    let ia = -1, da = Infinity, ib = -1, db = Infinity;
+    ln.pts.forEach((q, i) => {
+      const x = geoM(a, q); if (x < da) { da = x; ia = i; }
+      const y = geoM(b, q); if (y < db) { db = y; ib = i; }
+    });
+    if (da > 400 || db > 400 || ib <= ia) continue;
+    const d = ln.cum[ib] - ln.cum[ia];
+    if (best === null || d < best) best = d;
+  }
+  return best === null ? {m: geoM(a, b), exact: false} : {m: best, exact: true};
+}
+
+$('kmlFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let parsed;
+  try { parsed = parseMyMaps(await readKmlFile(f)); }
+  catch { toast('Could not read that file. Export it from My Maps as KML or KMZ.'); return; }
+  const total = parsed.days.reduce((n, d) => n + d.pts.length, 0);
+  if (!total) { toast('No map points found in that file'); return; }
+  if (total > 200) { toast(L('That map has too many points (max {0})', 200)); return; }
+  const t = trip();
+  const base = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 0), 0);
+  if (base + parsed.days.length > 60) { toast('A trip can have at most 60 days'); return; }
+  if (!confirm(L('Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.', total, parsed.days.length))) return;
+  const made = [];
+  let approx = 0, k = 0;
+  parsed.days.forEach((d, di) => d.pts.forEach((p, i) => {
+    let km = 0;
+    if (i > 0) { const r = legKm(d.pts[i - 1], p, parsed.lines); km = Math.round(r.m / 1000); if (!r.exact) approx++; }
+    made.push({
+      id: uid(), done: false, created: Date.now() + k++,
+      day: base + di + 1, time: '', kind: guessKind(p.name),
+      title: (p.name || L('Point {0}', k)).slice(0, 160),
+      km: Math.min(50000, Math.max(0, km)),
+      place: ('https://www.google.com/maps/search/?api=1&query=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6)).slice(0, 300),
+      note: p.note.slice(0, 300)
+    });
+  }));
+  t.stops.push(...made);
+  render(true); go('route');
+  toast(approx ? L('Imported {0} stops. {1} leg(s) without a route line use straight-line distance.', made.length, approx) : L('Imported {0} stops from My Maps', made.length));
+  if (fb && t.code) {
+    for (let i = 0; i < made.length; i += 400) {
+      const batch = fb.writeBatch(fb.db);
+      made.slice(i, i + 400).forEach(s => batch.set(fb.doc(fb.db, 'trips', t.code, 'stops', s.id), cleanStopDoc(s)));
+      batch.commit();
+    }
+  }
+});
+document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn')) $('kmlFile').click(); });
+
+/* ---------- Language switch (EN / VI) ---------- */
+const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
+  '#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
+  '#stopKindPills,#memRolePills,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
+function applyStaticLang() {
+  document.documentElement.lang = lang;
+  document.title = L('Ride Ledger - Biker Trip Planner & Expense Splitter');
+  $('langBtn').innerHTML = lang === 'vi' ? 'EN / <b>VI</b>' : '<b>EN</b> / VI';
+  $('langBtn').setAttribute('aria-label', L('Switch language'));
+  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members').forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = w.nextNode())) {
+      const par = node.parentElement;
+      if (!par || par.closest(STATIC_SKIP) || par.closest('script,style')) continue;
+      if (node.__en === undefined) {
+        const raw = node.nodeValue;
+        if (!raw.trim()) continue;
+        node.__en = raw.trim();
+        node.__lead = raw.match(/^\s*/)[0]; node.__trail = raw.match(/\s*$/)[0];
+      }
+      node.nodeValue = node.__lead + L(node.__en) + node.__trail;
+    }
+  });
+  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members, main > section').forEach(root => {
+    [root, ...root.querySelectorAll('[placeholder],[aria-label]')].forEach(el => {
+      if (el.closest(STATIC_SKIP)) return;
+      el.__en = el.__en || {};
+      ['placeholder', 'aria-label'].forEach(a => {
+        if (!el.hasAttribute(a)) return;
+        if (el.__en[a] === undefined) el.__en[a] = el.getAttribute(a);
+        el.setAttribute(a, L(el.__en[a]));
+      });
+    });
+  });
+}
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  applyStaticLang();
+  render(true);
+  if ($('syncSheet').open) renderSyncSheet();
+}
+$('langBtn').addEventListener('click', () => setLang(lang === 'vi' ? 'en' : 'vi'));
+
+applyStaticLang();
 render(); go(trip().stops.length ? 'route' : 'expenses'); initFirebase();
 </script>
 </body>

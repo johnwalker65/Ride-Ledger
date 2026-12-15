@@ -16,6 +16,16 @@ Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
    - **Quỹ đoàn:** Thu quỹ đầu chuyến cho Thủ quỹ giữ, khi chi tiêu chọn trả từ `Quỹ đoàn` hoặc cá nhân ứng riêng đều được.
 5. **Chốt sổ:** Tự cấn trừ cả tiền Quỹ đoàn còn dư/thiếu trong tay Thủ quỹ lẫn tiền cá nhân tự ứng để ra danh sách chuyển khoản cuối cùng ít lệnh nhất; xuất nhanh bản **Kế hoạch tour đầy đủ** hoặc **Bảng chốt sổ** gửi vào nhóm Zalo.
 
+## Tính năng mới (v6.1)
+
+- **Nút chuyển Anh / Việt** ở thanh trên cùng (`EN / VI`). Lựa chọn được nhớ trên từng máy; tin nhắn chia sẻ và bảng chốt sổ cũng đổi theo ngôn ngữ đang chọn.
+- **Nhập lộ trình từ Google My Maps:** trong My Maps bấm menu ⋮ cạnh tên bản đồ, chọn *Export to KML/KMZ*, rồi vào tab Lộ trình bấm **Nhập từ My Maps**. Mỗi lớp (layer) thành một ngày, mỗi điểm thành một điểm dừng (tự đoán loại: xăng, ăn uống, đèo, nghỉ đêm). Km lấy theo đường vẽ nếu bản đồ có, không thì tính đường chim bay. Link rút gọn `maps.app.goo.gl` không đọc trực tiếp được.
+
+## Giao diện v6.2
+
+- **Giao diện sáng** kiểu biker phiêu lưu: nền giấy cát, đường đèo ở đầu trang, màu cam hoàng hôn và xanh rừng, font Barlow Condensed cho tiêu đề và số tiền.
+- **Người ngồi sau (Pillion):** ở tab Đội xe, chọn ô *Chỗ ngồi* khi thêm người, hoặc bấm nút **+ Ngồi sau** trên thẻ của rider. Người ngồi sau được ghép với rider, tính là một thành viên của đoàn (chia tiền, xếp phòng, quỹ đoàn như bình thường). Mỗi xe tối đa một người ngồi sau; xoá rider thì người ngồi sau tự thành rider riêng. Cần deploy lại `firestore.rules` để sổ chung đồng bộ trường `pillionOf`.
+
 ## Cập nhật code & luật bảo mật
 
 1. Tăng `VERSION` trong `sw.js` rồi đẩy lên GitHub:

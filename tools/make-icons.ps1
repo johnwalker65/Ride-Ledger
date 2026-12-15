@@ -2,47 +2,47 @@ Add-Type -AssemblyName System.Drawing
 $dir = Join-Path $PSScriptRoot '..\icons'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
+function C([string]$hex) { [System.Drawing.ColorTranslator]::FromHtml($hex) }
+function P([double]$x, [double]$y) { New-Object System.Drawing.PointF ([float]$x), ([float]$y) }
+
+# Sunrise-over-the-ridge badge: warm gradient, cream sun, forest mountains.
 function Make-Icon([int]$size, [string]$name, [double]$scale) {
   $bmp = New-Object System.Drawing.Bitmap $size, $size
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'HighQuality'
-  $asphalt = [System.Drawing.ColorTranslator]::FromHtml('#121317')
-  $iron = [System.Drawing.ColorTranslator]::FromHtml('#242731')
-  $amber = [System.Drawing.ColorTranslator]::FromHtml('#FF7A1A')
-  $tach = [System.Drawing.ColorTranslator]::FromHtml('#FFB800')
-  $g.Clear($asphalt)
 
-  $c = $size / 2.0
-  $r = $size * 0.37 * $scale
-  $cut = $r * 0.42
+  $rect = New-Object System.Drawing.RectangleF 0, 0, $size, $size
+  $grad = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, (C '#F59E0B'), (C '#E8590C'), 60.0
+  $g.FillRectangle($grad, $rect)
 
-  # Octagonal machined tank badge
-  $pts = @(
-    (New-Object System.Drawing.PointF ([float]($c - $r + $cut)), ([float]($c - $r))),
-    (New-Object System.Drawing.PointF ([float]($c + $r - $cut)), ([float]($c - $r))),
-    (New-Object System.Drawing.PointF ([float]($c + $r)), ([float]($c - $r + $cut))),
-    (New-Object System.Drawing.PointF ([float]($c + $r)), ([float]($c + $r - $cut))),
-    (New-Object System.Drawing.PointF ([float]($c + $r - $cut)), ([float]($c + $r))),
-    (New-Object System.Drawing.PointF ([float]($c - $r + $cut)), ([float]($c + $r))),
-    (New-Object System.Drawing.PointF ([float]($c - $r)), ([float]($c + $r - $cut))),
-    (New-Object System.Drawing.PointF ([float]($c - $r)), ([float]($c - $r + $cut)))
+  $s = $size * $scale
+  $o = ($size - $s) / 2.0   # inset so the maskable icon keeps its safe zone
+
+  # Sun
+  $sr = $s * 0.17
+  $g.FillEllipse((New-Object System.Drawing.SolidBrush (C '#FFF3DC')), [float]($o + $s * 0.50 - $sr), [float]($o + $s * 0.30 - $sr), [float](2 * $sr), [float](2 * $sr))
+
+  # Back ridge (soft cream)
+  $back = @(
+    (P ($o + $s * 0.00) ($o + $s * 0.78)), (P ($o + $s * 0.18) ($o + $s * 0.55)), (P ($o + $s * 0.34) ($o + $s * 0.70)),
+    (P ($o + $s * 0.56) ($o + $s * 0.46)), (P ($o + $s * 0.78) ($o + $s * 0.68)), (P ($o + $s * 1.00) ($o + $s * 0.52)),
+    (P ($o + $s * 1.00) ($o + $s * 1.00)), (P ($o + $s * 0.00) ($o + $s * 1.00))
   )
-  $g.FillPolygon((New-Object System.Drawing.SolidBrush $amber), $pts)
-  $pen = New-Object System.Drawing.Pen $iron, ([float]($size * 0.022))
-  $g.DrawPolygon($pen, $pts)
+  $g.FillPolygon((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(150, 255, 243, 220))), $back)
 
-  # Inner dark tire/sprocket ring
-  $ri = $r * 0.78
-  $g.FillEllipse((New-Object System.Drawing.SolidBrush $asphalt), [float]($c - $ri), [float]($c - $ri), [float](2 * $ri), [float](2 * $ri))
+  # Front ridge (forest)
+  $front = @(
+    (P ($o + $s * 0.00) ($o + $s * 0.92)), (P ($o + $s * 0.26) ($o + $s * 0.66)), (P ($o + $s * 0.44) ($o + $s * 0.82)),
+    (P ($o + $s * 0.66) ($o + $s * 0.60)), (P ($o + $s * 1.00) ($o + $s * 0.90)),
+    (P ($o + $s * 1.00) ($o + $s * 1.00)), (P ($o + $s * 0.00) ($o + $s * 1.00))
+  )
+  $g.FillPolygon((New-Object System.Drawing.SolidBrush (C '#1F6B4F')), $front)
 
-  # High-vis division / road-line emblem inside
-  $bTach = New-Object System.Drawing.SolidBrush $tach
-  $bAmber = New-Object System.Drawing.SolidBrush $amber
-  $w = $ri * 1.15; $h = $ri * 0.22
-  $g.FillRectangle($bAmber, [float]($c - $w / 2), [float]($c - $h / 2), [float]$w, [float]$h)
-  $d = $ri * 0.30; $off = $ri * 0.46
-  $g.FillEllipse($bTach, [float]($c - $d / 2), [float]($c - $off - $d / 2), [float]$d, [float]$d)
-  $g.FillEllipse($bTach, [float]($c - $d / 2), [float]($c + $off - $d / 2), [float]$d, [float]$d)
+  # Winding road on the front ridge
+  $pen = New-Object System.Drawing.Pen (C '#FFF3DC'), ([float]($s * 0.028))
+  $pen.StartCap = 'Round'; $pen.EndCap = 'Round'
+  $pen.DashStyle = 'Dash'
+  $g.DrawBezier($pen, (P ($o + $s * 0.36) ($o + $s * 1.00)), (P ($o + $s * 0.62) ($o + $s * 0.92)), (P ($o + $s * 0.40) ($o + $s * 0.84)), (P ($o + $s * 0.66) ($o + $s * 0.68)))
 
   $bmp.Save((Join-Path $dir $name), [System.Drawing.Imaging.ImageFormat]::Png)
   $g.Dispose(); $bmp.Dispose()
