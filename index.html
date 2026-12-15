@@ -817,6 +817,7 @@
 
 <script>
 const LANG_KEY = 'ride-ledger-lang';
+const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
  "TRIP": "CUNG",
  "Name or nickname, e.g. Tom": "Tên hoặc biệt danh, vd: Tí",
@@ -899,7 +900,6 @@ const VI = {
  "Delete this trip": "Xoá cung này",
  "Switch language": "Đổi ngôn ngữ",
  "Ride Ledger - Biker Trip Planner & Expense Splitter": "Chốt Cung - Lên kế hoạch & chia tiền tour biker",
- "Da Lat mountain ride": "Chuyến chạy Đà Lạt",
  "Group fund": "Quỹ đoàn",
  "(deleted)": "(đã xoá)",
  "Offline {0}": "Mất sóng {0}",
@@ -1292,7 +1292,7 @@ function load() {
     }
   } catch {}
   let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
-  const t = normalizeTrip({name: old?.trip || L('Da Lat mountain ride'), members: old?.members || [], expenses: old?.expenses || []});
+  const t = normalizeTrip({name: old?.trip || DEFAULT_TRIP, members: old?.members || [], expenses: old?.expenses || []});
   return {currentId: t.id, trips: [t]};
 }
 let state = load();
@@ -2778,7 +2778,7 @@ $('deleteTripBtn').addEventListener('click', () => {
   if (!askOk(msg)) return;
   if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
-  if (!state.trips.length) state.trips.push(newTrip(L('New trip')));
+  if (!state.trips.length) state.trips.push(newTrip(DEFAULT_TRIP));
   state.currentId = state.trips[0].id;
   $('tripSheet').close(); render(); go('route');
   toast(t.code ? 'Left the shared log on this device' : 'Trip deleted');
