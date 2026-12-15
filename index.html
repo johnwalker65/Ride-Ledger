@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Chốt Cung">
-<title>Chốt Cung - Chia tiền tour biker</title>
+<title>Chốt Cung - Kế hoạch & Chia tiền tour biker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -27,6 +27,7 @@
     --pewter:#949CAB;
     --redline:#F85149;
     --green:#3FB950;
+    --cyan:#38BDF8;
     --safe-b:env(safe-area-inset-bottom,0px);
     --safe-t:env(safe-area-inset-top,0px);
     --chamfer-sm:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
@@ -43,11 +44,12 @@
     line-height:1.5;
     overscroll-behavior-y:none;
   }
-  button,input,select{font:inherit;color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
+  a{color:inherit;text-decoration:none}
   :focus-visible{outline:2px solid var(--tach);outline-offset:2px}
 
-  .display,h1,h2,.odometer-val,.item-amt,.btn,.fab,.transfer .amt,.room-code{
+  .display,h1,h2,h3,.odometer-val,.item-amt,.btn,.fab,.transfer .amt,.room-code{
     font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;
   }
 
@@ -58,10 +60,10 @@
     position:sticky;top:0;z-index:5;
     background:var(--iron);
     border-bottom:1px solid var(--edge);
-    padding:calc(12px + var(--safe-t)) 16px 14px;
+    padding:calc(10px + var(--safe-t)) 14px 12px;
   }
   header::after{
-    content:"";display:block;height:3px;margin:12px -16px -14px;
+    content:"";display:block;height:3px;margin:10px -14px -12px;
     background:repeating-linear-gradient(-55deg, var(--amber) 0 10px, #191B21 10px 20px);
     opacity:.85;
   }
@@ -69,26 +71,25 @@
   .trip-btn{
     display:inline-flex;align-items:center;gap:8px;
     background:var(--asphalt);border:1.5px solid var(--edge);
-    color:var(--chrome);padding:7px 11px;text-align:left;min-width:0;flex:1;
-    border-radius:6px;
+    color:var(--chrome);padding:6px 10px;text-align:left;min-width:0;flex:1;
+    border-radius:6px;min-height:40px;
   }
   .trip-btn:active{border-color:var(--amber)}
   .route-badge{
     background:var(--amber);color:#121317;
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:11px;
     padding:2px 6px;border-radius:3px;flex:0 0 auto;
   }
   .trip-btn h1{
-    margin:0;font-size:19px;font-weight:700;
+    margin:0;font-size:18px;font-weight:700;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .trip-btn svg{flex:0 0 auto;color:var(--amber)}
 
-  /* Live Sync Pill */
   .sync-pill{
     display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
     background:var(--asphalt);border:1.5px solid var(--edge);border-radius:6px;
-    padding:7px 10px;font-size:12px;font-weight:600;color:var(--pewter);
+    padding:6px 10px;font-size:12px;font-weight:600;color:var(--pewter);
     min-height:40px;
   }
   .sync-pill:active{border-color:var(--amber)}
@@ -99,25 +100,40 @@
   .sync-pill.pending .led{background:var(--tach);box-shadow:0 0 8px var(--tach)}
 
   .gauges{
-    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
+    display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:6px;margin-top:8px;
   }
   .gauge-cell{
     background:var(--asphalt);border:1px solid #282B36;border-left:3px solid var(--edge);
-    padding:7px 10px;border-radius:4px;
+    padding:6px 8px;border-radius:4px;min-width:0;
   }
   .gauge-cell.primary{border-left-color:var(--amber)}
-  .gauge-label{display:flex;justify-content:space-between;font-size:12px;color:var(--pewter);line-height:1.2}
+  .gauge-label{font-size:11px;color:var(--pewter);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .odometer-val{
-    font-size:19px;font-weight:700;color:var(--chrome);
+    font-size:16px;font-weight:700;color:var(--chrome);
     font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .gauge-cell.primary .odometer-val{color:var(--tach)}
 
-  main{flex:1;padding:16px 16px calc(102px + var(--safe-b))}
+  main{flex:1;padding:14px 14px calc(104px + var(--safe-b))}
   .view{display:none}
   .view.active{display:block}
 
-  /* Day header & Expense log */
+  /* Mechanical Segmented Sub-switch */
+  .seg{
+    display:flex;gap:4px;background:var(--asphalt);border:1px solid var(--edge);
+    padding:4px;border-radius:8px;margin-bottom:14px;
+  }
+  .seg button{
+    flex:1;background:none;border:none;border-radius:5px;padding:8px 6px;
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:14px;
+    color:var(--pewter);min-height:38px;
+  }
+  .seg button[aria-selected="true"]{
+    background:var(--amber);color:#121317;
+  }
+
+  /* Day header & Lists */
   .day{
     display:flex;justify-content:space-between;align-items:baseline;
     font-size:13px;font-weight:600;color:var(--pewter);
@@ -130,37 +146,138 @@
     background:var(--iron);border:1px solid var(--edge);border-radius:8px;overflow:hidden;
   }
   .item{
-    display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;
+    display:flex;align-items:center;gap:11px;width:100%;padding:12px 13px;
     background:none;border:none;border-bottom:1px solid #262934;text-align:left;
   }
   .item:last-child{border-bottom:none}
   .item:active{background:var(--steel)}
   .cat-dot{
-    flex:0 0 40px;height:40px;
+    flex:0 0 38px;height:38px;
     background:var(--asphalt);border:1px solid var(--edge);color:var(--amber);
     display:grid;place-items:center;
     clip-path:var(--chamfer-sm);
   }
-  .cat-dot svg{width:20px;height:20px}
+  .cat-dot svg{width:19px;height:19px}
   .item-main{flex:1;min-width:0}
   .item-title{display:block;font-weight:600;color:var(--chrome);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .item-sub{display:block;font-size:13px;color:var(--pewter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .item-amt{font-size:17px;font-weight:700;color:var(--chrome);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item-amt{font-size:16px;font-weight:700;color:var(--chrome);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* Route Timeline */
+  .stop-row{
+    display:flex;align-items:flex-start;gap:10px;padding:12px 13px;
+    border-bottom:1px solid #262934;
+  }
+  .stop-row:last-child{border-bottom:none}
+  .stop-row.done .stop-title{text-decoration:line-through;color:var(--pewter)}
+  .check-btn{
+    flex:0 0 28px;height:28px;margin-top:2px;border-radius:6px;
+    background:var(--asphalt);border:1.5px solid var(--edge);color:transparent;
+    display:grid;place-items:center;padding:0;
+  }
+  .check-btn.on{background:rgba(63,185,80,.18);border-color:var(--green);color:var(--green)}
+  .check-btn svg{width:16px;height:16px}
+  .stop-body{flex:1;min-width:0;cursor:pointer}
+  .stop-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px}
+  .time-tag{
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:12px;
+    background:var(--asphalt);border:1px solid var(--edge);color:var(--tach);
+    padding:1px 6px;border-radius:4px;
+  }
+  .km-tag{
+    font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:12px;
+    color:var(--amber);
+  }
+  .kind-tag{font-size:12px;color:var(--pewter)}
+  .stop-title{font-weight:600;color:var(--chrome);word-break:break-word}
+  .stop-note{font-size:13px;color:var(--pewter);margin-top:2px;word-break:break-word}
+  .map-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    background:var(--asphalt);border:1px solid var(--edge);color:var(--cyan);
+    padding:6px 9px;border-radius:6px;font-size:12px;font-weight:600;min-height:34px;
+  }
+  .map-btn:active{border-color:var(--cyan)}
+  .map-btn svg{width:15px;height:15px}
+
+  /* Gear Checklist & Rooming */
+  .gear-row{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;
+    border-bottom:1px solid #262934;
+  }
+  .gear-row:last-child{border-bottom:none}
+  .gear-row.done .gear-title{text-decoration:line-through;color:var(--pewter)}
+  .gear-main{flex:1;min-width:0}
+  .gear-title{font-weight:500;word-break:break-word}
+  .assign-btn{
+    display:inline-flex;align-items:center;gap:4px;margin-top:3px;
+    background:var(--asphalt);border:1px solid var(--edge);border-radius:4px;
+    padding:2px 8px;font-size:12px;color:var(--pewter);
+  }
+  .assign-btn.taken{border-color:rgba(255,122,26,.45);color:var(--amber);font-weight:600}
+
+  .room-card{
+    background:var(--iron);border:1px solid var(--edge);border-left:3px solid var(--amber);
+    border-radius:8px;padding:14px;margin-bottom:12px;
+  }
+  .room-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .room-head h3{margin:0;font-size:17px;color:var(--chrome)}
+  .room-badges{display:flex;flex-wrap:wrap;gap:6px}
+  .rider-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--asphalt);border:1px solid var(--edge);border-radius:6px;
+    padding:5px 10px;font-size:13px;font-weight:500;color:var(--chrome);
+  }
+  .unassigned-box{
+    background:rgba(255,184,0,.08);border:1px dashed rgba(255,184,0,.45);
+    border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;
+  }
+
+  /* Crew Roster */
+  .member{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:12px 0;border-bottom:1px solid #262934;
+  }
+  .member:last-child{border-bottom:none}
+  .avatar{
+    width:40px;height:40px;background:var(--asphalt);border:1.5px solid var(--amber);
+    color:var(--amber);display:grid;place-items:center;
+    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;
+    margin-right:11px;flex:0 0 auto;clip-path:var(--chamfer-sm);
+  }
+  .member .who{display:flex;align-items:center;min-width:0;flex:1;cursor:pointer}
+  .who-info{min-width:0;flex:1}
+  .who-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}
+  .role-tag{
+    font-family:"Chakra Petch",sans-serif;font-size:11px;font-weight:700;
+    padding:1px 6px;border-radius:3px;background:rgba(255,122,26,.18);color:var(--amber);
+  }
+  .role-tag.lead{background:var(--amber);color:#121317}
+  .role-tag.sweep{background:rgba(248,81,73,.2);color:var(--redline)}
+  .role-tag.fund{background:rgba(255,184,0,.2);color:var(--tach)}
+  .role-tag.tech{background:rgba(56,189,248,.18);color:var(--cyan)}
+  .who-sub{font-size:12px;color:var(--pewter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    background:rgba(63,185,80,.14);border:1px solid rgba(63,185,80,.4);color:var(--green);
+    padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600;min-height:36px;
+  }
+  .call-btn svg{width:14px;height:14px}
 
   .empty{
-    text-align:center;padding:38px 20px;color:var(--pewter);
+    text-align:center;padding:34px 18px;color:var(--pewter);
     background:var(--iron);border:1px dashed var(--edge);border-radius:8px;
   }
-  .empty svg{width:44px;height:44px;color:var(--amber);margin-bottom:10px;opacity:.9}
-  .empty strong{display:block;color:var(--chrome);font-family:"Chakra Petch",sans-serif;font-size:19px;margin-bottom:6px}
-  .empty button{margin-top:16px}
+  .empty svg{width:42px;height:42px;color:var(--amber);margin-bottom:8px;opacity:.9}
+  .empty strong{display:block;color:var(--chrome);font-family:"Chakra Petch",sans-serif;font-size:18px;margin-bottom:6px}
+  .empty .actions-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 
   /* Machined Buttons */
   .btn{
-    border:none;padding:13px 18px;font-weight:700;font-size:16px;
-    background:var(--amber);color:#121317;min-height:48px;
+    border:none;padding:12px 16px;font-weight:700;font-size:15px;
+    background:var(--amber);color:#121317;min-height:46px;
     clip-path:var(--chamfer-sm);
   }
+  .btn.sm{padding:8px 12px;font-size:13px;min-height:36px}
   .btn:active{filter:brightness(.92)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.block{width:100%}
@@ -175,17 +292,17 @@
   .btn.mango{background:var(--tach);color:#121317}
 
   .fab{
-    position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(84px + var(--safe-b));z-index:6;
-    width:60px;height:60px;border:none;
+    position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(82px + var(--safe-b));z-index:6;
+    width:58px;height:58px;border:none;
     background:var(--amber);color:#121317;
-    font-size:34px;font-weight:700;line-height:1;
-    clip-path:polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+    font-size:32px;font-weight:700;line-height:1;
+    clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
     filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
   }
   .fab:active{transform:scale(.96)}
   .fab[hidden]{display:none}
 
-  /* Bottom Navigation */
+  /* 5-Tab Bottom Navigation */
   nav.tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:6;
     background:var(--iron);border-top:1px solid var(--edge);padding-bottom:var(--safe-b);
@@ -193,10 +310,10 @@
   nav.tabs .inner{max-width:560px;margin:0 auto;display:flex}
   nav.tabs button{
     flex:1;background:none;border:none;border-top:3px solid transparent;
-    padding:9px 4px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-size:12px;font-weight:500;color:var(--pewter);
+    padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:11px;font-weight:500;color:var(--pewter);min-width:0;
   }
-  nav.tabs button svg{width:23px;height:23px}
+  nav.tabs button svg{width:21px;height:21px}
   nav.tabs button[aria-current="page"]{
     color:var(--amber);border-top-color:var(--amber);font-weight:600;
     background:linear-gradient(180deg, rgba(255,122,26,.1), transparent);
@@ -205,38 +322,41 @@
   /* Panels & Forms */
   .card{
     background:var(--iron);border:1px solid var(--edge);border-radius:8px;
-    padding:16px;margin-bottom:14px;
+    padding:15px;margin-bottom:13px;
   }
-  .card h2{font-size:18px;margin:0 0 12px;color:var(--chrome)}
-  .field{margin-bottom:14px}
-  .field > label,.field-label{display:block;font-size:13px;font-weight:500;color:var(--pewter);margin-bottom:6px}
+  .card h2{font-size:17px;margin:0 0 11px;color:var(--chrome)}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+  .card-head h2{margin:0}
+  .field{margin-bottom:13px}
+  .field > label,.field-label{display:block;font-size:13px;font-weight:500;color:var(--pewter);margin-bottom:5px}
   .input{
-    width:100%;padding:12px 14px;border:1.5px solid var(--edge);border-radius:6px;
+    width:100%;padding:11px 13px;border:1.5px solid var(--edge);border-radius:6px;
     background:var(--asphalt);color:var(--chrome);font-size:16px;
   }
   .input::placeholder{color:#5E6575}
   .input:focus{outline:none;border-color:var(--amber)}
   .amount-input{
     font-family:"Chakra Petch",sans-serif;
-    font-size:30px;font-weight:700;color:var(--tach);padding:10px 14px;
+    font-size:28px;font-weight:700;color:var(--tach);padding:10px 13px;
   }
   .code-input{
     font-family:"Chakra Petch",sans-serif;
-    font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
   }
-  .preview{font-size:13px;color:var(--amber);margin-top:5px;min-height:20px}
-  .row{display:flex;gap:10px}
-  .row > .grow{flex:1}
+  .preview{font-size:13px;color:var(--amber);margin-top:4px;min-height:19px}
+  .row{display:flex;gap:8px}
+  .row > .grow{flex:1;min-width:0}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pills{display:flex;flex-wrap:wrap;gap:7px}
   .pill{position:relative}
   .pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
   .pill span{
-    display:inline-flex;align-items:center;gap:6px;padding:8px 13px;
+    display:inline-flex;align-items:center;gap:6px;padding:8px 12px;
     border-radius:6px;background:var(--asphalt);border:1.5px solid var(--edge);
-    color:var(--pewter);font-weight:500;font-size:14px;min-height:40px;
+    color:var(--pewter);font-weight:500;font-size:14px;min-height:38px;
   }
-  .pill span svg{width:17px;height:17px;flex:0 0 auto}
+  .pill span svg{width:16px;height:16px;flex:0 0 auto}
   .pill input:checked + span{
     background:rgba(255,122,26,.16);border-color:var(--amber);color:var(--chrome);font-weight:600;
   }
@@ -244,28 +364,24 @@
   .pill input:focus-visible + span{outline:2px solid var(--tach);outline-offset:2px}
   .link-btn{background:none;border:none;color:var(--amber);font-weight:600;font-size:13px;padding:0 0 0 8px}
 
-  /* Riders / Crew list */
-  .member{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #262934}
-  .member:last-child{border-bottom:none}
-  .avatar{
-    width:38px;height:38px;background:var(--asphalt);border:1.5px solid var(--amber);
-    color:var(--amber);display:grid;place-items:center;
-    font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;
-    margin-right:12px;flex:0 0 auto;clip-path:var(--chamfer-sm);
-  }
-  .member .who{display:flex;align-items:center;min-width:0;font-weight:500}
   .icon-btn{
-    background:none;border:none;color:var(--pewter);width:42px;height:42px;
-    border-radius:6px;display:grid;place-items:center;
+    background:none;border:none;color:var(--pewter);width:40px;height:40px;
+    border-radius:6px;display:grid;place-items:center;flex:0 0 auto;
   }
   .icon-btn:active{background:var(--steel);color:var(--chrome)}
+
+  /* Progress & Fund Stat Boxes */
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat-box{background:var(--asphalt);border:1px solid var(--edge);border-radius:6px;padding:9px}
+  .stat-box .lbl{font-size:11px;color:var(--pewter)}
+  .stat-box .val{font-family:"Chakra Petch",sans-serif;font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 
   /* Riveted Garage Work-Order Plate ("Phiếu chốt cung") */
   .work-plate{
     position:relative;
     background:linear-gradient(180deg, #22252F 0%, #191B22 100%);
     border:1.5px solid var(--edge);
-    padding:22px 18px 20px;margin-bottom:14px;
+    padding:20px 16px 18px;margin-bottom:14px;
     clip-path:var(--chamfer-lg);
   }
   .work-plate::before{
@@ -274,7 +390,7 @@
   }
   .rivets{
     display:flex;justify-content:space-between;align-items:center;
-    font-size:12px;color:var(--pewter);margin-bottom:10px;
+    font-size:12px;color:var(--pewter);margin-bottom:8px;
   }
   .rivet-dot{
     display:inline-block;width:7px;height:7px;border-radius:50%;
@@ -282,10 +398,10 @@
   }
   .work-plate .per{
     font-family:"Chakra Petch",sans-serif;
-    font-size:40px;font-weight:700;color:var(--tach);
+    font-size:38px;font-weight:700;color:var(--tach);
     line-height:1.1;font-variant-numeric:tabular-nums;
   }
-  .work-plate .per small{font-size:16px;font-weight:600;color:var(--pewter)}
+  .work-plate .per small{font-size:15px;font-weight:600;color:var(--pewter)}
   .cat-bar-row{padding:8px 0;border-bottom:1px dashed #2D313E}
   .cat-bar-row:last-child{border-bottom:none}
   .cat-bar-top{
@@ -294,20 +410,21 @@
   }
   .cat-bar-name{display:inline-flex;align-items:center;gap:7px}
   .cat-bar-name svg{width:16px;height:16px;color:var(--amber)}
-  .cat-track{height:5px;background:var(--asphalt);border-radius:2px;margin-top:6px;overflow:hidden}
+  .cat-track{height:6px;background:var(--asphalt);border-radius:3px;margin-top:6px;overflow:hidden}
   .cat-fill{height:100%;background:linear-gradient(90deg, var(--amber), var(--tach))}
+  .cat-fill.over{background:var(--redline)}
 
-  .muted{color:var(--pewter);font-size:14px}
+  .muted{color:var(--pewter);font-size:13px}
   .person{padding:11px 0;border-bottom:1px solid #262934}
   .person:last-child{border-bottom:none}
-  .person-top{display:flex;justify-content:space-between;font-weight:600}
-  .person-sub{font-size:13px;color:var(--pewter);font-variant-numeric:tabular-nums;margin-top:2px}
+  .person-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+  .person-sub{font-size:12px;color:var(--pewter);font-variant-numeric:tabular-nums;margin-top:2px}
   .pos{color:var(--green);font-family:"Chakra Petch",sans-serif;font-weight:700}
   .neg{color:var(--redline);font-family:"Chakra Petch",sans-serif;font-weight:700}
 
   .transfer{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 14px;background:var(--asphalt);
+    padding:12px 13px;background:var(--asphalt);
     border:1px solid var(--edge);border-left:3px solid var(--amber);
     border-radius:4px;margin-bottom:8px;
   }
@@ -319,7 +436,6 @@
     color:var(--green);padding:12px 14px;border-radius:6px;font-weight:500;
   }
 
-  /* Shared Room Plate inside Sync Sheet */
   .room-box{
     background:var(--asphalt);border:1.5px solid var(--amber);
     padding:16px;border-radius:8px;text-align:center;margin-bottom:14px;
@@ -351,25 +467,24 @@
   .sheet-head{
     position:sticky;top:0;background:var(--iron);
     display:flex;align-items:center;justify-content:space-between;
-    padding:14px 16px 12px;border-bottom:1px solid var(--edge);z-index:1;
+    padding:13px 16px 11px;border-bottom:1px solid var(--edge);z-index:1;
   }
-  .sheet-head h2{margin:0;font-size:19px}
-  .sheet-body{padding:16px 16px calc(22px + var(--safe-b));overflow:auto}
+  .sheet-head h2{margin:0;font-size:18px}
+  .sheet-body{padding:15px 16px calc(22px + var(--safe-b));overflow:auto}
   .trip-opt{
     display:flex;justify-content:space-between;align-items:center;width:100%;
-    padding:13px 14px;border:1.5px solid var(--edge);border-radius:6px;
+    padding:12px 14px;border:1.5px solid var(--edge);border-radius:6px;
     background:var(--asphalt);margin-bottom:8px;text-align:left;
   }
   .trip-opt[aria-current="true"]{border-color:var(--amber);background:rgba(255,122,26,.1)}
-  .trip-opt .muted{font-size:13px}
-  .divider{border:none;border-top:1px solid var(--edge);margin:18px 0}
+  .divider{border:none;border-top:1px solid var(--edge);margin:16px 0}
   .stack > * + *{margin-top:10px}
-  .hint{font-size:13px;color:var(--pewter)}
+  .hint{font-size:12px;color:var(--pewter)}
 
   .toast{
     position:fixed;left:50%;bottom:calc(152px + var(--safe-b));transform:translateX(-50%);
     background:var(--steel);border:1px solid var(--amber);color:var(--chrome);
-    padding:10px 18px;border-radius:6px;opacity:0;transition:opacity .2s;
+    padding:10px 16px;border-radius:6px;opacity:0;transition:opacity .2s;
     pointer-events:none;z-index:100;max-width:90vw;text-align:center;font-size:14px;
     box-shadow:0 8px 20px rgba(0,0,0,.6);
   }
@@ -383,7 +498,7 @@
       <button class="trip-btn" id="tripBtn" aria-haspopup="dialog">
         <span class="route-badge">CUNG</span>
         <h1 id="tripTitle">Chuyến đi</h1>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <button class="sync-pill" id="syncBtn" aria-haspopup="dialog">
         <span class="led" aria-hidden="true"></span>
@@ -392,41 +507,61 @@
     </div>
     <div class="gauges">
       <div class="gauge-cell">
-        <div class="gauge-label"><span>Tổng cả cung</span><span id="crewCount">0 tay lái</span></div>
+        <div class="gauge-label" id="gaugeRouteLbl">Đội xe</div>
+        <div class="odometer-val" id="gaugeRouteVal">0 xe</div>
+      </div>
+      <div class="gauge-cell">
+        <div class="gauge-label" id="gaugeTotalLbl">Thực chi</div>
         <div class="odometer-val" id="gaugeTotal">0đ</div>
       </div>
       <div class="gauge-cell primary">
-        <div class="gauge-label"><span>Bình quân mỗi xe</span></div>
+        <div class="gauge-label" id="gaugePerLbl">Mỗi xe</div>
         <div class="odometer-val" id="gaugePer">0đ</div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="view active" id="view-expenses" aria-label="Nhật ký chi"></section>
+    <!-- TAB 1: LỘ TRÌNH -->
+    <section class="view" id="view-route" aria-label="Lộ trình"></section>
+
+    <!-- TAB 2: CHUẨN BỊ (ĐỒ ĐOÀN & CHIA PHÒNG) -->
+    <section class="view" id="view-prep" aria-label="Chuẩn bị"></section>
+
+    <!-- TAB 3: ĐỘI XE -->
     <section class="view" id="view-members" aria-label="Đội xe">
       <div class="card">
-        <h2>Thêm anh em vào đoàn</h2>
+        <h2>Thêm tay lái vào đoàn</h2>
         <form id="memberForm" class="row">
           <input class="input grow" id="memberName" placeholder="Tên hoặc biệt danh, ví dụ: Tuấn" autocomplete="off" enterkeyhint="done" aria-label="Tên thành viên">
           <button class="btn" type="submit">Thêm</button>
         </form>
+        <div class="hint" style="margin-top:8px">Bấm vào tên từng người bên dưới để gắn vai trò (Lead, Chốt, Thủ quỹ), loại xe/biển số và SĐT gọi nhanh.</div>
       </div>
       <div class="card" id="memberList"></div>
     </section>
-    <section class="view" id="view-summary" aria-label="Chốt cung"></section>
+
+    <!-- TAB 4: CHI TIÊU (THỰC CHI / QUỸ ĐOÀN / DỰ TRÙ) -->
+    <section class="view active" id="view-expenses" aria-label="Chi tiêu"></section>
+
+    <!-- TAB 5: CHỐT SỔ -->
+    <section class="view" id="view-summary" aria-label="Chốt sổ"></section>
   </main>
 
-  <button class="fab" id="fab" aria-label="Ghi khoản chi">+</button>
+  <button class="fab" id="fab" aria-label="Thêm mới">+</button>
 
   <nav class="tabs" aria-label="Chuyển màn hình">
     <div class="inner">
-      <button data-tab="expenses" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v17l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 9h6M9 13h4"/></svg>Nhật ký chi</button>
+      <button data-tab="route">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h5.5"/></svg>Lộ trình</button>
+      <button data-tab="prep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Chuẩn bị</button>
       <button data-tab="members">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4a7 7 0 00-7 7v4l2 3h10l2-3v-4a7 7 0 00-7-7z"/><path d="M7 11h10l-1.5 3.5h-7z"/></svg>Đội xe</button>
+      <button data-tab="expenses" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v17l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 9h6M9 13h4"/></svg>Chi tiêu</button>
       <button data-tab="summary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M12 5V3M9 3h6"/></svg>Chốt cung</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M12 5V3M9 3h6"/></svg>Chốt sổ</button>
     </div>
   </nav>
 </div>
@@ -435,7 +570,7 @@
 <dialog class="sheet" id="expSheet" aria-labelledby="expSheetTitle">
   <form id="expForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="expSheetTitle">Ghi khoản chi</h2>
+      <h2 id="expSheetTitle">Ghi khoản thực chi</h2>
       <button type="button" class="icon-btn" data-close aria-label="Đóng">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
@@ -454,7 +589,7 @@
         <div class="pills" id="catPills" role="radiogroup" aria-label="Loại chi"></div>
       </div>
       <div class="field">
-        <span class="field-label">Ai đứng ra trả</span>
+        <span class="field-label">Nguồn tiền chi trả</span>
         <div class="pills" id="payerPills" role="radiogroup" aria-label="Ai trả"></div>
       </div>
       <div class="field">
@@ -468,6 +603,118 @@
       <div class="stack">
         <button class="btn block" type="submit" id="expSave">Lưu khoản chi</button>
         <button class="btn danger block" type="button" id="expDelete" hidden>Xoá khoản này</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Route Stop sheet -->
+<dialog class="sheet" id="stopSheet" aria-labelledby="stopSheetTitle">
+  <form id="stopForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="stopSheetTitle">Thêm chặng / điểm dừng</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="grid-2">
+        <div class="field">
+          <label for="stopDay">Ngày thứ mấy</label>
+          <input class="input" type="number" id="stopDay" min="1" max="60" value="1">
+        </div>
+        <div class="field">
+          <label for="stopTime">Giờ dự kiến</label>
+          <input class="input" type="time" id="stopTime" value="06:00">
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">Loại điểm dừng</span>
+        <div class="pills" id="stopKindPills"></div>
+      </div>
+      <div class="field">
+        <label for="stopTitle">Tên chặng / hoạt động</label>
+        <input class="input" id="stopTitle" maxlength="160" placeholder="Ví dụ: Tập trung cây xăng Hàng Xanh, Đèo Hải Vân..." autocomplete="off">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="stopKm">Quãng đường (km)</label>
+          <input class="input" type="number" id="stopKm" min="0" max="50000" step="1" placeholder="VD: 115">
+        </div>
+        <div class="field">
+          <label for="stopPlace">Địa điểm / Link Maps</label>
+          <input class="input" id="stopPlace" maxlength="300" placeholder="Tên quán/đèo hoặc dán link" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="stopNote">Ghi chú đường đi</label>
+        <input class="input" id="stopNote" maxlength="300" placeholder="Ví dụ: Đoạn này hay bắn tốc độ 50km/h, đổ đầy bình" autocomplete="off">
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit" id="stopSave">Lưu vào lộ trình</button>
+        <button class="btn danger block" type="button" id="stopDelete" hidden>Xoá điểm dừng này</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Member Profile sheet -->
+<dialog class="sheet" id="memberSheet" aria-labelledby="memberSheetTitle">
+  <form id="memberEditForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="memberSheetTitle">Hồ sơ tay lái</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="memEditName">Tên / Biệt danh</label>
+        <input class="input" id="memEditName" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field">
+        <span class="field-label">Vai trò trong đoàn</span>
+        <div class="pills" id="memRolePills"></div>
+      </div>
+      <div class="field">
+        <label for="memEditBike">Dòng xe & Biển số</label>
+        <input class="input" id="memEditBike" maxlength="80" placeholder="Ví dụ: CB500X - 59A3-123.45" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="memEditPhone">Số điện thoại liên lạc (gọi nhanh khi lạc đoàn)</label>
+        <input class="input" id="memEditPhone" type="tel" maxlength="24" placeholder="Ví dụ: 0909123456" autocomplete="off">
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit">Lưu hồ sơ tay lái</button>
+        <button class="btn danger block" type="button" id="memDeleteBtn">Xoá khỏi đoàn</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Room / Tent Pairing sheet -->
+<dialog class="sheet" id="roomSheet" aria-labelledby="roomSheetTitle">
+  <form id="roomForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="roomSheetTitle">Xếp phòng / lều qua đêm</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="roomName">Tên phòng hoặc lều</label>
+        <input class="input" id="roomName" maxlength="80" placeholder="Ví dụ: Phòng đôi 1, Phòng 3 người, Lều A..." autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="roomNote">Ghi chú (loại giường, tên homestay...)</label>
+        <input class="input" id="roomNote" maxlength="160" placeholder="Ví dụ: Homestay Đồi Thông - 2 giường đơn" autocomplete="off">
+      </div>
+      <div class="field">
+        <span class="field-label">Chọn anh em ở chung phòng này</span>
+        <div class="pills" id="roomMemberPills"></div>
+        <div class="hint" style="margin-top:6px">Ai đang ở phòng khác được chọn vào đây sẽ tự chuyển sang phòng này.</div>
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit">Lưu phòng</button>
+        <button class="btn danger block" type="button" id="roomDeleteBtn" hidden>Xoá phòng này</button>
       </div>
     </div>
   </form>
@@ -522,6 +769,7 @@
 
 <script>
 const KEY = 'chia-tien-tour-v2';
+const FUND_ID = '__FUND__';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBbtlJuF9INhYyjG7iFf26AGFuIIJm9OPE",
   authDomain: "chot-cung-biker-65.firebaseapp.com",
@@ -537,7 +785,12 @@ const ICONS = {
   camp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20L12 5l9 15H3z"/><path d="M12 12l-3.5 8h7L12 12z"/></svg>',
   wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 00-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 005.8-5.8l-2.6 2.6-2-2 2.6-2.6z"/></svg>',
   coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5V9z"/><path d="M16 11h2a2.5 2.5 0 010 5h-2M7 4v2M11 4v2"/></svg>',
-  ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2.5a2 2 0 000 3V16a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2 2 0 000-3V8z"/><path d="M10 6v12"/></svg>'
+  ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2.5a2 2 0 000 3V16a2 2 0 01-2 2H5a2 2 0 01-2-2v-2.5a2 2 0 000-3V8z"/><path d="M10 6v12"/></svg>',
+  road: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21L8 3M20 21L16 3M12 4v3M12 10.5v3M12 17v3"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 013.1 5.2 2 2 0 015.1 3h3a2 2 0 012 1.7l.7 3.3a2 2 0 01-.6 1.8l-1.5 1.5a16 16 0 006 6l1.5-1.5a2 2 0 011.8-.6l3.3.7a2 2 0 011.7 2z"/></svg>',
+  fund: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h5M7 6V4h10v2"/></svg>'
 };
 
 const CATS = [
@@ -554,6 +807,31 @@ const LEGACY_SVG = {
 };
 const catSvg = n => (CATS.find(c => c.name === n)?.svg) || LEGACY_SVG[n] || ICONS.ticket;
 
+const STOP_KINDS = [
+  {id:'run', label:'Chạy cung', svg:ICONS.road},
+  {id:'fuel', label:'Đổ xăng', svg:ICONS.fuel},
+  {id:'food', label:'Ăn / Cà phê', svg:ICONS.food},
+  {id:'check', label:'Đèo / Ngắm cảnh', svg:ICONS.pin},
+  {id:'sleep', label:'Nghỉ đêm', svg:ICONS.camp}
+];
+const ROLES = [
+  {id:'', label:'Thành viên', cls:''},
+  {id:'Lead dẫn đoàn', label:'Lead dẫn đoàn', cls:'lead'},
+  {id:'Chốt đoàn', label:'Chốt đoàn', cls:'sweep'},
+  {id:'Thủ quỹ', label:'Thủ quỹ', cls:'fund'},
+  {id:'Kỹ thuật / Y tế', label:'Kỹ thuật / Y tế', cls:'tech'}
+];
+const BIKER_GEAR_PRESET = [
+  {title:'Bộ vá lụi + bơm điện mini', group:'team'},
+  {title:'Bộ đồ nghề mở ốc, tăng sên', group:'team'},
+  {title:'Túi y tế sơ cứu + thuốc cơ bản', group:'team'},
+  {title:'Dây kéo xe / dây câu bình', group:'team'},
+  {title:'Thay nhớt, kiểm tra NSD, phanh & áp suất lốp', group:'bike'},
+  {title:'Giấy tờ xe, CCCD, bằng lái A1/A2 & bảo hiểm', group:'bike'},
+  {title:'Áo mưa bộ + bọc balo chống nước', group:'bike'},
+  {title:'Sạc dự phòng + giá đỡ điện thoại đầu xe', group:'bike'}
+];
+
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const genRoomCode = () => {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -565,9 +843,29 @@ const validRoomCode = c => /^[A-Z2-9]{6,12}$/.test(c);
 
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-const newTrip = (name, code = null) => ({id: uid(), code, name, members: [], expenses: [], created: Date.now()});
+
+const normalizeTrip = raw => ({
+  id: raw.id || uid(),
+  code: raw.code || null,
+  name: raw.name || raw.trip || 'Cung đường',
+  startDate: raw.startDate || '',
+  treasurerId: raw.treasurerId || '',
+  fundTarget: Number(raw.fundTarget) || 0,
+  members: Array.isArray(raw.members) ? raw.members.map((m, i) => ({
+    id: m.id || uid(), name: m.name || 'Tay lái', created: Number(m.created) || (Date.now() + i),
+    role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0
+  })) : [],
+  expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+  stops: Array.isArray(raw.stops) ? raw.stops : [],
+  gears: Array.isArray(raw.gears) ? raw.gears : [],
+  rooms: Array.isArray(raw.rooms) ? raw.rooms : [],
+  budgets: Array.isArray(raw.budgets) ? raw.budgets : [],
+  created: Number(raw.created) || Date.now()
+});
+const newTrip = (name, code = null) => normalizeTrip({id: uid(), code, name, created: Date.now()});
+
 const shareUrl = code => {
   const u = new URL(location.href);
   u.search = '?cung=' + code;
@@ -576,38 +874,45 @@ const shareUrl = code => {
 };
 
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.trips && s.trips.length) return s; } catch {}
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.trips) && s.trips.length) {
+      s.trips = s.trips.map(normalizeTrip);
+      return s;
+    }
+  } catch {}
   let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
-  const t = newTrip(old?.trip || 'Đà Lạt cung đèo');
-  if (old) { t.members = old.members || []; t.expenses = old.expenses || []; }
+  const t = normalizeTrip({name: old?.trip || 'Đà Lạt cung đèo', members: old?.members || [], expenses: old?.expenses || []});
   return {currentId: t.id, trips: [t]};
 }
 let state = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const trip = () => state.trips.find(t => t.id === state.currentId) || state.trips[0];
-const nameOf = id => (trip().members.find(m => m.id === id) || {name: '(đã xoá)'}).name;
+const nameOf = (id, t = trip()) => id === FUND_ID ? 'Quỹ đoàn' : (t.members.find(m => m.id === id) || {name: '(đã xoá)'}).name;
+
+function getTreasurerId(t) {
+  if (t.treasurerId && t.members.some(m => m.id === t.treasurerId)) return t.treasurerId;
+  const byRole = t.members.find(m => m.role === 'Thủ quỹ');
+  if (byRole) return byRole.id;
+  return t.members[0]?.id || '';
+}
 
 /* ---------- Cloud Sync Engine (Firestore + IndexedDB Offline Queue) ---------- */
 let fb = null;
 let activeSyncCode = null;
 let unsubs = [];
-let pendingState = {trip: false, members: false, expenses: false};
+let pendingState = {};
 let isOnline = navigator.onLine;
 window.addEventListener('online', () => { isOnline = true; updateSyncPill(); });
 window.addEventListener('offline', () => { isOnline = false; updateSyncPill(); });
 
 function extractCodeInput(raw) {
   const str = (raw || '').trim();
-  try {
-    if (str.includes('cung=')) {
-      const m = str.match(/[?&]cung=([A-Za-z0-9]+)/i);
-      if (m) return m[1].toUpperCase();
-    }
-  } catch {}
+  const m = str.match(/[?&]cung=([A-Za-z0-9]+)/i);
+  if (m) return m[1].toUpperCase();
   return str.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
-// Check URL ?cung=XXXXXX on startup
 (function checkUrlRoom() {
   const raw = new URLSearchParams(location.search).get('cung');
   if (!raw) return;
@@ -624,15 +929,11 @@ function extractCodeInput(raw) {
 
 function updateSyncPill() {
   const t = trip();
-  const btn = $('syncBtn');
-  const lbl = $('syncLabel');
+  const btn = $('syncBtn'), lbl = $('syncLabel');
   btn.classList.remove('live', 'pending');
-  if (!t.code) {
-    lbl.textContent = 'Bật sổ chung';
-    return;
-  }
-  const hasPending = !isOnline || !fb || pendingState.trip || pendingState.members || pendingState.expenses;
-  if (hasPending) {
+  if (!t.code) { lbl.textContent = 'Bật sổ chung'; return; }
+  const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
+  if (anyPending) {
     btn.classList.add('pending');
     lbl.textContent = (!isOnline ? 'Offline ' : 'Đồng bộ ') + t.code;
   } else {
@@ -646,7 +947,78 @@ function stopSync() {
   unsubs.forEach(fn => { try { fn(); } catch {} });
   unsubs = [];
   activeSyncCode = null;
-  pendingState = {trip: false, members: false, expenses: false};
+  pendingState = {};
+}
+
+function cleanTripDoc(t) {
+  return {
+    name: (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường',
+    created: Number(t.created) || Date.now(),
+    updatedAt: Date.now(),
+    startDate: String(t.startDate || '').slice(0, 16),
+    treasurerId: String(t.treasurerId || '').slice(0, 40),
+    fundTarget: Math.max(0, Math.min(10000000000, Math.round(Number(t.fundTarget) || 0)))
+  };
+}
+function cleanMemberDoc(m) {
+  return {
+    name: String(m.name || 'Tay lái').trim().slice(0, 60) || 'Tay lái',
+    created: Number(m.created) || Date.now(),
+    role: String(m.role || '').slice(0, 40),
+    bike: String(m.bike || '').trim().slice(0, 80),
+    phone: String(m.phone || '').trim().slice(0, 24),
+    fundPaid: Math.max(0, Math.min(10000000000, Math.round(Number(m.fundPaid) || 0)))
+  };
+}
+function cleanExpenseDoc(e) {
+  return {
+    desc: String(e.desc || e.cat || 'Khoản chi').trim().slice(0, 200) || 'Khoản chi',
+    amount: Math.min(10000000000, Math.max(1, Math.round(Number(e.amount) || 1))),
+    payer: String(e.payer || '').slice(0, 40),
+    cat: String(e.cat || 'Vé / Khác').slice(0, 40),
+    split: (Array.isArray(e.split) ? e.split : []).filter(Boolean).map(x => String(x).slice(0, 40)).slice(0, 60),
+    date: String(e.date || '').slice(0, 16),
+    ts: Number(e.ts) || Date.now()
+  };
+}
+function cleanStopDoc(s) {
+  return {
+    day: Math.min(60, Math.max(1, Math.round(Number(s.day) || 1))),
+    time: String(s.time || '').slice(0, 16),
+    title: String(s.title || 'Điểm dừng').trim().slice(0, 160) || 'Điểm dừng',
+    place: String(s.place || '').trim().slice(0, 300),
+    km: Math.min(50000, Math.max(0, Number(s.km) || 0)),
+    kind: String(s.kind || 'run').slice(0, 30),
+    note: String(s.note || '').trim().slice(0, 300),
+    done: Boolean(s.done),
+    created: Number(s.created) || Date.now()
+  };
+}
+function cleanGearDoc(g) {
+  return {
+    title: String(g.title || 'Đồ đoàn').trim().slice(0, 160) || 'Đồ đoàn',
+    group: String(g.group || 'team').slice(0, 30),
+    assignee: String(g.assignee || '').slice(0, 40),
+    done: Boolean(g.done),
+    created: Number(g.created) || Date.now()
+  };
+}
+function cleanRoomDoc(r) {
+  return {
+    name: String(r.name || 'Phòng').trim().slice(0, 80) || 'Phòng',
+    note: String(r.note || '').trim().slice(0, 160),
+    members: (Array.isArray(r.members) ? r.members : []).filter(Boolean).map(x => String(x).slice(0, 40)).slice(0, 30),
+    created: Number(r.created) || Date.now()
+  };
+}
+function cleanBudgetDoc(b) {
+  return {
+    title: String(b.title || 'Dự trù').trim().slice(0, 160) || 'Dự trù',
+    cat: String(b.cat || 'Vé / Khác').slice(0, 40),
+    amount: Math.min(10000000000, Math.max(1, Math.round(Number(b.amount) || 1))),
+    note: String(b.note || '').trim().slice(0, 200),
+    created: Number(b.created) || Date.now()
+  };
 }
 
 function attachSync(code) {
@@ -657,9 +1029,6 @@ function attachSync(code) {
   updateSyncPill();
 
   const tripRef = fb.doc(fb.db, 'trips', code);
-  const memCol = fb.collection(fb.db, 'trips', code, 'members');
-  const expCol = fb.collection(fb.db, 'trips', code, 'expenses');
-
   unsubs.push(fb.onSnapshot(tripRef, {includeMetadataChanges: true}, snap => {
     const t = state.trips.find(x => x.code === code);
     if (!t) return;
@@ -671,76 +1040,53 @@ function attachSync(code) {
         if ($('tripSheet').open) $('renameTrip').value = t.name;
       }
       if (d.created) t.created = d.created;
+      if ('startDate' in d && document.activeElement?.id !== 'routeStartDate') t.startDate = d.startDate || '';
+      if ('treasurerId' in d) t.treasurerId = d.treasurerId || '';
+      if ('fundTarget' in d && document.activeElement?.id !== 'fundTargetInput') t.fundTarget = Number(d.fundTarget) || 0;
       render(true);
     } else if (!snap.metadata.fromCache) {
-      // Room doesn't exist on server yet -> create initial room doc from local state
       pushTripMeta(t);
     }
     updateSyncPill();
   }, () => updateSyncPill()));
 
-  unsubs.push(fb.onSnapshot(memCol, {includeMetadataChanges: true}, snap => {
-    const t = state.trips.find(x => x.code === code);
-    if (!t) return;
-    pendingState.members = snap.metadata.hasPendingWrites;
-    t.members = snap.docs
-      .map(d => ({id: d.id, name: d.data().name, created: d.data().created || 0}))
-      .sort((a, b) => a.created - b.created);
-    render(true);
-    updateSyncPill();
-  }, () => updateSyncPill()));
+  const watchCol = (colName, prop, sortFn) => {
+    const colRef = fb.collection(fb.db, 'trips', code, colName);
+    unsubs.push(fb.onSnapshot(colRef, {includeMetadataChanges: true}, snap => {
+      const t = state.trips.find(x => x.code === code);
+      if (!t) return;
+      pendingState[colName] = snap.metadata.hasPendingWrites;
+      const arr = snap.docs.map(d => ({id: d.id, ...d.data()}));
+      if (sortFn) arr.sort(sortFn);
+      t[prop] = arr;
+      render(true);
+      updateSyncPill();
+    }, () => updateSyncPill()));
+  };
 
-  unsubs.push(fb.onSnapshot(expCol, {includeMetadataChanges: true}, snap => {
-    const t = state.trips.find(x => x.code === code);
-    if (!t) return;
-    pendingState.expenses = snap.metadata.hasPendingWrites;
-    t.expenses = snap.docs.map(d => ({id: d.id, ...d.data()}));
-    render(true);
-    updateSyncPill();
-  }, () => updateSyncPill()));
+  watchCol('members', 'members', (a, b) => (a.created || 0) - (b.created || 0));
+  watchCol('expenses', 'expenses', null);
+  watchCol('stops', 'stops', (a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created));
+  watchCol('gears', 'gears', (a, b) => (a.created || 0) - (b.created || 0));
+  watchCol('rooms', 'rooms', (a, b) => (a.created || 0) - (b.created || 0));
+  watchCol('budgets', 'budgets', (a, b) => (a.created || 0) - (b.created || 0));
 }
 
 async function pushTripMeta(t) {
   if (!fb || !t.code) return;
-  const cleanName = (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường';
-  await fb.setDoc(fb.doc(fb.db, 'trips', t.code), {
-    name: cleanName,
-    created: Number(t.created) || Date.now(),
-    updatedAt: Date.now()
-  });
+  await fb.setDoc(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
 }
 
 async function uploadFullTripToCloud(t, code) {
   if (!fb) { toast('Đang tải bộ đồng bộ, thử lại sau 2 giây'); return false; }
   const batch = fb.writeBatch(fb.db);
-  const cleanName = (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường';
-  const baseTime = Date.now();
-  batch.set(fb.doc(fb.db, 'trips', code), {
-    name: cleanName,
-    created: Number(t.created) || baseTime,
-    updatedAt: baseTime
-  });
-  t.members.forEach((m, idx) => {
-    const created = Number(m.created) || (baseTime + idx);
-    m.created = created;
-    batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), {
-      name: String(m.name || 'Tay lái').trim().slice(0, 60) || 'Tay lái',
-      created
-    });
-  });
-  t.expenses.forEach((e, idx) => {
-    const validSplit = (Array.isArray(e.split) ? e.split : []).filter(Boolean).slice(0, 60);
-    if (!validSplit.length || !(e.amount > 0)) return;
-    batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), {
-      desc: String(e.desc || e.cat || 'Khoản chi').trim().slice(0, 200) || 'Khoản chi',
-      amount: Math.min(10000000000, Math.round(e.amount)),
-      payer: String(e.payer).slice(0, 40),
-      cat: String(e.cat || 'Vé / Khác').slice(0, 40),
-      split: validSplit,
-      date: String(e.date || '').slice(0, 16),
-      ts: Number(e.ts) || (baseTime + idx)
-    });
-  });
+  batch.set(fb.doc(fb.db, 'trips', code), cleanTripDoc(t));
+  t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), cleanMemberDoc(m)); });
+  t.expenses.forEach(e => { const ce = cleanExpenseDoc(e); if (ce.split.length) batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), ce); });
+  t.stops.forEach(s => batch.set(fb.doc(fb.db, 'trips', code, 'stops', s.id), cleanStopDoc(s)));
+  t.gears.forEach(g => batch.set(fb.doc(fb.db, 'trips', code, 'gears', g.id), cleanGearDoc(g)));
+  t.rooms.forEach(r => batch.set(fb.doc(fb.db, 'trips', code, 'rooms', r.id), cleanRoomDoc(r)));
+  t.budgets.forEach(b => batch.set(fb.doc(fb.db, 'trips', code, 'budgets', b.id), cleanBudgetDoc(b)));
   t.code = code;
   save();
   attachSync(code);
@@ -767,7 +1113,7 @@ async function initFirebase() {
     fb = {
       db, doc: fs.doc, collection: fs.collection, setDoc: fs.setDoc,
       deleteDoc: fs.deleteDoc, onSnapshot: fs.onSnapshot,
-      writeBatch: fs.writeBatch, getDoc: fs.getDoc
+      writeBatch: fs.writeBatch
     };
     if (trip().code) attachSync(trip().code);
     updateSyncPill();
@@ -776,9 +1122,9 @@ async function initFirebase() {
   }
 }
 
-/* ---------- Math & Formatting ---------- */
+/* ---------- Math: Expenses, Group Fund, Budget & Settlement ---------- */
 function parseAmount(raw) {
-  let s = raw.trim().toLowerCase().replace(/\s|đ|vnd/g, '');
+  let s = String(raw || '').trim().toLowerCase().replace(/\s|đ|vnd/g, '');
   if (!s) return NaN;
   let mult = 1;
   if (/(tr|triệu|m)$/.test(s)) { mult = 1e6; s = s.replace(/(tr|triệu|m)$/, ''); }
@@ -790,16 +1136,46 @@ function parseAmount(raw) {
 }
 
 function compute(t) {
-  const bal = {}; t.members.forEach(m => bal[m.id] = {paid: 0, share: 0});
-  let total = 0; const cats = {};
+  const bal = {};
+  const treasId = getTreasurerId(t);
+  let fundCollected = 0, fundSpent = 0, total = 0;
+  const cats = {};
+
+  t.members.forEach(m => {
+    const fp = Math.max(0, Number(m.fundPaid) || 0);
+    fundCollected += fp;
+    bal[m.id] = {directPaid: 0, fundPaid: fp, paid: fp, share: 0};
+  });
+
   t.expenses.forEach(e => {
-    const people = e.split.filter(id => bal[id]);
+    const people = (e.split || []).filter(id => bal[id]);
     if (!people.length) return;
-    total += e.amount; cats[e.cat] = (cats[e.cat] || 0) + e.amount;
-    if (bal[e.payer]) bal[e.payer].paid += e.amount;
+    total += e.amount;
+    cats[e.cat] = (cats[e.cat] || 0) + e.amount;
+    if (e.payer === FUND_ID) {
+      fundSpent += e.amount;
+    } else if (bal[e.payer]) {
+      bal[e.payer].directPaid += e.amount;
+      bal[e.payer].paid += e.amount;
+    } else if (treasId && bal[treasId]) {
+      // Fallback if payer was deleted
+      bal[treasId].directPaid += e.amount;
+      bal[treasId].paid += e.amount;
+    }
     people.forEach(id => bal[id].share += e.amount / people.length);
   });
-  return {bal, total, cats};
+
+  const fundRemaining = fundCollected - fundSpent;
+  // Treasurer holds the remaining cash box (or fronted the deficit if fundSpent > fundCollected)
+  if (treasId && bal[treasId]) {
+    bal[treasId].paid -= fundRemaining;
+  }
+
+  const budgetTotal = (t.budgets || []).reduce((s, b) => s + (Number(b.amount) || 0), 0);
+  const budgetCats = {};
+  (t.budgets || []).forEach(b => { budgetCats[b.cat || 'Vé / Khác'] = (budgetCats[b.cat || 'Vé / Khác'] || 0) + (Number(b.amount) || 0); });
+
+  return {bal, total, cats, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal, budgetCats};
 }
 
 function settle(bal) {
@@ -828,69 +1204,376 @@ const dayLabel = d => {
   return `${wd}, ${+dd}/${+m}/${y}`;
 };
 
-/* ---------- Render ---------- */
+function routeDayTitle(startDate, dayNum) {
+  if (!startDate) return `Ngày ${dayNum}`;
+  const [y, m, d] = startDate.split('-').map(Number);
+  if (!y || !m || !d) return `Ngày ${dayNum}`;
+  const dt = new Date(y, m - 1, d + (dayNum - 1));
+  const wd = ['CN','T2','T3','T4','T5','T6','T7'][dt.getDay()];
+  return `Ngày ${dayNum} (${wd}, ${dt.getDate()}/${dt.getMonth() + 1})`;
+}
+
+const mapsHref = place => {
+  const p = String(place || '').trim();
+  if (!p) return '';
+  if (/^https?:\/\//i.test(p)) return p;
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p);
+};
+
+/* ---------- UI Sub-tab states ---------- */
+let currentTab = 'expenses';
+let prepSub = 'gear';      // 'gear' | 'rooms'
+let expSub = 'log';        // 'log' | 'fund' | 'budget'
+
 function syncUrlBar(t) {
   if (location.protocol === 'file:') return;
   const target = t.code ? '?cung=' + t.code : location.pathname;
-  const current = location.search ? location.search : location.pathname;
   if (t.code ? location.search !== '?cung=' + t.code : location.search !== '') {
     try { history.replaceState(null, '', target); } catch {}
   }
 }
 
+/* ---------- Main Render ---------- */
 function render(fromSnapshot = false) {
-  const t = trip(); const {bal, total, cats} = compute(t); const n = t.members.length;
+  const t = trip();
+  const calc = compute(t);
+  const {bal, total, cats, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal, budgetCats} = calc;
+  const n = t.members.length;
+  const totalKm = (t.stops || []).reduce((s, x) => s + (Number(x.km) || 0), 0);
+  const doneStops = (t.stops || []).filter(x => x.done).length;
+
   $('tripTitle').textContent = t.name;
-  $('crewCount').textContent = `${n} tay lái`;
-  $('gaugeTotal').textContent = fmt(total);
-  $('gaugePer').textContent = n ? fmt(total / n) : '0đ';
+  $('gaugeRouteLbl').textContent = totalKm > 0 ? `Lộ trình (${n} xe)` : 'Đội hình';
+  $('gaugeRouteVal').textContent = totalKm > 0 ? `${totalKm} km` : `${n} tay lái`;
+  $('gaugeTotalLbl').textContent = budgetTotal > 0 ? `Chi / Dự ${Math.round(total / budgetTotal * 100)}%` : 'Tổng thực chi';
+  $('gaugeTotal').textContent = total > 0 ? fmt(total) : (budgetTotal > 0 ? '~' + fmt(budgetTotal) : '0đ');
+  $('gaugePerLbl').textContent = total > 0 ? 'Bình quân / xe' : (budgetTotal > 0 ? 'Dự trù / xe' : 'Mỗi xe');
+  $('gaugePer').textContent = n ? fmt((total > 0 ? total : budgetTotal) / n) : '0đ';
 
   syncUrlBar(t);
   if (!fromSnapshot) {
     if (t.code) attachSync(t.code); else stopSync();
   }
   updateSyncPill();
+  updateFab();
 
-  // Expenses
-  const ev = $('view-expenses');
-  if (!t.expenses.length) {
-    const motoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l3 4.5h2.5M13 6h3l2.5 11.5M8 10l-2-3H4"/></svg>';
-    ev.innerHTML = n
-      ? `<div class="empty">${motoSvg}<strong>Chưa ghi chặng chi nào</strong>Bấm nút + màu cam ở góc dưới để ghi xăng, ăn uống, nghỉ đêm...${t.code ? '<br><span class="muted">Sổ chung ' + esc(t.code) + ' đang bật, ai nhập là cả đoàn thấy ngay.</span>' : ''}</div>`
-      : `<div class="empty">${motoSvg}<strong>Chưa có anh em nào trong đoàn</strong>Thêm danh sách đội xe trước rồi mới chia tiền dọc đường được.<br><button class="btn" data-goto="members">Lập đội xe</button></div>`;
+  renderRouteView(t, totalKm, doneStops);
+  if (document.activeElement?.closest('#view-prep')?.tagName !== 'INPUT') renderPrepView(t);
+  renderMembersView(t);
+  if (document.activeElement?.closest('#view-expenses')?.tagName !== 'INPUT') renderExpensesView(t, calc);
+  renderSummaryView(t, calc);
+
+  save();
+}
+
+/* 1. Render Lộ Trình */
+function renderRouteView(t, totalKm, doneStops) {
+  const el = $('view-route');
+  const stops = [...(t.stops || [])].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created));
+  const headHtml = `
+    <div class="card">
+      <div class="card-head">
+        <h2>Kế hoạch cung đường</h2>
+        ${stops.length ? '<button class="btn sm ghost" id="sharePlanBtn">Gửi lịch trình</button>' : ''}
+      </div>
+      <div class="grid-2" style="align-items:end">
+        <div>
+          <label class="field-label" for="routeStartDate">Ngày xuất phát</label>
+          <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}">
+        </div>
+        <div class="stat-box" style="padding:11px 12px">
+          <div class="lbl">Tiến độ chạy cung</div>
+          <div class="val" style="color:var(--tach)">${stops.length ? `${doneStops}/${stops.length} trạm` : '0 trạm'}${totalKm ? `, ${totalKm}km` : ''}</div>
+        </div>
+      </div>
+    </div>`;
+
+  if (!stops.length) {
+    el.innerHTML = headHtml + `
+      <div class="empty">
+        ${ICONS.road}
+        <strong>Chưa lên lộ trình chạy cung</strong>
+        Ghi các mốc giờ xuất phát, cây xăng đổ đầy bình, đỉnh đèo nghỉ chân và homestay từng ngày. Bấm 1 chạm mở thẳng Google Maps khi đang chạy.
+        <div class="actions-row"><button class="btn" id="addFirstStopBtn">+ Thêm chặng đầu tiên</button></div>
+      </div>`;
+    return;
+  }
+
+  const byDay = {};
+  stops.forEach(s => (byDay[s.day || 1] ||= []).push(s));
+  el.innerHTML = headHtml + Object.keys(byDay).sort((a, b) => a - b).map(day => {
+    const list = byDay[day];
+    const dayKm = list.reduce((sum, x) => sum + (Number(x.km) || 0), 0);
+    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : list.length + ' điểm'}</span></div>
+      <div class="list">${list.map(s => {
+        const k = STOP_KINDS.find(x => x.id === s.kind) || STOP_KINDS[0];
+        const mUrl = mapsHref(s.place);
+        return `<div class="stop-row ${s.done ? 'done' : ''}">
+          <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="Đánh dấu đã qua trạm">${ICONS.check}</button>
+          <div class="stop-body" data-edit-stop="${esc(s.id)}">
+            <div class="stop-meta">
+              ${s.time ? `<span class="time-tag">${esc(s.time)}</span>` : ''}
+              <span class="kind-tag">${esc(k.label)}</span>
+              ${s.km ? `<span class="km-tag">+${Number(s.km)} km</span>` : ''}
+            </div>
+            <div class="stop-title">${esc(s.title)}</div>
+            ${s.place && !/^https?:\/\//i.test(s.place) ? `<div class="stop-note">📍 ${esc(s.place)}</div>` : ''}
+            ${s.note ? `<div class="stop-note">${esc(s.note)}</div>` : ''}
+          </div>
+          ${mUrl ? `<a class="map-btn" href="${esc(mUrl)}" target="_blank" rel="noopener" aria-label="Mở Google Maps">${ICONS.pin}Maps</a>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+  }).join('');
+}
+
+/* 2. Render Chuẩn Bị (Đồ Đoàn & Chia Phòng) */
+function renderPrepView(t) {
+  const el = $('view-prep');
+  const gears = t.gears || [];
+  const rooms = t.rooms || [];
+  const doneGears = gears.filter(g => g.done).length;
+  const assignedInRooms = new Set();
+  rooms.forEach(r => (r.members || []).forEach(id => assignedInRooms.add(id)));
+  const unassigned = t.members.filter(m => !assignedInRooms.has(m.id));
+
+  const switchHtml = `
+    <div class="seg" role="tablist">
+      <button role="tab" data-prep-sub="gear" aria-selected="${prepSub === 'gear'}">Đồ đoàn & Xe (${doneGears}/${gears.length})</button>
+      <button role="tab" data-prep-sub="rooms" aria-selected="${prepSub === 'rooms'}">Chia phòng ngủ (${rooms.length})</button>
+    </div>`;
+
+  if (prepSub === 'gear') {
+    const renderGearGroup = (grp, title) => {
+      const items = gears.filter(g => (g.group || 'team') === grp);
+      if (!items.length) return '';
+      return `<div class="day"><span>${title}</span><span>${items.filter(x => x.done).length}/${items.length} xong</span></div>
+        <div class="list">${items.map(g => {
+          const hasOwner = g.assignee && t.members.some(m => m.id === g.assignee);
+          return `<div class="gear-row ${g.done ? 'done' : ''}">
+            <button class="check-btn ${g.done ? 'on' : ''}" data-toggle-gear="${esc(g.id)}" aria-label="Đánh dấu đã chuẩn bị">${ICONS.check}</button>
+            <div class="gear-main">
+              <div class="gear-title">${esc(g.title)}</div>
+              ${grp === 'team' ? `<button class="assign-btn ${hasOwner ? 'taken' : ''}" data-cycle-gear="${esc(g.id)}">${hasOwner ? '🎒 ' + esc(nameOf(g.assignee, t)) + ' mang' : '+ Bấm nhận mang đồ'}</button>` : '<span class="muted" style="font-size:12px">Mỗi xe tự kiểm tra</span>'}
+            </div>
+            <button class="icon-btn" data-del-gear="${esc(g.id)}" aria-label="Xoá mục này">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>`;
+        }).join('')}</div>`;
+    };
+
+    el.innerHTML = switchHtml + `
+      <div class="card">
+        <div class="card-head">
+          <h2>Thêm đồ nghề / việc cần làm</h2>
+          <button class="btn sm ghost" id="presetGearBtn">+ Mẫu đồ biker</button>
+        </div>
+        <form id="gearForm">
+          <div class="row" style="margin-bottom:8px">
+            <input class="input grow" id="gearTitle" maxlength="160" placeholder="VD: Bộ vá lụi, Áo mưa, Kiểm tra nhông sên..." autocomplete="off">
+            <button class="btn" type="submit">Thêm</button>
+          </div>
+          <div class="grid-2">
+            <select class="input" id="gearGroup" aria-label="Nhóm đồ">
+              <option value="team">Đồ chung cả đoàn</option>
+              <option value="bike">Mỗi xe tự chuẩn bị</option>
+            </select>
+            <select class="input" id="gearAssignee" aria-label="Ai mang">
+              <option value="">Chưa phân công ai</option>
+              ${t.members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} mang</option>`).join('')}
+            </select>
+          </div>
+        </form>
+      </div>
+      ${gears.length
+        ? renderGearGroup('team', 'Đồ nghề dùng chung cả đoàn') + renderGearGroup('bike', 'Kiểm tra chiến mã & đồ cá nhân')
+        : `<div class="empty">${ICONS.wrench}<strong>Checklist đồ nghề còn trống</strong>Bấm nút <b>+ Mẫu đồ biker</b> ở trên để nạp sẵn 8 món thiết yếu (vá lụi, bơm điện, y tế, nhớt phanh...) rồi phân công anh em mang.</div>`}`;
   } else {
-    const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.ts - a.ts);
+    el.innerHTML = switchHtml + `
+      <div class="card">
+        <div class="card-head">
+          <h2>Chia cặp / nhóm ở chung phòng</h2>
+          <button class="btn sm" id="addRoomBtn">+ Thêm phòng</button>
+        </div>
+        <div class="muted" style="margin-bottom:10px">Xếp sẵn cặp ngủ phòng đôi, phòng tập thể hoặc lều để tới homestay nhận chìa khoá nhanh gọn.</div>
+        <div class="row">
+          <button class="btn sm ghost grow" data-autopair="2">Chia cặp tự động (2 người)</button>
+          <button class="btn sm ghost grow" data-autopair="3">Chia nhóm 3 người</button>
+        </div>
+      </div>
+      ${t.members.length && unassigned.length ? `<div class="unassigned-box"><strong style="color:var(--tach)">Chưa có phòng (${unassigned.length} người):</strong> ${unassigned.map(m => esc(m.name)).join(', ')}</div>` : ''}
+      ${rooms.length ? rooms.map(r => {
+        const validMems = (r.members || []).filter(id => t.members.some(m => m.id === id));
+        return `<div class="room-card">
+          <div class="room-head">
+            <div>
+              <h3>${esc(r.name)} <span class="muted" style="font-weight:500">(${validMems.length} người)</span></h3>
+              ${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}
+            </div>
+            <button class="btn sm ghost" data-edit-room="${esc(r.id)}">Xếp người</button>
+          </div>
+          <div class="room-badges">
+            ${validMems.length ? validMems.map(id => `<span class="rider-chip">🛏️ ${esc(nameOf(id, t))}</span>`).join('') : '<span class="muted">Chưa xếp ai vào phòng này</span>'}
+          </div>
+        </div>`;
+      }).join('') : `<div class="empty">${ICONS.camp}<strong>Chưa xếp phòng / lều qua đêm</strong>${t.members.length ? 'Bấm <b>Chia cặp tự động (2 người)</b> để app chia nhanh các cặp ngủ chung, hoặc tự tạo từng phòng.' : 'Thêm danh sách anh em ở mục Đội xe trước để chia phòng.'}</div>`}`;
+  }
+}
+
+/* 3. Render Đội Xe */
+function renderMembersView(t) {
+  const n = t.members.length;
+  $('memberList').innerHTML = n ? `<h2>Đội hình chạy cung (${n} tay lái)</h2>` + t.members.map(m => {
+    const rObj = ROLES.find(r => r.id === m.role);
+    const cleanTel = String(m.phone || '').replace(/[^\d+]/g, '');
+    const roomObj = (t.rooms || []).find(r => (r.members || []).includes(m.id));
+    const subParts = [m.bike, roomObj ? roomObj.name : '', m.phone].filter(Boolean);
+    return `<div class="member">
+      <div class="who" data-edit-member="${esc(m.id)}">
+        <span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>
+        <div class="who-info">
+          <div class="who-name">
+            <span>${esc(m.name)}</span>
+            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(m.role)}</span>` : ''}
+          </div>
+          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : 'Bấm để thêm vai trò, xe & SĐT'}</div>
+        </div>
+      </div>
+      ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="Gọi ${esc(m.name)}">${ICONS.phone}Gọi</a>` : ''}
+    </div>`;
+  }).join('') : `<div class="muted">Chưa có ai trong đoàn. Nhập tên từng người ở ô phía trên.</div>`;
+}
+
+/* 4. Render Chi Tiêu (Thực chi | Quỹ đoàn | Dự trù) */
+function renderExpensesView(t, calc) {
+  const el = $('view-expenses');
+  const {total, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal} = calc;
+  const n = t.members.length;
+
+  const segHtml = `
+    <div class="seg" role="tablist">
+      <button role="tab" data-exp-sub="log" aria-selected="${expSub === 'log'}">Thực chi (${t.expenses.length})</button>
+      <button role="tab" data-exp-sub="fund" aria-selected="${expSub === 'fund'}">Quỹ đoàn</button>
+      <button role="tab" data-exp-sub="budget" aria-selected="${expSub === 'budget'}">Dự trù</button>
+    </div>`;
+
+  if (expSub === 'log') {
+    if (!t.expenses.length) {
+      const motoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l3 4.5h2.5M13 6h3l2.5 11.5M8 10l-2-3H4"/></svg>';
+      el.innerHTML = segHtml + (n
+        ? `<div class="empty">${motoSvg}<strong>Chưa ghi chặng chi nào</strong>Bấm nút + màu cam ở góc dưới để ghi xăng, ăn uống, nghỉ đêm (chọn trả từ <b>Quỹ đoàn</b> hoặc cá nhân ứng đều được).</div>`
+        : `<div class="empty">${motoSvg}<strong>Chưa có anh em nào trong đoàn</strong>Thêm danh sách đội xe trước rồi mới chia tiền dọc đường được.<div class="actions-row"><button class="btn" data-goto="members">Lập đội xe</button></div></div>`);
+      return;
+    }
+    const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.ts - a.ts));
     const groups = {};
     sorted.forEach(e => (groups[e.date || ''] ||= []).push(e));
-    ev.innerHTML = Object.entries(groups).map(([d, list]) => {
+    el.innerHTML = segHtml + Object.entries(groups).map(([d, list]) => {
       const sum = list.reduce((s, e) => s + e.amount, 0);
       return `<div class="day"><span>${dayLabel(d)}</span><span>${fmt(sum)}</span></div><div class="list">${list.map(e => {
         const all = e.split.length === n;
+        const isFund = e.payer === FUND_ID;
         return `<button class="item" data-edit="${esc(e.id)}">
           <span class="cat-dot" aria-hidden="true">${catSvg(e.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(e.desc)}</span>
-          <span class="item-sub">${esc(nameOf(e.payer))} chi, ${all ? 'chia cả đoàn' : 'chia ' + e.split.length + ' người'}</span></span>
+          <span class="item-sub">${isFund ? 'Trích Quỹ đoàn' : esc(nameOf(e.payer, t)) + ' ứng'}, ${all ? 'chia cả đoàn' : 'chia ' + e.split.length + ' người'}</span></span>
           <span class="item-amt">${fmt(e.amount)}</span></button>`;
       }).join('')}</div>`;
     }).join('');
+  } else if (expSub === 'fund') {
+    el.innerHTML = segHtml + (!n
+      ? `<div class="empty">${ICONS.fund}<strong>Cần có danh sách đội xe trước</strong>Thêm thành viên vào đoàn để thu quỹ chung.<div class="actions-row"><button class="btn" data-goto="members">Lập đội xe</button></div></div>`
+      : `<div class="stat-grid">
+          <div class="stat-box"><div class="lbl">Tổng quỹ thu</div><div class="val" style="color:var(--chrome)">${fmt(fundCollected)}</div></div>
+          <div class="stat-box"><div class="lbl">Đã trích chi</div><div class="val" style="color:var(--amber)">${fmt(fundSpent)}</div></div>
+          <div class="stat-box"><div class="lbl">Quỹ còn lại</div><div class="val" style="color:${fundRemaining < 0 ? 'var(--redline)' : 'var(--green)'}">${fmt(fundRemaining)}</div></div>
+        </div>
+        <div class="card">
+          <h2>Thiết lập Quỹ đoàn</h2>
+          <div class="grid-2" style="margin-bottom:10px">
+            <div>
+              <label class="field-label" for="treasurerSelect">Thủ quỹ giữ tiền</label>
+              <select class="input" id="treasurerSelect">
+                ${t.members.map(m => `<option value="${esc(m.id)}" ${m.id === treasId ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fundTargetInput">Mức thu / người</label>
+              <input class="input" id="fundTargetInput" inputmode="decimal" placeholder="VD: 500k" value="${t.fundTarget ? t.fundTarget.toLocaleString('vi-VN') : ''}">
+            </div>
+          </div>
+          <button class="btn sm ghost block" id="collectAllFundBtn">Đánh dấu cả đoàn đã đóng đủ mức thu này</button>
+          <div class="hint" style="margin-top:8px">Khi ghi khoản chi, chọn nguồn tiền <b>Quỹ đoàn</b>. Phần quỹ còn dư (hoặc thiếu) trong tay Thủ quỹ sẽ tự động được cấn trừ chuẩn xác ở tab Chốt sổ!</div>
+        </div>
+        <div class="card">
+          <h2>Đã đóng vào quỹ</h2>
+          ${t.members.map(m => {
+            const paid = Number(m.fundPaid) || 0;
+            const ok = t.fundTarget > 0 && paid >= t.fundTarget;
+            return `<div class="member">
+              <div><strong>${esc(m.name)}</strong>${m.id === treasId ? ' <span class="role-tag fund">Giữ quỹ</span>' : ''}<br>
+                <span class="${paid > 0 ? 'pos' : 'muted'}" style="font-size:13px">${paid > 0 ? 'Đã đóng ' + fmt(paid) : 'Chưa đóng quỹ'}${ok ? ' ✓' : ''}</span>
+              </div>
+              <button class="btn sm ghost" data-set-fund="${esc(m.id)}">Nhập số tiền</button>
+            </div>`;
+          }).join('')}
+        </div>`);
+  } else {
+    const pct = budgetTotal > 0 ? Math.round(total / budgetTotal * 100) : 0;
+    const diff = budgetTotal - total;
+    el.innerHTML = segHtml + `
+      <div class="stat-grid">
+        <div class="stat-box"><div class="lbl">Tổng dự trù</div><div class="val" style="color:var(--tach)">${fmt(budgetTotal)}</div></div>
+        <div class="stat-box"><div class="lbl">Dự trù / người</div><div class="val">${n ? fmt(budgetTotal / n) : '0đ'}</div></div>
+        <div class="stat-box"><div class="lbl">${diff >= 0 ? 'Còn dư ngân sách' : 'Vượt dự trù'}</div><div class="val" style="color:${diff >= 0 ? 'var(--green)' : 'var(--redline)'}">${fmt(Math.abs(diff))}</div></div>
+      </div>
+      ${budgetTotal > 0 ? `<div class="card" style="padding:12px 15px">
+        <div class="cat-bar-top"><span>Thực chi ${fmt(total)} / Dự trù ${fmt(budgetTotal)}</span><span class="display" style="font-weight:700;color:${pct > 100 ? 'var(--redline)' : 'var(--tach)'}">${pct}%</span></div>
+        <div class="cat-track" style="height:8px;margin-top:8px"><div class="cat-fill ${pct > 100 ? 'over' : ''}" style="width:${Math.min(100, pct)}%"></div></div>
+      </div>` : ''}
+      <div class="card">
+        <h2>Thêm khoản dự trù trước chuyến</h2>
+        <form id="budgetForm">
+          <div class="grid-2" style="margin-bottom:8px">
+            <input class="input" id="budTitle" maxlength="160" placeholder="VD: Xăng 600km, Homestay..." autocomplete="off">
+            <input class="input" id="budAmount" inputmode="decimal" placeholder="Tổng tiền (VD: 1.2tr)" autocomplete="off">
+          </div>
+          <div class="row">
+            <select class="input grow" id="budCat" aria-label="Hạng mục dự trù">
+              ${CATS.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')}
+            </select>
+            <button class="btn" type="submit">Thêm</button>
+          </div>
+        </form>
+      </div>
+      ${(t.budgets || []).length ? `<div class="list">${t.budgets.map(b => `
+        <div class="item" style="cursor:default">
+          <span class="cat-dot">${catSvg(b.cat)}</span>
+          <span class="item-main"><span class="item-title">${esc(b.title)}</span>
+          <span class="item-sub">${esc(b.cat || 'Vé / Khác')}${n ? ', ~' + fmt(b.amount / n) + '/người' : ''}</span></span>
+          <span class="item-amt">${fmt(b.amount)}</span>
+          <button class="icon-btn" data-del-budget="${esc(b.id)}" aria-label="Xoá dự trù">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>`).join('')}</div>`
+      : `<div class="empty">${ICONS.ticket}<strong>Chưa có bảng dự trù kinh phí</strong>Lên dự toán xăng xe, ăn ở trước chuyến để báo anh em mỗi người cần chuẩn bị khoảng bao nhiêu lúa.</div>`}`;
   }
+}
 
-  // Members
-  $('memberList').innerHTML = n ? `<h2>Đội hình (${n} tay lái)</h2>` + t.members.map(m => `
-    <div class="member"><span class="who"><span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>${esc(m.name)}</span>
-    <button class="icon-btn" data-del-member="${esc(m.id)}" aria-label="Xoá ${esc(m.name)}">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
-    : `<div class="muted">Chưa có ai trong đoàn. Nhập tên từng người ở ô phía trên.</div>`;
-
-  // Summary (Riveted Work-Order Plate)
+/* 5. Render Chốt Sổ */
+function renderSummaryView(t, calc) {
+  const {bal, total, cats, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal} = calc;
+  const n = t.members.length;
   const tr = settle(bal);
   const catEntries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const hasFund = fundCollected > 0 || fundSpent > 0;
+
   $('view-summary').innerHTML = `
     <div class="work-plate">
-      <div class="rivets"><span class="rivet-dot"></span><span>Phiếu chốt cung${t.code ? ' • Mã ' + esc(t.code) : ''}</span><span class="rivet-dot"></span></div>
-      <div class="muted">Bình quân mỗi tay lái</div>
+      <div class="rivets"><span class="rivet-dot"></span><span>Phiếu chốt cung${t.code ? ' (' + esc(t.code) + ')' : ''}</span><span class="rivet-dot"></span></div>
+      <div class="muted">Bình quân thực chi mỗi tay lái</div>
       <div class="per">${n ? fmt(total / n) : '0đ'} <small>/ người</small></div>
-      <div class="muted" style="margin:4px 0 14px">Tổng cung ${fmt(total)} cho ${n} tay lái (${t.expenses.length} khoản)</div>
+      <div class="muted" style="margin:4px 0 12px">
+        Tổng thực chi ${fmt(total)} cho ${n} tay lái (${t.expenses.length} khoản)${budgetTotal > 0 ? `<br>Dự trù ban đầu: ${fmt(budgetTotal)} (${n ? fmt(budgetTotal / n) + '/người' : ''})` : ''}
+      </div>
       ${catEntries.map(([c, v]) => {
         const pct = total ? Math.max(4, Math.round(v / total * 100)) : 0;
         return `<div class="cat-bar-row">
@@ -899,34 +1582,67 @@ function render(fromSnapshot = false) {
         </div>`;
       }).join('')}
     </div>
+
+    ${hasFund && treasId ? `<div class="card">
+      <h2>Quyết toán Quỹ đoàn</h2>
+      <div class="muted">Thủ quỹ <b>${esc(nameOf(treasId, t))}</b> thu tổng <b>${fmt(fundCollected)}</b>, đã trích quỹ chi <b>${fmt(fundSpent)}</b> → quỹ hiện ${fundRemaining >= 0 ? `còn dư <b style="color:var(--green)">${fmt(fundRemaining)}</b>` : `âm <b style="color:var(--redline)">${fmt(-fundRemaining)}</b>`}. Số dư quỹ này đã được cộng thẳng vào lệnh chuyển khoản chốt sổ bên dưới để chỉ cần chuyển 1 lượt là xong sạch!</div>
+    </div>` : ''}
+
     <div class="card"><h2>Lệnh chuyển khoản chốt sổ</h2>
-      ${!t.expenses.length ? '<div class="muted">Ghi các khoản chi xong, app tự tính cách chuyển ít lệnh nhất ở đây.</div>'
-        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from))}</b><span class="verb">bắn cho</span><b>${esc(nameOf(x.to))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
-        : '<div class="ok">Anh em đã chi đều nhau, không ai nợ ai.</div>'}
-      ${t.expenses.length ? '<button class="btn block" id="shareBtn" style="margin-top:10px">Gửi bảng chốt cung cho đoàn</button>' : ''}
+      ${(!t.expenses.length && !fundCollected) ? '<div class="muted">Ghi các khoản chi xong, app tự tính cách chuyển ít lệnh nhất ở đây.</div>'
+        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from, t))}</b><span class="verb">bắn cho</span><b>${esc(nameOf(x.to, t))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
+        : '<div class="ok">Anh em đã cân bằng tiền nong, không ai nợ ai.</div>'}
+      <div class="stack" style="margin-top:12px">
+        ${(t.expenses.length || fundCollected) ? '<button class="btn block" id="shareBtn">Gửi bảng chốt sổ chi tiêu</button>' : ''}
+        <button class="btn ghost block" id="shareFullPlanBtn">Gửi bản kế hoạch tour đầy đủ ra Zalo</button>
+      </div>
     </div>
-    ${n ? `<div class="card"><h2>Bảng cân đối từng người</h2>${t.members.map(m => { const b = bal[m.id], d = b.paid - b.share;
+
+    ${n ? `<div class="card"><h2>Bảng cân đối từng người</h2>${t.members.map(m => {
+      const b = bal[m.id], d = b.paid - b.share;
+      const isTreas = hasFund && m.id === treasId;
+      const detailParts = [];
+      if (b.fundPaid > 0) detailParts.push(`đóng quỹ ${fmt(b.fundPaid)}`);
+      if (b.directPaid > 0) detailParts.push(`ứng riêng ${fmt(b.directPaid)}`);
+      if (isTreas && fundRemaining !== 0) detailParts.push(fundRemaining > 0 ? `đang giữ quỹ dư ${fmt(fundRemaining)}` : `bù quỹ âm ${fmt(-fundRemaining)}`);
+      if (!detailParts.length) detailParts.push('chưa chi 0đ');
       return `<div class="person"><div class="person-top"><span>${esc(m.name)}</span>
         <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : 'muted'}">${d > 0.5 ? '+' + fmt(d) + ' (nhận lại)' : d < -0.5 ? '-' + fmt(-d) + ' (bù thêm)' : 'cân bằng'}</span></div>
-        <div class="person-sub">Đã ứng ${fmt(b.paid)}, phần chịu ${fmt(b.share)}</div></div>`; }).join('')}</div>` : ''}`;
-
-  save();
+        <div class="person-sub"> Phần chịu ${fmt(b.share)} (${detailParts.join(', ')})</div></div>`;
+    }).join('')}</div>` : ''}`;
 }
 
-/* ---------- Tabs ---------- */
-let currentTab = 'expenses';
+/* ---------- Tabs & Contextual FAB ---------- */
+function updateFab() {
+  const fab = $('fab');
+  if (currentTab === 'route') {
+    fab.hidden = false;
+    fab.setAttribute('aria-label', 'Thêm chặng lộ trình');
+  } else if (currentTab === 'expenses' && expSub === 'log') {
+    fab.hidden = false;
+    fab.setAttribute('aria-label', 'Ghi khoản thực chi');
+  } else {
+    fab.hidden = true;
+  }
+}
+
 function go(tab) {
   currentTab = tab;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
   document.querySelectorAll('nav.tabs button').forEach(b => {
     if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  $('fab').hidden = tab !== 'expenses';
+  updateFab();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
+$('fab').addEventListener('click', () => {
+  if (currentTab === 'route') openStopSheet();
+  else openExpense();
+});
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2300); }
 
 /* ---------- Live Sync Sheet UI ---------- */
 function renderSyncSheet() {
@@ -934,7 +1650,7 @@ function renderSyncSheet() {
   const body = $('syncBody');
   if (!t.code) {
     body.innerHTML = `
-      <p class="muted" style="margin-top:0">Biến cung <strong>${esc(t.name)}</strong> thành sổ chung để cả đoàn cùng mở trên điện thoại, ai ghi xăng hay ăn uống là máy mọi người tự nhảy số theo thời gian thực. Mất sóng trên đèo vẫn ghi được, có 4G tự đồng bộ lên.</p>
+      <p class="muted" style="margin-top:0">Biến cung <strong>${esc(t.name)}</strong> thành sổ chung để cả đoàn cùng mở trên điện thoại: cùng xem lộ trình Maps, tự nhận mang đồ nghề, xem phòng ngủ và nhập chi tiêu thời gian thực. Mất sóng trên đèo vẫn dùng được, có 4G tự đồng bộ lên.</p>
       <div class="stack">
         <button class="btn block" id="enableCloudBtn">Tạo mã sổ chung cho cung này</button>
       </div>
@@ -948,18 +1664,18 @@ function renderSyncSheet() {
       </div>`;
   } else {
     const url = shareUrl(t.code);
-    const hasPending = !isOnline || !fb || pendingState.trip || pendingState.members || pendingState.expenses;
+    const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
     body.innerHTML = `
       <div class="room-box">
         <div class="muted">Mã cung của đoàn</div>
         <div class="room-code">${esc(t.code)}</div>
-        <div style="font-size:13px;color:${hasPending ? 'var(--tach)' : 'var(--green)'};font-weight:600">
-          ${!isOnline ? 'Đang mất mạng — vẫn ghi bình thường, có sóng tự đẩy lên' : hasPending ? 'Đang đồng bộ dữ liệu lên đám mây...' : 'Đang kết nối trực tuyến thời gian thực'}
+        <div style="font-size:13px;color:${anyPending ? 'var(--tach)' : 'var(--green)'};font-weight:600">
+          ${!isOnline ? 'Đang mất mạng — vẫn thao tác bình thường, có sóng tự đẩy lên' : anyPending ? 'Đang đồng bộ dữ liệu lên đám mây...' : 'Đang kết nối trực tuyến thời gian thực'}
         </div>
         <div class="room-url">${esc(url)}</div>
       </div>
       <div class="stack">
-        <button class="btn block" id="shareLinkBtn">Gửi link mời cả đoàn vào sổ</button>
+        <button class="btn block" id="shareLinkBtn">Gửi link mời cả đoàn vào cung</button>
         <button class="btn ghost block" id="copyCodeBtn">Sao chép mã cung (${esc(t.code)})</button>
         <button class="btn danger block" id="unlinkCloudBtn">Ngắt sổ chung (chỉ giữ bản riêng trên máy)</button>
       </div>
@@ -978,38 +1694,270 @@ function joinByCode(rawInput) {
   }
   state.currentId = target.id;
   $('syncSheet').close(); $('tripSheet').close();
-  render(); go('expenses');
+  render(); go('route');
   toast('Đã vào sổ chung ' + code);
 }
 
-/* ---------- Members ---------- */
+/* ---------- Route Stop Sheet ---------- */
+let editingStopId = null;
+function pill(type, name, value, labelHtml, checked) {
+  return `<label class="pill"><input type="${type}" name="${name}" value="${esc(value)}" ${checked ? 'checked' : ''}><span>${labelHtml}</span></label>`;
+}
+
+function openStopSheet(id = null) {
+  const t = trip();
+  const s = id ? (t.stops || []).find(x => x.id === id) : null;
+  editingStopId = s ? s.id : null;
+  const maxDay = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 1), 1);
+  $('stopSheetTitle').textContent = s ? 'Sửa điểm dừng / chặng' : 'Thêm chặng / điểm dừng';
+  $('stopSave').textContent = s ? 'Lưu thay đổi' : 'Lưu vào lộ trình';
+  $('stopDelete').hidden = !s;
+  $('stopDay').value = s ? s.day : maxDay;
+  $('stopTime').value = s ? (s.time || '') : '06:00';
+  $('stopTitle').value = s ? s.title : '';
+  $('stopKm').value = s && s.km ? s.km : '';
+  $('stopPlace').value = s ? (s.place || '') : '';
+  $('stopNote').value = s ? (s.note || '') : '';
+  const curKind = s ? (s.kind || 'run') : 'run';
+  $('stopKindPills').innerHTML = STOP_KINDS.map(k => pill('radio', 'stopKind', k.id, `${k.svg}${esc(k.label)}`, k.id === curKind)).join('');
+  $('stopSheet').showModal();
+  if (!s) setTimeout(() => $('stopTitle').focus(), 50);
+}
+
+$('stopForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = trip();
+  const title = $('stopTitle').value.trim().slice(0, 160);
+  if (!title) { toast('Nhập tên chặng hoặc điểm dừng'); $('stopTitle').focus(); return; }
+  const data = {
+    day: Math.min(60, Math.max(1, parseInt($('stopDay').value, 10) || 1)),
+    time: String($('stopTime').value || '').slice(0, 16),
+    kind: document.querySelector('#stopKindPills input:checked')?.value || 'run',
+    title,
+    km: Math.min(50000, Math.max(0, Number($('stopKm').value) || 0)),
+    place: $('stopPlace').value.trim().slice(0, 300),
+    note: $('stopNote').value.trim().slice(0, 300)
+  };
+  let obj;
+  if (editingStopId) {
+    obj = t.stops.find(x => x.id === editingStopId);
+    if (obj) Object.assign(obj, data);
+  } else {
+    obj = {id: uid(), done: false, created: Date.now(), ...data};
+    t.stops.push(obj);
+  }
+  $('stopSheet').close(); render(true); toast(editingStopId ? 'Đã cập nhật lộ trình' : 'Đã thêm vào lộ trình');
+  if (fb && t.code && obj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', obj.id), cleanStopDoc(obj));
+});
+
+$('stopDelete').addEventListener('click', () => {
+  if (!confirm('Xoá điểm dừng này khỏi lộ trình?')) return;
+  const t = trip(), id = editingStopId;
+  t.stops = t.stops.filter(x => x.id !== id);
+  $('stopSheet').close(); render(true); toast('Đã xoá điểm dừng');
+  if (fb && t.code && id) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'stops', id));
+});
+
+/* ---------- Members & Profile Sheet ---------- */
 $('memberForm').addEventListener('submit', e => {
   e.preventDefault();
   const t = trip(), name = $('memberName').value.trim().slice(0, 60);
   if (!name) return;
   if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('Tên này đã có trong đoàn'); return; }
-  const member = {id: uid(), name, created: Date.now()};
+  const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0};
   t.members.push(member);
   $('memberName').value = ''; render(true); $('memberName').focus();
+  if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', member.id), cleanMemberDoc(member));
+});
+
+let editingMemberId = null;
+function openMemberSheet(id) {
+  const t = trip(), m = t.members.find(x => x.id === id);
+  if (!m) return;
+  editingMemberId = m.id;
+  $('memEditName').value = m.name;
+  $('memEditBike').value = m.bike || '';
+  $('memEditPhone').value = m.phone || '';
+  $('memRolePills').innerHTML = ROLES.map(r => pill('radio', 'memRole', r.id, esc(r.label), (m.role || '') === r.id)).join('');
+  $('memberSheet').showModal();
+}
+
+$('memberEditForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = trip(), m = t.members.find(x => x.id === editingMemberId);
+  if (!m) return;
+  const newName = $('memEditName').value.trim().slice(0, 60);
+  if (!newName) { toast('Tên không được để trống'); return; }
+  m.name = newName;
+  m.role = document.querySelector('#memRolePills input:checked')?.value || '';
+  m.bike = $('memEditBike').value.trim().slice(0, 80);
+  m.phone = $('memEditPhone').value.trim().slice(0, 24);
+  if (m.role === 'Thủ quỹ' && !t.treasurerId) {
+    t.treasurerId = m.id;
+    if (fb && t.code) pushTripMeta(t);
+  }
+  $('memberSheet').close(); render(true); toast('Đã lưu hồ sơ tay lái');
+  if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
+});
+
+$('memDeleteBtn').addEventListener('click', () => {
+  if (!editingMemberId) return;
+  deleteMember(editingMemberId);
+  $('memberSheet').close();
+});
+
+function deleteMember(m) {
+  const t = trip();
+  const used = t.expenses.some(ex => ex.payer === m || (ex.split || []).includes(m));
+  if (!confirm(used ? `${nameOf(m, t)} đã có trong các khoản chi. Xoá người này sẽ xoá luôn khoản họ trả và chia lại phần còn lại. Tiếp tục?` : `Xoá ${nameOf(m, t)} khỏi đoàn?`)) return;
+  const removedExpIds = [], updatedExps = [], updatedRooms = [], updatedGears = [];
+  t.expenses = t.expenses.filter(ex => {
+    if (ex.payer === m) { removedExpIds.push(ex.id); return false; }
+    return true;
+  }).map(ex => {
+    if ((ex.split || []).includes(m)) {
+      const nextSplit = ex.split.filter(id => id !== m);
+      if (!nextSplit.length) { removedExpIds.push(ex.id); return null; }
+      const copy = {...ex, split: nextSplit};
+      updatedExps.push(copy);
+      return copy;
+    }
+    return ex;
+  }).filter(Boolean);
+
+  t.rooms.forEach(r => {
+    if ((r.members || []).includes(m)) {
+      r.members = r.members.filter(id => id !== m);
+      updatedRooms.push(r);
+    }
+  });
+  t.gears.forEach(g => {
+    if (g.assignee === m) { g.assignee = ''; updatedGears.push(g); }
+  });
+  if (t.treasurerId === m) t.treasurerId = '';
+  t.members = t.members.filter(x => x.id !== m);
+  render(true);
+
   if (fb && t.code) {
-    fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', member.id), {name: member.name, created: member.created});
+    const batch = fb.writeBatch(fb.db);
+    batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
+    batch.delete(fb.doc(fb.db, 'trips', t.code, 'members', m));
+    removedExpIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'expenses', id)));
+    updatedExps.forEach(ex => batch.set(fb.doc(fb.db, 'trips', t.code, 'expenses', ex.id), cleanExpenseDoc(ex)));
+    updatedRooms.forEach(r => batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', r.id), cleanRoomDoc(r)));
+    updatedGears.forEach(g => batch.set(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)));
+    batch.commit();
+  }
+}
+
+/* ---------- Room Pairing Sheet & Auto-Pair ---------- */
+let editingRoomId = null;
+function openRoomSheet(id = null) {
+  const t = trip();
+  if (!t.members.length) { toast('Thêm đội xe trước để xếp phòng'); go('members'); return; }
+  const r = id ? (t.rooms || []).find(x => x.id === id) : null;
+  editingRoomId = r ? r.id : null;
+  $('roomSheetTitle').textContent = r ? 'Sửa phòng / lều' : 'Thêm phòng / lều mới';
+  $('roomDeleteBtn').hidden = !r;
+  $('roomName').value = r ? r.name : `Phòng ${(t.rooms?.length || 0) + 1}`;
+  $('roomNote').value = r ? (r.note || '') : '';
+  const inThisRoom = new Set(r ? (r.members || []) : []);
+  $('roomMemberPills').innerHTML = t.members.map(m => {
+    const otherRoom = (t.rooms || []).find(o => o.id !== editingRoomId && (o.members || []).includes(m.id));
+    const label = esc(m.name) + (otherRoom ? ` <small style="opacity:.7">(${esc(otherRoom.name)})</small>` : '');
+    return pill('checkbox', 'roomMem', m.id, label, inThisRoom.has(m.id));
+  }).join('');
+  $('roomSheet').showModal();
+}
+
+$('roomForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = trip();
+  const name = ($('roomName').value.trim() || 'Phòng').slice(0, 80);
+  const note = $('roomNote').value.trim().slice(0, 160);
+  const chosen = [...document.querySelectorAll('#roomMemberPills input:checked')].map(i => i.value);
+  const changedOtherRooms = [];
+  // Remove chosen riders from any other room so each person sleeps in 1 room
+  t.rooms.forEach(o => {
+    if (o.id !== editingRoomId && (o.members || []).some(id => chosen.includes(id))) {
+      o.members = o.members.filter(id => !chosen.includes(id));
+      changedOtherRooms.push(o);
+    }
+  });
+  let roomObj;
+  if (editingRoomId) {
+    roomObj = t.rooms.find(x => x.id === editingRoomId);
+    if (roomObj) Object.assign(roomObj, {name, note, members: chosen});
+  } else {
+    roomObj = {id: uid(), name, note, members: chosen, created: Date.now()};
+    t.rooms.push(roomObj);
+  }
+  $('roomSheet').close(); render(true); toast('Đã lưu sắp xếp phòng');
+  if (fb && t.code && roomObj) {
+    const batch = fb.writeBatch(fb.db);
+    batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', roomObj.id), cleanRoomDoc(roomObj));
+    changedOtherRooms.forEach(o => batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', o.id), cleanRoomDoc(o)));
+    batch.commit();
   }
 });
 
+$('roomDeleteBtn').addEventListener('click', () => {
+  if (!confirm('Xoá phòng này?')) return;
+  const t = trip(), id = editingRoomId;
+  t.rooms = t.rooms.filter(x => x.id !== id);
+  $('roomSheet').close(); render(true); toast('Đã xoá phòng');
+  if (fb && t.code && id) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'rooms', id));
+});
+
+function autoPairRooms(size) {
+  const t = trip();
+  if (!t.members.length) { toast('Thêm đội xe trước khi chia phòng'); go('members'); return; }
+  const assigned = new Set();
+  t.rooms.forEach(r => (r.members || []).forEach(id => assigned.add(id)));
+  let pool = t.members.filter(m => !assigned.has(m.id)).map(m => m.id);
+  let wipeExisting = false;
+  if (!pool.length) {
+    if (!confirm(`Tất cả đã có phòng. Chia lại từ đầu theo nhóm ${size} người/phòng?`)) return;
+    wipeExisting = true;
+    pool = t.members.map(m => m.id);
+  }
+  const oldIds = wipeExisting ? t.rooms.map(r => r.id) : [];
+  if (wipeExisting) t.rooms = [];
+  const createdRooms = [];
+  for (let i = 0; i < pool.length; i += size) {
+    const chunk = pool.slice(i, i + size);
+    const r = {
+      id: uid(),
+      name: `Phòng ${t.rooms.length + 1} (${chunk.length} người)`,
+      note: chunk.length === 2 ? 'Phòng đôi' : chunk.length === 1 ? 'Phòng đơn / ghép thêm' : `Phòng ${chunk.length} người`,
+      members: chunk,
+      created: Date.now() + i
+    };
+    t.rooms.push(r);
+    createdRooms.push(r);
+  }
+  render(true); toast(`Đã xếp ${createdRooms.length} phòng`);
+  if (fb && t.code) {
+    const batch = fb.writeBatch(fb.db);
+    oldIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'rooms', id)));
+    createdRooms.forEach(r => batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', r.id), cleanRoomDoc(r)));
+    batch.commit();
+  }
+}
+
 /* ---------- Expense sheet ---------- */
 let editingId = null;
-function pill(type, name, value, labelHtml, checked) {
-  return `<label class="pill"><input type="${type}" name="${name}" value="${esc(value)}" ${checked ? 'checked' : ''}><span>${labelHtml}</span></label>`;
-}
 function openExpense(id) {
   const t = trip();
   if (!t.members.length) { toast('Thêm đội xe trước đã'); go('members'); $('memberName').focus(); return; }
   const e = id ? t.expenses.find(x => x.id === id) : null;
   editingId = e ? e.id : null;
+  const calc = compute(t);
   const lastPayer = localStorage.getItem(KEY + ':lastPayer');
-  const payer = e ? e.payer : (t.members.some(m => m.id === lastPayer) ? lastPayer : t.members[0].id);
+  const defaultPayer = (lastPayer === FUND_ID || t.members.some(m => m.id === lastPayer)) ? lastPayer : (calc.fundCollected > 0 ? FUND_ID : t.members[0].id);
+  const payer = e ? e.payer : defaultPayer;
   const split = new Set(e ? e.split : t.members.map(m => m.id));
-  $('expSheetTitle').textContent = e ? 'Sửa khoản chi' : 'Ghi khoản chi';
+  $('expSheetTitle').textContent = e ? 'Sửa khoản chi' : 'Ghi khoản thực chi';
   $('expSave').textContent = e ? 'Lưu thay đổi' : 'Lưu khoản chi';
   $('expDelete').hidden = !e;
   $('expAmount').value = e ? e.amount.toLocaleString('vi-VN') : '';
@@ -1019,7 +1967,10 @@ function openExpense(id) {
   const curCat = e ? e.cat : 'Xăng dầu';
   const catList = CATS.some(c => c.name === curCat) ? CATS : [...CATS, {name: curCat, svg: catSvg(curCat)}];
   $('catPills').innerHTML = catList.map(c => pill('radio', 'cat', c.name, `${c.svg}${esc(c.name)}`, curCat === c.name)).join('');
-  $('payerPills').innerHTML = t.members.map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
+
+  const fundLabel = `${ICONS.fund}Quỹ đoàn` + (calc.fundCollected > 0 ? ` (còn ${fmt(calc.fundRemaining)})` : '');
+  $('payerPills').innerHTML = pill('radio', 'payer', FUND_ID, fundLabel, payer === FUND_ID)
+    + t.members.map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
   $('splitPills').innerHTML = t.members.map(m => pill('checkbox', 'split', m.id, esc(m.name), split.has(m.id))).join('');
   updatePreview();
   $('expSheet').showModal();
@@ -1030,7 +1981,6 @@ function updatePreview() {
   $('amountPreview').textContent = !v ? 'Gõ tắt được: 150k, 1.5tr' : n > 10000000000 ? 'Số tiền tối đa 10 tỷ' : n ? '= ' + fmt(n) : 'Số tiền chưa đúng';
 }
 $('expAmount').addEventListener('input', updatePreview);
-$('fab').addEventListener('click', () => openExpense());
 $('toggleAll').addEventListener('click', () => {
   const boxes = [...document.querySelectorAll('#splitPills input')];
   const allOn = boxes.every(b => b.checked); boxes.forEach(b => b.checked = !allOn);
@@ -1043,7 +1993,7 @@ $('expForm').addEventListener('submit', ev => {
   const payer = document.querySelector('#payerPills input:checked')?.value;
   const split = [...document.querySelectorAll('#splitPills input:checked')].map(i => i.value).slice(0, 60);
   if (!amount || amount > 10000000000) { toast('Nhập số tiền hợp lệ, ví dụ 250000 hoặc 250k'); $('expAmount').focus(); return; }
-  if (!payer) { toast('Chọn người trả'); return; }
+  if (!payer) { toast('Chọn nguồn tiền chi trả'); return; }
   if (!split.length) { toast('Chọn ít nhất 1 người để chia'); return; }
   const desc = ($('expDesc').value.trim() || cat).slice(0, 200);
   const date = String($('expDate').value || '').slice(0, 16);
@@ -1057,12 +2007,7 @@ $('expForm').addEventListener('submit', ev => {
   }
   localStorage.setItem(KEY + ':lastPayer', payer);
   $('expSheet').close(); render(true); toast(editingId ? 'Đã lưu thay đổi' : 'Đã ghi khoản chi');
-  if (fb && t.code && expObj) {
-    fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), {
-      desc: expObj.desc, amount: expObj.amount, payer: expObj.payer,
-      cat: expObj.cat, split: expObj.split, date: expObj.date, ts: Number(expObj.ts) || Date.now()
-    });
-  }
+  if (fb && t.code && expObj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), cleanExpenseDoc(expObj));
 });
 $('expDelete').addEventListener('click', () => {
   if (!confirm('Xoá khoản chi này?')) return;
@@ -1072,79 +2017,184 @@ $('expDelete').addEventListener('click', () => {
   if (fb && t.code && delId) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', delId));
 });
 
-/* ---------- Global clicks & Sync actions ---------- */
+/* ---------- Global Delegated Events ---------- */
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-edit],[data-del-member],[data-goto],[data-close],[data-trip],#shareBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn');
+  const el = e.target.closest(
+    '[data-edit],[data-goto],[data-close],[data-trip],[data-prep-sub],[data-exp-sub],' +
+    '[data-toggle-stop],[data-edit-stop],[data-toggle-gear],[data-cycle-gear],[data-del-gear],' +
+    '[data-edit-member],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
+    '#shareBtn,#shareFullPlanBtn,#sharePlanBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn,' +
+    '#addFirstStopBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
+  );
   if (!el) return;
+  const t = trip();
+
   if (el.dataset.edit) openExpense(el.dataset.edit);
   else if (el.dataset.goto) go(el.dataset.goto);
   else if ('close' in el.dataset) el.closest('dialog').close();
-  else if (el.dataset.trip) { state.currentId = el.dataset.trip; $('tripSheet').close(); render(); go('expenses'); }
-  else if (el.id === 'shareBtn') shareResult();
+  else if (el.dataset.trip) { state.currentId = el.dataset.trip; $('tripSheet').close(); render(); }
+  else if (el.dataset.prepSub) { prepSub = el.dataset.prepSub; renderPrepView(t); }
+  else if (el.dataset.expSub) { expSub = el.dataset.expSub; updateFab(); renderExpensesView(t, compute(t)); }
+  else if (el.id === 'addFirstStopBtn') openStopSheet();
+  else if (el.dataset.editStop) openStopSheet(el.dataset.editStop);
+  else if (el.dataset.toggleStop) {
+    const s = t.stops.find(x => x.id === el.dataset.toggleStop);
+    if (s) { s.done = !s.done; render(true); if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', s.id), cleanStopDoc(s)); }
+  }
+  else if (el.id === 'presetGearBtn') {
+    const existing = new Set(t.gears.map(g => g.title.toLowerCase()));
+    const added = [];
+    BIKER_GEAR_PRESET.forEach((p, idx) => {
+      if (!existing.has(p.title.toLowerCase())) {
+        const g = {id: uid(), title: p.title, group: p.group, assignee: '', done: false, created: Date.now() + idx};
+        t.gears.push(g); added.push(g);
+      }
+    });
+    if (!added.length) { toast('Bộ mẫu đồ biker đã có đủ trong danh sách'); return; }
+    render(true); toast(`Đã nạp ${added.length} món đồ biker`);
+    if (fb && t.code) {
+      const batch = fb.writeBatch(fb.db);
+      added.forEach(g => batch.set(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)));
+      batch.commit();
+    }
+  }
+  else if (el.dataset.toggleGear) {
+    const g = t.gears.find(x => x.id === el.dataset.toggleGear);
+    if (g) { g.done = !g.done; render(true); if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)); }
+  }
+  else if (el.dataset.cycleGear) {
+    if (!t.members.length) { toast('Thêm thành viên ở tab Đội xe để phân công'); return; }
+    const g = t.gears.find(x => x.id === el.dataset.cycleGear);
+    if (!g) return;
+    const opts = ['', ...t.members.map(m => m.id)];
+    const nextIdx = (opts.indexOf(g.assignee || '') + 1) % opts.length;
+    g.assignee = opts[nextIdx];
+    render(true);
+    if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g));
+  }
+  else if (el.dataset.delGear) {
+    const id = el.dataset.delGear;
+    t.gears = t.gears.filter(x => x.id !== id); render(true);
+    if (fb && t.code) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'gears', id));
+  }
+  else if (el.dataset.editMember) openMemberSheet(el.dataset.editMember);
+  else if (el.id === 'addRoomBtn') openRoomSheet();
+  else if (el.dataset.editRoom) openRoomSheet(el.dataset.editRoom);
+  else if (el.dataset.autopair) autoPairRooms(Number(el.dataset.autopair) || 2);
+  else if (el.id === 'collectAllFundBtn') {
+    const amt = parseAmount($('fundTargetInput')?.value || String(t.fundTarget || ''));
+    if (!amt || amt > 10000000000) { toast('Nhập mức thu / người hợp lệ trước (VD: 500k)'); $('fundTargetInput')?.focus(); return; }
+    t.fundTarget = amt;
+    if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
+    t.members.forEach(m => m.fundPaid = amt);
+    render(true); toast(`Đã ghi nhận cả đoàn đóng ${fmt(amt)}/người`);
+    if (fb && t.code) {
+      const batch = fb.writeBatch(fb.db);
+      batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
+      t.members.forEach(m => batch.set(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m)));
+      batch.commit();
+    }
+  }
+  else if (el.dataset.setFund) {
+    const m = t.members.find(x => x.id === el.dataset.setFund);
+    if (!m) return;
+    const def = m.fundPaid ? String(m.fundPaid) : (t.fundTarget ? String(t.fundTarget) : '500k');
+    const raw = prompt(`Số tiền ${m.name} đã đóng vào Quỹ đoàn (nhập 0 nếu chưa đóng, gõ tắt 500k được):`, def);
+    if (raw === null) return;
+    const val = raw.trim() === '0' ? 0 : parseAmount(raw);
+    if (isNaN(val) || val < 0 || val > 10000000000) { toast('Số tiền chưa hợp lệ'); return; }
+    m.fundPaid = val;
+    if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
+    render(true); toast(`Đã cập nhật quỹ của ${m.name}`);
+    if (fb && t.code) {
+      pushTripMeta(t);
+      fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
+    }
+  }
+  else if (el.dataset.delBudget) {
+    const id = el.dataset.delBudget;
+    t.budgets = t.budgets.filter(x => x.id !== id); render(true);
+    if (fb && t.code) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'budgets', id));
+  }
+  else if (el.id === 'shareBtn') shareText(resultText());
+  else if (el.id === 'shareFullPlanBtn' || el.id === 'sharePlanBtn') shareText(fullPlanText());
   else if (el.id === 'enableCloudBtn') {
     el.disabled = true; el.textContent = 'Đang tạo sổ chung...';
     const code = genRoomCode();
-    const ok = await uploadFullTripToCloud(trip(), code);
+    const ok = await uploadFullTripToCloud(t, code);
     if (ok) { renderSyncSheet(); render(true); toast('Đã bật sổ chung mã ' + code); }
     else { el.disabled = false; el.textContent = 'Tạo mã sổ chung cho cung này'; }
   }
   else if (el.id === 'shareLinkBtn') {
-    const t = trip(), url = shareUrl(t.code);
-    const msg = `🏍️ Sổ chi tiêu chung cung "${t.name}" (Mã: ${t.code})\nAnh em bấm link này để xem & nhập chi phí trực tiếp:\n${url}`;
-    if (navigator.share) { try { await navigator.share({title: t.name, text: msg}); return; } catch (err) { if (err.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(url); toast('Đã sao chép link sổ chung, dán vào nhóm Zalo là xong'); }
-    catch { prompt('Sao chép link sổ chung:', url); }
+    const url = shareUrl(t.code);
+    const msg = `🏍️ Kế hoạch & Sổ chi tiêu chung cung "${t.name}" (Mã: ${t.code})\nAnh em bấm link xem lộ trình Maps, nhận đồ nghề, xem phòng ngủ & ghi chi tiêu trực tiếp:\n${url}`;
+    shareText(msg, url);
   }
   else if (el.id === 'copyCodeBtn') {
-    const code = trip().code;
-    try { await navigator.clipboard.writeText(code); toast('Đã sao chép mã ' + code); }
-    catch { prompt('Mã cung:', code); }
+    try { await navigator.clipboard.writeText(t.code); toast('Đã sao chép mã ' + t.code); }
+    catch { prompt('Mã cung:', t.code); }
   }
   else if (el.id === 'unlinkCloudBtn') {
-    const t = trip();
     if (!confirm(`Ngắt kết nối máy này khỏi sổ chung ${t.code}? Bản dữ liệu hiện tại vẫn giữ riêng trên máy này.`)) return;
     stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Đã chuyển về chế độ lưu riêng trên máy');
   }
-  else if (el.dataset.delMember) {
-    const t = trip(), m = el.dataset.delMember;
-    const used = t.expenses.some(ex => ex.payer === m || ex.split.includes(m));
-    if (!confirm(used ? `${nameOf(m)} đã có trong các khoản chi. Xoá người này sẽ xoá luôn khoản họ trả và chia lại phần còn lại. Tiếp tục?` : `Xoá ${nameOf(m)} khỏi đoàn?`)) return;
-    const removedExpIds = [];
-    const updatedExps = [];
-    t.expenses = t.expenses.filter(ex => {
-      if (ex.payer === m) { removedExpIds.push(ex.id); return false; }
-      return true;
-    }).map(ex => {
-      if (ex.split.includes(m)) {
-        const nextSplit = ex.split.filter(id => id !== m);
-        if (!nextSplit.length) { removedExpIds.push(ex.id); return null; }
-        const copy = {...ex, split: nextSplit};
-        updatedExps.push(copy);
-        return copy;
-      }
-      return ex;
-    }).filter(Boolean);
-    t.members = t.members.filter(x => x.id !== m);
-    render(true);
-    if (fb && t.code) {
-      const batch = fb.writeBatch(fb.db);
-      batch.delete(fb.doc(fb.db, 'trips', t.code, 'members', m));
-      removedExpIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'expenses', id)));
-      updatedExps.forEach(ex => batch.set(fb.doc(fb.db, 'trips', t.code, 'expenses', ex.id), {
-        desc: ex.desc, amount: ex.amount, payer: ex.payer, cat: ex.cat,
-        split: ex.split, date: String(ex.date || ''), ts: Number(ex.ts) || Date.now()
-      }));
-      batch.commit();
-    }
-  }
 });
 
+/* Dynamic form submissions & inputs inside rendered views */
 document.addEventListener('submit', e => {
+  const t = trip();
   if (e.target.id === 'syncJoinForm') {
     e.preventDefault();
     joinByCode($('syncJoinInput').value);
+  } else if (e.target.id === 'gearForm') {
+    e.preventDefault();
+    const title = $('gearTitle').value.trim().slice(0, 160);
+    if (!title) return;
+    const group = $('gearGroup').value || 'team';
+    const assignee = group === 'team' ? ($('gearAssignee').value || '') : '';
+    const g = {id: uid(), title, group, assignee, done: false, created: Date.now()};
+    t.gears.push(g);
+    render(true);
+    if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g));
+  } else if (e.target.id === 'budgetForm') {
+    e.preventDefault();
+    const title = ($('budTitle').value.trim() || $('budCat').value).slice(0, 160);
+    const amount = parseAmount($('budAmount').value);
+    const cat = $('budCat').value || 'Vé / Khác';
+    if (!amount || amount > 10000000000) { toast('Nhập số tiền dự trù hợp lệ, ví dụ 1.2tr'); $('budAmount').focus(); return; }
+    const b = {id: uid(), title, cat, amount, note: '', created: Date.now()};
+    t.budgets.push(b);
+    render(true); toast('Đã thêm khoản dự trù');
+    if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'budgets', b.id), cleanBudgetDoc(b));
   }
 });
+
+let metaTimer = null;
+function scheduleMetaPush(t) {
+  save();
+  if (fb && t.code) {
+    clearTimeout(metaTimer);
+    metaTimer = setTimeout(() => pushTripMeta(t), 400);
+  }
+}
+
+document.addEventListener('change', e => {
+  const t = trip();
+  if (e.target.id === 'routeStartDate') {
+    t.startDate = e.target.value || '';
+    render(true);
+    scheduleMetaPush(t);
+  } else if (e.target.id === 'treasurerSelect') {
+    t.treasurerId = e.target.value || '';
+    render(true);
+    scheduleMetaPush(t);
+  } else if (e.target.id === 'fundTargetInput') {
+    const v = parseAmount(e.target.value);
+    t.fundTarget = (!isNaN(v) && v >= 0) ? Math.min(10000000000, v) : 0;
+    scheduleMetaPush(t);
+  }
+});
+
 $('joinQuickForm').addEventListener('submit', e => {
   e.preventDefault();
   joinByCode($('joinQuickCode').value);
@@ -1153,31 +2203,73 @@ $('joinQuickForm').addEventListener('submit', e => {
 
 document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
-/* ---------- Share ---------- */
+/* ---------- Share Text Builders ---------- */
 function resultText() {
-  const t = trip(), {bal, total} = compute(t), n = t.members.length;
-  let s = `🏍️ CHỐT CUNG: ${t.name}\nTổng cung: ${fmt(total)} | ${n} tay lái | Bình quân: ${fmt(n ? total / n : 0)}/người\n\n`;
-  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (${nameOf(e.payer)} chi)\n`);
+  const t = trip(), calc = compute(t), {bal, total, fundCollected, fundSpent, fundRemaining, treasId} = calc, n = t.members.length;
+  let s = `🏍️ CHỐT CUNG: ${t.name}\nTổng thực chi: ${fmt(total)} | ${n} tay lái | Bình quân: ${fmt(n ? total / n : 0)}/người\n`;
+  if (fundCollected > 0 || fundSpent > 0) {
+    s += `Quỹ đoàn (${nameOf(treasId, t)} giữ): thu ${fmt(fundCollected)}, chi từ quỹ ${fmt(fundSpent)}, còn ${fmt(fundRemaining)}\n`;
+  }
+  s += '\n';
+  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (${nameOf(e.payer, t)} chi)\n`);
   const tr = settle(bal);
-  s += `\n⚡ Chuyển khoản chốt sổ:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from)} chuyển ${nameOf(x.to)}: ${fmt(x.amount)}`).join('\n') : 'Anh em chi đều nhau, không ai nợ ai.');
-  if (t.code) s += `\n\n🔗 Sổ chung trực tuyến (${t.code}): ${shareUrl(t.code)}`;
+  s += `\n⚡ Chuyển khoản chốt sổ cuối cùng:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from, t)} chuyển ${nameOf(x.to, t)}: ${fmt(x.amount)}`).join('\n') : 'Anh em đã cân bằng, không ai nợ ai.');
+  if (t.code) s += `\n\n🔗 Sổ chung (${t.code}): ${shareUrl(t.code)}`;
   return s;
 }
-async function shareResult() {
-  const text = resultText();
-  if (navigator.share) { try { await navigator.share({text}); return; } catch (err) { if (err.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(text); toast('Đã sao chép bảng chốt cung, dán vào Zalo/Messenger là xong'); }
-  catch { prompt('Sao chép nội dung này:', text); }
+
+function fullPlanText() {
+  const t = trip(), calc = compute(t), n = t.members.length;
+  const totalKm = (t.stops || []).reduce((sum, x) => sum + (Number(x.km) || 0), 0);
+  let s = `🏍️ KẾ HOẠCH CHẠY CUNG: ${t.name.toUpperCase()}\n`;
+  if (t.startDate) s += `Khởi hành: ${t.startDate}`;
+  if (totalKm) s += `${t.startDate ? ' | ' : ''}Tổng lộ trình: ~${totalKm} km`;
+  s += `\nĐội hình (${n} xe): ` + (n ? t.members.map(m => m.name + (m.role ? ` [${m.role}]` : '')).join(', ') : 'Chưa cập nhật') + '\n';
+
+  if (t.stops?.length) {
+    s += `\n📍 LỘ TRÌNH CHI TIẾT:\n`;
+    const stops = [...t.stops].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')));
+    let curDay = 0;
+    stops.forEach(st => {
+      if (st.day !== curDay) { curDay = st.day; s += `* ${routeDayTitle(t.startDate, curDay)}:\n`; }
+      s += `  - ${st.time ? st.time + ' ' : ''}${st.title}${st.km ? ` (+${st.km}km)` : ''}${st.note ? ` — ${st.note}` : ''}\n`;
+    });
+  }
+  if (t.rooms?.length) {
+    s += `\n🛏️ XẾP PHÒNG / LỀU:\n`;
+    t.rooms.forEach(r => {
+      const names = (r.members || []).map(id => nameOf(id, t)).join(', ');
+      s += `• ${r.name}${r.note ? ` (${r.note})` : ''}: ${names || 'Trống'}\n`;
+    });
+  }
+  const teamGears = (t.gears || []).filter(g => (g.group || 'team') === 'team');
+  if (teamGears.length) {
+    s += `\n🧰 ĐỒ ĐOÀN PHÂN CÔNG:\n`;
+    teamGears.forEach(g => s += `• ${g.done ? '☑' : '☐'} ${g.title}${g.assignee ? ` → ${nameOf(g.assignee, t)} mang` : ''}\n`);
+  }
+  if (calc.budgetTotal > 0) {
+    s += `\n💰 DỰ TRÙ KINH PHÍ: ${fmt(calc.budgetTotal)} (~${n ? fmt(calc.budgetTotal / n) : '0đ'}/người)${t.fundTarget ? ` | Đóng quỹ đầu chuyến: ${fmt(t.fundTarget)}/người` : ''}\n`;
+  }
+  if (t.code) s += `\n🔗 Mở Sổ chung trực tuyến (${t.code}): ${shareUrl(t.code)}`;
+  return s;
 }
 
-/* ---------- Trips ---------- */
+async function shareText(text, copyFallback = text) {
+  if (navigator.share) { try { await navigator.share({text}); return; } catch (err) { if (err.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(copyFallback); toast('Đã sao chép, dán vào nhóm Zalo/Messenger là xong'); }
+  catch { prompt('Sao chép nội dung này:', copyFallback); }
+}
+
+/* ---------- Trips Management ---------- */
 function openTrips() {
   const t = trip();
   $('tripList').innerHTML = [...state.trips].sort((a, b) => b.created - a.created).map(x => {
-    const {total} = compute(x);
+    const {total, budgetTotal} = compute(x);
+    const km = (x.stops || []).reduce((s, st) => s + (Number(st.km) || 0), 0);
     return `<button class="trip-opt" data-trip="${esc(x.id)}" aria-current="${x.id === t.id}">
-      <span><strong>${esc(x.name)}</strong>${x.code ? `<span class="tag-cloud">${esc(x.code)}</span>` : ''}<br><span class="muted">${x.members.length} tay lái, ${x.expenses.length} khoản</span></span>
-      <span class="display" style="font-weight:700;color:var(--tach)">${fmt(total)}</span></button>`;
+      <span><strong>${esc(x.name)}</strong>${x.code ? `<span class="tag-cloud">${esc(x.code)}</span>` : ''}<br>
+      <span class="muted">${x.members.length} tay lái${km ? `, ${km}km` : ''}, ${x.expenses.length} khoản chi</span></span>
+      <span class="display" style="font-weight:700;color:var(--tach)">${fmt(total || budgetTotal)}</span></button>`;
   }).join('');
   $('renameTrip').value = t.name;
   $('deleteTripBtn').textContent = t.code ? `Rời sổ chung ${t.code} trên máy này` : 'Xoá cung này';
@@ -1185,15 +2277,11 @@ function openTrips() {
 }
 $('tripBtn').addEventListener('click', openTrips);
 
-let renameTimer = null;
 $('renameTrip').addEventListener('input', e => {
   const t = trip();
   t.name = (e.target.value || 'Cung đường').slice(0, 120);
   render(true);
-  if (fb && t.code) {
-    clearTimeout(renameTimer);
-    renameTimer = setTimeout(() => pushTripMeta(t), 400);
-  }
+  scheduleMetaPush(t);
 });
 
 $('newTripForm').addEventListener('submit', e => {
@@ -1201,30 +2289,33 @@ $('newTripForm').addEventListener('submit', e => {
   const name = ($('newTripName').value.trim() || 'Cung đường mới').slice(0, 120);
   const t = newTrip(name);
   const cur = trip();
-  if (cur.members.length && confirm(`Giữ nguyên đội xe ${cur.members.length} người từ "${cur.name}" sang cung mới?`))
-    t.members = cur.members.map((m, i) => ({id: uid(), name: m.name, created: Date.now() + i}));
+  if (cur.members.length && confirm(`Giữ nguyên đội xe ${cur.members.length} người (kèm thông tin xe & SĐT) từ "${cur.name}" sang cung mới?`)) {
+    t.members = cur.members.map((m, i) => ({
+      id: uid(), name: m.name, role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: 0, created: Date.now() + i
+    }));
+  }
   state.trips.push(t); state.currentId = t.id;
   $('newTripName').value = ''; $('tripSheet').close(); render();
-  go(t.members.length ? 'expenses' : 'members'); toast(`Đã mở cung "${name}"`);
+  go('route'); toast(`Đã mở cung "${name}"`);
 });
 
 $('deleteTripBtn').addEventListener('click', () => {
   const t = trip();
   const msg = t.code
     ? `Gỡ sổ chung "${t.name}" (${t.code}) khỏi máy này? Dữ liệu trên đám mây vẫn giữ cho cả đoàn, khi cần nhập lại mã ${t.code} là vào lại được.`
-    : `Xoá cung "${t.name}" cùng toàn bộ khoản chi trên máy này?`;
+    : `Xoá cung "${t.name}" cùng toàn bộ lịch trình và khoản chi trên máy này?`;
   if (!confirm(msg)) return;
   if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
   if (!state.trips.length) state.trips.push(newTrip('Cung đường mới'));
   state.currentId = state.trips[0].id;
-  $('tripSheet').close(); render(); go('expenses');
+  $('tripSheet').close(); render(); go('route');
   toast(t.code ? 'Đã rời sổ chung trên máy này' : 'Đã xoá cung đường');
 });
 
 $('exportBtn').addEventListener('click', async () => {
   const t = trip();
-  const json = JSON.stringify({app: 'chia-tien-tour', version: 2, trip: {...t, code: null}}, null, 2);
+  const json = JSON.stringify({app: 'chia-tien-tour', version: 3, trip: {...t, code: null}}, null, 2);
   const fname = t.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^\w]+/g, '-').toLowerCase() + '.json';
   const file = new File([json], fname, {type: 'application/json'});
   if (navigator.canShare && navigator.canShare({files: [file]})) {
@@ -1241,9 +2332,9 @@ $('importFile').addEventListener('change', async e => {
     const data = JSON.parse(await f.text());
     const src = data.trip || data;
     if (!Array.isArray(src.members) || !Array.isArray(src.expenses)) throw 0;
-    const t = {...newTrip(src.name || src.trip || 'Cung đường nhập'), members: src.members, expenses: src.expenses};
+    const t = normalizeTrip({...src, id: uid(), code: null});
     state.trips.push(t); state.currentId = t.id;
-    $('tripSheet').close(); render(); go('expenses'); toast(`Đã nhập "${t.name}"`);
+    $('tripSheet').close(); render(); go('route'); toast(`Đã nhập "${t.name}"`);
   } catch { toast('File không đúng định dạng của app này'); }
 });
 
@@ -1258,7 +2349,7 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 
-render(); go('expenses'); initFirebase();
+render(); go(trip().stops.length ? 'route' : 'expenses'); initFirebase();
 </script>
 </body>
 </html>

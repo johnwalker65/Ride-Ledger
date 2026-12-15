@@ -1,38 +1,30 @@
-# Chốt Cung — Chia tiền tour Biker
+# Chốt Cung — Kế hoạch & Chia tiền tour Biker
 
-Web app (PWA) ghi chi phí chạy cung, chia bình quân đầu người và tính lệnh chuyển khoản ít bước nhất cho đội xe. Hỗ trợ **sổ chung đồng bộ thời gian thực** qua Firebase Firestore và **chạy offline khi mất sóng trên đèo**.
+Web app (PWA) toàn diện cho anh em chạy cung: lên lộ trình từng ngày, phân công đồ đoàn, chia cặp ngủ phòng qua đêm, lưu đội hình gọi nhanh, quản lý dự trù + quỹ chung và chia tiền tối ưu cuối chuyến. Hỗ trợ **sổ chung đồng bộ thời gian thực** qua Firebase Firestore và **chạy offline khi mất sóng trên đèo**.
 
 Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
 
-## Tính năng chính
+## 5 Phân hệ chính
 
-- **Sổ chung thời gian thực (không cần đăng nhập):** bấm **Bật sổ chung** ở góc trên bên phải để tạo mã cung 6 ký tự (ví dụ `K7M4P9`) và gửi link `?cung=K7M4P9` vào nhóm Zalo. Cả đoàn cùng mở, ai ghi xăng / ăn uống là máy mọi người tự nhảy số tức thì.
-- **Chạy offline trên đèo:** mất sóng 4G vẫn mở app và ghi chi tiêu bình thường (lưu tạm vào IndexedDB trên máy); vừa có sóng trở lại app tự đồng bộ lên đám mây mà không đè dữ liệu của người khác.
-- **Nhập tiền gõ tắt:** `150k`, `1.5tr`, `1.500.000` đều hiểu.
-- **Tối ưu chuyển khoản:** tự gom công nợ để số lệnh chuyển khoản cuối chuyến là ít nhất.
+1. **Lộ trình:** Lên lịch chạy từng ngày (giờ, trạm xăng, đèo, quán ăn, homestay, số km), tự tính tổng km cả cung, tick các trạm đã chạy qua và bấm 1 chạm mở thẳng **Google Maps**.
+2. **Chuẩn bị (Đồ đoàn & Chia phòng):**
+   - **Đồ đoàn & Xe:** Nạp nhanh bộ checklist 8 món đồ nghề biker (vá lụi, bơm điện, y tế, kiểm tra NSD/nhớt/phanh...), anh em tự bấm nhận mang đồ và tick tiến độ.
+   - **Chia phòng ngủ:** Chia cặp tự động (2 hoặc 3 người/phòng) hoặc tự xếp phòng đôi / phòng tập thể / lều qua đêm, báo rõ ai chưa có phòng.
+3. **Đội xe:** Gắn vai trò (`Lead dẫn đoàn`, `Chốt đoàn`, `Thủ quỹ`, `Kỹ thuật / Y tế`), ghi dòng xe & biển số, kèm nút **Gọi** nhanh 1 chạm khi lạc đoàn.
+4. **Chi tiêu (Thực chi / Quỹ đoàn / Dự trù):**
+   - **Dự trù:** Ước tính ngân sách trước chuyến để báo mỗi xe cần chuẩn bị bao nhiêu tiền, đo % thực chi so với dự trù.
+   - **Quỹ đoàn:** Thu quỹ đầu chuyến cho Thủ quỹ giữ, khi chi tiêu chọn trả từ `Quỹ đoàn` hoặc cá nhân ứng riêng đều được.
+5. **Chốt sổ:** Tự cấn trừ cả tiền Quỹ đoàn còn dư/thiếu trong tay Thủ quỹ lẫn tiền cá nhân tự ứng để ra danh sách chuyển khoản cuối cùng ít lệnh nhất; xuất nhanh bản **Kế hoạch tour đầy đủ** hoặc **Bảng chốt sổ** gửi vào nhóm Zalo.
 
-## Cấu trúc dự án
+## Cập nhật code & luật bảo mật
 
-| File | Vai trò |
-|---|---|
-| `index.html` | Giao diện phong cách Biker + logic chia tiền + đồng bộ Firestore |
-| `manifest.webmanifest` | Cấu hình PWA cài ra màn hình chính điện thoại |
-| `sw.js` | Service Worker lưu app, font và Firebase SDK để chạy offline |
-| `firestore.rules` | Quy tắc bảo mật Firestore (chống dò danh sách cung, kiểm tra schema) |
-| `firebase.json` / `.firebaserc` | Cấu hình project Firebase (`chot-cung-biker-65`, cụm `asia-southeast1`) |
-| `icons/` | Bộ icon bát giác Biker (tạo từ `tools/make-icons.ps1`) |
-
-## Cập nhật code lên GitHub Pages
-
-Mỗi khi chỉnh sửa giao diện hoặc tính năng:
-1. Tăng `VERSION` trong `sw.js` để điện thoại nhận bản mới.
-2. Đẩy lên GitHub:
+1. Tăng `VERSION` trong `sw.js` rồi đẩy lên GitHub:
    ```powershell
    git add -A
    git commit -m "Cap nhat"
    git push
    ```
-3. Nếu có sửa `firestore.rules`, triển khai lại luật lên Firebase:
+2. Nếu sửa `firestore.rules`, triển khai lên Firebase:
    ```powershell
    npx.cmd -y firebase-tools@latest deploy --only firestore:rules
    ```

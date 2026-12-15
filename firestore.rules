@@ -13,7 +13,7 @@ service cloud.firestore {
         && tripId.matches('^[A-Z2-9]{6,12}$');
     }
 
-    // Subcollection document IDs (memberId, expenseId): non-empty bounded string.
+    // Subcollection document IDs: non-empty bounded string.
     function validDocId(docId) {
       return docId is string
         && docId.size() >= 1
@@ -30,22 +30,37 @@ service cloud.firestore {
     // Strict schema validator for /trips/{tripId} (invoked on both create and update).
     function isValidTrip(data) {
       return data.keys().hasAll(['name', 'created'])
-        && data.keys().hasOnly(['name', 'created', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'created', 'updatedAt', 'startDate', 'treasurerId', 'fundTarget'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 120
         && isValidTimestampNum(data.created)
-        && (!('updatedAt' in data) || isValidTimestampNum(data.updatedAt));
+        && (!('updatedAt' in data) || isValidTimestampNum(data.updatedAt))
+        && (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 16))
+        && (!('treasurerId' in data) || (data.treasurerId is string && data.treasurerId.size() <= 40))
+        && (!('fundTarget' in data) || (
+          (data.fundTarget is int || data.fundTarget is float)
+          && data.fundTarget >= 0
+          && data.fundTarget <= 10000000000
+        ));
     }
 
     // Strict schema validator for /trips/{tripId}/members/{memberId} (create and update).
     function isValidMember(data) {
       return data.keys().hasAll(['name', 'created'])
-        && data.keys().hasOnly(['name', 'created'])
+        && data.keys().hasOnly(['name', 'created', 'role', 'bike', 'phone', 'fundPaid'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 60
-        && isValidTimestampNum(data.created);
+        && isValidTimestampNum(data.created)
+        && (!('role' in data) || (data.role is string && data.role.size() <= 40))
+        && (!('bike' in data) || (data.bike is string && data.bike.size() <= 80))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+        && (!('fundPaid' in data) || (
+          (data.fundPaid is int || data.fundPaid is float)
+          && data.fundPaid >= 0
+          && data.fundPaid <= 10000000000
+        ));
     }
 
     // Strict schema validator for /trips/{tripId}/expenses/{expenseId} (create and update).
@@ -72,6 +87,77 @@ service cloud.firestore {
         && data.date is string
         && data.date.size() <= 16
         && isValidTimestampNum(data.ts);
+    }
+
+    // Strict schema validator for /trips/{tripId}/stops/{stopId} (create and update).
+    function isValidStop(data) {
+      return data.keys().hasAll(['day', 'title', 'done', 'created'])
+        && data.keys().hasOnly(['day', 'time', 'title', 'place', 'km', 'kind', 'note', 'done', 'created'])
+        && (data.day is int || data.day is float)
+        && data.day >= 1
+        && data.day <= 60
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.done is bool
+        && isValidTimestampNum(data.created)
+        && (!('time' in data) || (data.time is string && data.time.size() <= 16))
+        && (!('place' in data) || (data.place is string && data.place.size() <= 300))
+        && (!('km' in data) || (
+          (data.km is int || data.km is float)
+          && data.km >= 0
+          && data.km <= 50000
+        ))
+        && (!('kind' in data) || (data.kind is string && data.kind.size() <= 30))
+        && (!('note' in data) || (data.note is string && data.note.size() <= 300));
+    }
+
+    // Strict schema validator for /trips/{tripId}/gears/{gearId} (create and update).
+    function isValidGear(data) {
+      return data.keys().hasAll(['title', 'done', 'created'])
+        && data.keys().hasOnly(['title', 'group', 'assignee', 'done', 'created'])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.done is bool
+        && isValidTimestampNum(data.created)
+        && (!('group' in data) || (data.group is string && data.group.size() <= 30))
+        && (!('assignee' in data) || (data.assignee is string && data.assignee.size() <= 40));
+    }
+
+    // Strict schema validator for /trips/{tripId}/rooms/{roomId} (create and update).
+    function isValidRoom(data) {
+      return data.keys().hasAll(['name', 'members', 'created'])
+        && data.keys().hasOnly(['name', 'note', 'members', 'created'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && (!('note' in data) || (data.note is string && data.note.size() <= 160))
+        && data.members is list
+        && data.members.size() <= 30
+        && (
+          data.members.size() == 0
+          || (
+            data.members.join('').size() >= data.members.size()
+            && data.members.join('').size() <= 1200
+          )
+        )
+        && isValidTimestampNum(data.created);
+    }
+
+    // Strict schema validator for /trips/{tripId}/budgets/{budgetId} (create and update).
+    function isValidBudget(data) {
+      return data.keys().hasAll(['title', 'amount', 'created'])
+        && data.keys().hasOnly(['title', 'cat', 'amount', 'note', 'created'])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && (!('cat' in data) || (data.cat is string && data.cat.size() <= 40))
+        && (data.amount is int || data.amount is float)
+        && data.amount > 0
+        && data.amount <= 10000000000
+        && (!('note' in data) || (data.note is string && data.note.size() <= 200))
+        && isValidTimestampNum(data.created);
     }
 
     // =========================================================================
@@ -106,6 +192,50 @@ service cloud.firestore {
         allow update: if validTripId(tripId)
           && validDocId(expenseId)
           && isValidExpense(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+
+      match /stops/{stopId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(stopId)
+          && isValidStop(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(stopId)
+          && isValidStop(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+
+      match /gears/{gearId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(gearId)
+          && isValidGear(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(gearId)
+          && isValidGear(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+
+      match /rooms/{roomId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(roomId)
+          && isValidRoom(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(roomId)
+          && isValidRoom(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+
+      match /budgets/{budgetId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(budgetId)
+          && isValidBudget(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(budgetId)
+          && isValidBudget(request.resource.data);
         allow delete: if validTripId(tripId);
       }
     }

@@ -1,7 +1,7 @@
 {
-  "name": "Chốt Cung - Chia tiền tour biker",
+  "name": "Chốt Cung - Kế hoạch & Chia tiền tour",
   "short_name": "Chốt Cung",
-  "description": "Nhật ký chi phí chạy cung, chia bình quân đầu người và tính lệnh chuyển khoản cho đội xe.",
+  "description": "Lập lộ trình chạy cung, chia phòng ngủ, phân công đồ đoàn, quản lý quỹ chung và chia tiền tour biker.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
