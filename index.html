@@ -935,6 +935,29 @@
   </form>
 </dialog>
 
+<!-- Import map: pick the departure date -->
+<dialog class="sheet" id="importSheet" aria-labelledby="importSheetTitle">
+  <form id="importForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="importSheetTitle">Import route from My Maps</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" id="importSummary" style="margin-top:0"></p>
+      <div class="field">
+        <label for="importStartDate">Departure date</label>
+        <input class="input" type="date" id="importStartDate">
+        <p class="hint" id="importDateHint" style="margin-top:6px">Optional. You can change it later in Route plan.</p>
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit" id="importGo">Import route</button>
+        <button class="btn ghost block" type="button" data-close>Cancel</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 <!-- Join trip / who are you sheet -->
 <dialog class="sheet" id="meSheet" aria-labelledby="meSheetTitle">
   <form id="meForm" method="dialog">
@@ -1172,6 +1195,11 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Import route from My Maps": "Nhập lộ trình từ My Maps",
+"Departure date": "Ngày xuất phát",
+"Optional. You can change it later in Route plan.": "Không bắt buộc. Có thể đổi sau trong phần Lộ trình.",
+"Import route": "Nhập lộ trình",
+"Cancel": "Huỷ",
 "Create a new trip, or enter a code to join the crew.": "Tạo hành trình mới, hoặc nhập mã để vào đoàn.",
 "Create a new trip": "Tạo hành trình mới",
 "Create trip": "Tạo hành trình",
@@ -4146,7 +4174,24 @@ $('kmlFile').addEventListener('change', async e => {
   const t = trip();
   const base = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 0), 0);
   if (base + parsed.days.length > 60) { toast('A trip can have at most 60 days'); return; }
-  if (!confirm((failed ? L('{0} file(s) could not be read and will be skipped.', failed) + '\n\n' : '') + L('Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.', total, parsed.days.length))) return;
+  pendingImport = {parsed, failed, base, total};
+  $('importSummary').textContent = (failed ? L('{0} file(s) could not be read and will be skipped.', failed) + ' ' : '') +
+    L('Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.', total, parsed.days.length);
+  $('importStartDate').value = t.startDate || '';
+  $('importDateHint').hidden = !!base;
+  $('importSheet').showModal();
+});
+let pendingImport = null;
+$('importForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const job = pendingImport; pendingImport = null;
+  $('importSheet').close();
+  if (!job) return;
+  const t = trip();
+  if (!canEditRoute(t)) { toast(NO_EDIT_MSG); return; }
+  const {parsed, base} = job;
+  const date = $('importStartDate').value;
+  if (date && date !== t.startDate) { t.startDate = date; scheduleMetaPush(t); }
   const made = [];
   let approx = 0, k = 0;
   parsed.days.forEach((d, di) => d.pts.forEach((p, i) => {
@@ -4177,7 +4222,7 @@ document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn'))
 /* ---------- Language switch (EN / VI) ---------- */
 const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
   '#daySheetTitle,#dayHint,#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
-  '#welcomeTitle,#meSheetTitle,#joinName,#joinCounts,#mePills,#meSeat,#meJoinBtn,#meLater,#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
+  '#importSummary,#welcomeTitle,#meSheetTitle,#joinName,#joinCounts,#mePills,#meSeat,#meJoinBtn,#meLater,#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
 function applyStaticLang() {
   document.documentElement.lang = lang;
   document.title = L('Ride Ledger - Biker Trip Planner & Expense Splitter');
