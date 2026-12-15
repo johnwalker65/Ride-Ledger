@@ -1,41 +1,38 @@
-# Chia tiền tour
+# Chốt Cung — Chia tiền tour Biker
 
-App ghi chi phí chuyến đi, chia bình quân đầu người và tính ai cần chuyển cho ai.
-Chạy trên điện thoại như app thật (PWA), dùng được khi không có mạng.
+Web app (PWA) ghi chi phí chạy cung, chia bình quân đầu người và tính lệnh chuyển khoản ít bước nhất cho đội xe. Hỗ trợ **sổ chung đồng bộ thời gian thực** qua Firebase Firestore và **chạy offline khi mất sóng trên đèo**.
 
-## Cấu trúc
+Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
+
+## Tính năng chính
+
+- **Sổ chung thời gian thực (không cần đăng nhập):** bấm **Bật sổ chung** ở góc trên bên phải để tạo mã cung 6 ký tự (ví dụ `K7M4P9`) và gửi link `?cung=K7M4P9` vào nhóm Zalo. Cả đoàn cùng mở, ai ghi xăng / ăn uống là máy mọi người tự nhảy số tức thì.
+- **Chạy offline trên đèo:** mất sóng 4G vẫn mở app và ghi chi tiêu bình thường (lưu tạm vào IndexedDB trên máy); vừa có sóng trở lại app tự đồng bộ lên đám mây mà không đè dữ liệu của người khác.
+- **Nhập tiền gõ tắt:** `150k`, `1.5tr`, `1.500.000` đều hiểu.
+- **Tối ưu chuyển khoản:** tự gom công nợ để số lệnh chuyển khoản cuối chuyến là ít nhất.
+
+## Cấu trúc dự án
 
 | File | Vai trò |
 |---|---|
-| `index.html` | Toàn bộ giao diện và logic |
-| `manifest.webmanifest` | Tên app, icon, màu, chế độ toàn màn hình |
-| `sw.js` | Lưu app để chạy offline |
-| `icons/` | Icon app (tạo bằng `tools/make-icons.ps1`) |
+| `index.html` | Giao diện phong cách Biker + logic chia tiền + đồng bộ Firestore |
+| `manifest.webmanifest` | Cấu hình PWA cài ra màn hình chính điện thoại |
+| `sw.js` | Service Worker lưu app, font và Firebase SDK để chạy offline |
+| `firestore.rules` | Quy tắc bảo mật Firestore (chống dò danh sách cung, kiểm tra schema) |
+| `firebase.json` / `.firebaserc` | Cấu hình project Firebase (`chot-cung-biker-65`, cụm `asia-southeast1`) |
+| `icons/` | Bộ icon bát giác Biker (tạo từ `tools/make-icons.ps1`) |
 
-## Đưa app lên điện thoại
+## Cập nhật code lên GitHub Pages
 
-Điện thoại chỉ cài được PWA khi app chạy qua link **https**. App này đưa lên GitHub Pages (miễn phí):
-
-1. Repo GitHub: https://github.com/johnwalker65/tour-fee-cal
-2. Đẩy code lên:
+Mỗi khi chỉnh sửa giao diện hoặc tính năng:
+1. Tăng `VERSION` trong `sw.js` để điện thoại nhận bản mới.
+2. Đẩy lên GitHub:
    ```powershell
-   git remote add origin https://github.com/johnwalker65/tour-fee-cal.git
-   git push -u origin main
+   git add -A
+   git commit -m "Cap nhat"
+   git push
    ```
-3. Trên trang repo GitHub: vào **Settings → Pages**, mục **Source** chọn **Deploy from a branch**, mục **Branch** chọn `main` và `/ (root)` rồi bấm **Save**.
-   Khoảng 1 phút sau app chạy ở https://johnwalker65.github.io/tour-fee-cal/
-4. Mở link đó trên điện thoại:
-   - **Android (Chrome):** bấm tên chuyến đi ở trên cùng, chọn "Cài app lên màn hình chính". Hoặc menu ⋮, chọn "Thêm vào màn hình chính".
-   - **iPhone (Safari):** nút Chia sẻ, chọn "Thêm vào MH chính".
-5. Gửi link cho cả nhóm, ai cũng cài được.
-
-Mỗi lần sửa code: tăng `VERSION` trong `sw.js`, rồi chạy `git add -A`, `git commit -m "Cap nhat"`, `git push`. GitHub Pages tự cập nhật sau khoảng 1 phút.
-
-## Muốn có file APK
-
-Sau khi đã có link https, vào https://www.pwabuilder.com, dán link, chọn Android, tải file APK về cài. Không cần Android Studio.
-
-## Lưu ý
-
-- Dữ liệu nằm trong máy từng người. Muốn chuyển cho người khác: bấm tên chuyến, chọn "Xuất file", gửi qua Zalo, người kia chọn "Nhập file".
-- Xoá dữ liệu trình duyệt/gỡ app sẽ mất dữ liệu, nên xuất file sau mỗi chuyến.
+3. Nếu có sửa `firestore.rules`, triển khai lại luật lên Firebase:
+   ```powershell
+   npx.cmd -y firebase-tools@latest deploy --only firestore:rules
+   ```

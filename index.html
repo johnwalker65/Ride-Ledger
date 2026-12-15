@@ -47,7 +47,7 @@
   button{cursor:pointer}
   :focus-visible{outline:2px solid var(--tach);outline-offset:2px}
 
-  .display,h1,h2,.odometer-val,.item-amt,.btn,.fab,.transfer .amt{
+  .display,h1,h2,.odometer-val,.item-amt,.btn,.fab,.transfer .amt,.room-code{
     font-family:"Chakra Petch","Be Vietnam Pro",sans-serif;
   }
 
@@ -65,11 +65,11 @@
     background:repeating-linear-gradient(-55deg, var(--amber) 0 10px, #191B21 10px 20px);
     opacity:.85;
   }
-  .cockpit-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cockpit-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .trip-btn{
     display:inline-flex;align-items:center;gap:8px;
     background:var(--asphalt);border:1.5px solid var(--edge);
-    color:var(--chrome);padding:7px 12px;text-align:left;max-width:100%;
+    color:var(--chrome);padding:7px 11px;text-align:left;min-width:0;flex:1;
     border-radius:6px;
   }
   .trip-btn:active{border-color:var(--amber)}
@@ -79,11 +79,24 @@
     padding:2px 6px;border-radius:3px;flex:0 0 auto;
   }
   .trip-btn h1{
-    margin:0;font-size:20px;font-weight:700;
+    margin:0;font-size:19px;font-weight:700;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .trip-btn svg{flex:0 0 auto;color:var(--amber)}
-  .crew-count{font-size:13px;color:var(--pewter);white-space:nowrap;font-weight:500}
+
+  /* Live Sync Pill */
+  .sync-pill{
+    display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+    background:var(--asphalt);border:1.5px solid var(--edge);border-radius:6px;
+    padding:7px 10px;font-size:12px;font-weight:600;color:var(--pewter);
+    min-height:40px;
+  }
+  .sync-pill:active{border-color:var(--amber)}
+  .sync-pill.live{border-color:rgba(63,185,80,.5);color:var(--chrome)}
+  .sync-pill.pending{border-color:rgba(255,184,0,.55);color:var(--tach)}
+  .led{width:8px;height:8px;border-radius:50%;background:#5E6575;flex:0 0 auto}
+  .sync-pill.live .led{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .sync-pill.pending .led{background:var(--tach);box-shadow:0 0 8px var(--tach)}
 
   .gauges{
     display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
@@ -93,7 +106,7 @@
     padding:7px 10px;border-radius:4px;
   }
   .gauge-cell.primary{border-left-color:var(--amber)}
-  .gauge-label{font-size:12px;color:var(--pewter);line-height:1.2}
+  .gauge-label{display:flex;justify-content:space-between;font-size:12px;color:var(--pewter);line-height:1.2}
   .odometer-val{
     font-size:19px;font-weight:700;color:var(--chrome);
     font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px;
@@ -135,7 +148,7 @@
   .item-amt{font-size:17px;font-weight:700;color:var(--chrome);font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .empty{
-    text-align:center;padding:40px 20px;color:var(--pewter);
+    text-align:center;padding:38px 20px;color:var(--pewter);
     background:var(--iron);border:1px dashed var(--edge);border-radius:8px;
   }
   .empty svg{width:44px;height:44px;color:var(--amber);margin-bottom:10px;opacity:.9}
@@ -149,6 +162,7 @@
     clip-path:var(--chamfer-sm);
   }
   .btn:active{filter:brightness(.92)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.block{width:100%}
   .btn.ghost{
     background:var(--steel);color:var(--chrome);
@@ -206,6 +220,10 @@
     font-family:"Chakra Petch",sans-serif;
     font-size:30px;font-weight:700;color:var(--tach);padding:10px 14px;
   }
+  .code-input{
+    font-family:"Chakra Petch",sans-serif;
+    font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  }
   .preview{font-size:13px;color:var(--amber);margin-top:5px;min-height:20px}
   .row{display:flex;gap:10px}
   .row > .grow{flex:1}
@@ -242,7 +260,7 @@
   }
   .icon-btn:active{background:var(--steel);color:var(--chrome)}
 
-  /* The One Memorable Element: Riveted Garage Work-Order Plate ("Phiếu chốt cung") */
+  /* Riveted Garage Work-Order Plate ("Phiếu chốt cung") */
   .work-plate{
     position:relative;
     background:linear-gradient(180deg, #22252F 0%, #191B22 100%);
@@ -301,6 +319,25 @@
     color:var(--green);padding:12px 14px;border-radius:6px;font-weight:500;
   }
 
+  /* Shared Room Plate inside Sync Sheet */
+  .room-box{
+    background:var(--asphalt);border:1.5px solid var(--amber);
+    padding:16px;border-radius:8px;text-align:center;margin-bottom:14px;
+  }
+  .room-code{
+    font-size:34px;font-weight:700;color:var(--tach);
+    letter-spacing:.14em;line-height:1.2;margin:4px 0;
+  }
+  .room-url{
+    font-size:12px;color:var(--pewter);word-break:break-all;
+    background:var(--iron);padding:8px 10px;border-radius:4px;margin-top:8px;
+  }
+  .tag-cloud{
+    display:inline-block;font-size:11px;font-weight:600;
+    padding:1px 7px;border-radius:4px;margin-left:6px;
+    background:rgba(63,185,80,.16);color:var(--green);vertical-align:middle;
+  }
+
   /* Bottom sheet */
   dialog.sheet{
     border:1px solid var(--edge);border-bottom:none;padding:0;margin:auto auto 0;
@@ -325,6 +362,7 @@
   }
   .trip-opt[aria-current="true"]{border-color:var(--amber);background:rgba(255,122,26,.1)}
   .trip-opt .muted{font-size:13px}
+  .divider{border:none;border-top:1px solid var(--edge);margin:18px 0}
   .stack > * + *{margin-top:10px}
   .hint{font-size:13px;color:var(--pewter)}
 
@@ -347,15 +385,18 @@
         <h1 id="tripTitle">Chuyến đi</h1>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <span class="crew-count" id="crewCount">0 tay lái</span>
+      <button class="sync-pill" id="syncBtn" aria-haspopup="dialog">
+        <span class="led" aria-hidden="true"></span>
+        <span id="syncLabel">Sổ chung</span>
+      </button>
     </div>
     <div class="gauges">
       <div class="gauge-cell">
-        <div class="gauge-label">Tổng cả cung</div>
+        <div class="gauge-label"><span>Tổng cả cung</span><span id="crewCount">0 tay lái</span></div>
         <div class="odometer-val" id="gaugeTotal">0đ</div>
       </div>
       <div class="gauge-cell primary">
-        <div class="gauge-label">Bình quân mỗi xe</div>
+        <div class="gauge-label"><span>Bình quân mỗi xe</span></div>
         <div class="odometer-val" id="gaugePer">0đ</div>
       </div>
     </div>
@@ -432,6 +473,16 @@
   </form>
 </dialog>
 
+<!-- Live Cloud Sync sheet -->
+<dialog class="sheet" id="syncSheet" aria-labelledby="syncSheetTitle">
+  <div class="sheet-head">
+    <h2 id="syncSheetTitle">Sổ chung trực tuyến</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body" id="syncBody"></div>
+</dialog>
+
 <!-- Trip sheet -->
 <dialog class="sheet" id="tripSheet" aria-labelledby="tripSheetTitle">
   <div class="sheet-head">
@@ -441,24 +492,28 @@
   </div>
   <div class="sheet-body">
     <div id="tripList"></div>
-    <form id="newTripForm" class="row" style="margin:6px 0 20px">
+    <form id="newTripForm" class="row" style="margin:6px 0 14px">
       <input class="input grow" id="newTripName" placeholder="Tên cung mới, ví dụ: Hà Giang 4N3Đ" autocomplete="off" aria-label="Tên cung mới">
       <button class="btn" type="submit">Tạo</button>
     </form>
 
+    <form id="joinQuickForm" class="row" style="margin-bottom:20px">
+      <input class="input code-input grow" id="joinQuickCode" placeholder="NHẬP MÃ CUNG (VD: K7M4P9)" maxlength="12" autocomplete="off" aria-label="Nhập mã cung">
+      <button class="btn ghost" type="submit">Vào cung</button>
+    </form>
+
     <div class="field">
       <label for="renameTrip">Đổi tên cung đang mở</label>
-      <input class="input" id="renameTrip" autocomplete="off">
+      <input class="input" id="renameTrip" maxlength="120" autocomplete="off">
     </div>
 
     <div class="stack">
       <button class="btn mango block" id="installBtn" hidden>Cài app lên màn hình chính</button>
       <p class="hint" id="iosHint" hidden>Trên iPhone: bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính" để cài app.</p>
-      <button class="btn ghost block" id="exportBtn">Xuất file cung này</button>
+      <button class="btn ghost block" id="exportBtn">Xuất file dự phòng (.json)</button>
       <button class="btn ghost block" id="importBtn">Nhập file cung đường</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn danger block" id="deleteTripBtn">Xoá cung này</button>
-      <p class="hint">Dữ liệu lưu ngay trên máy này. Muốn chuyển cho anh em trong đoàn, dùng "Xuất file" rồi người kia "Nhập file".</p>
     </div>
   </div>
 </dialog>
@@ -467,6 +522,14 @@
 
 <script>
 const KEY = 'chia-tien-tour-v2';
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBbtlJuF9INhYyjG7iFf26AGFuIIJm9OPE",
+  authDomain: "chot-cung-biker-65.firebaseapp.com",
+  projectId: "chot-cung-biker-65",
+  storageBucket: "chot-cung-biker-65.firebasestorage.app",
+  messagingSenderId: "800470422506",
+  appId: "1:800470422506:web:ecd854d8bf27b1a75cd893"
+};
 
 const ICONS = {
   fuel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V5a2 2 0 012-2h7a2 2 0 012 2v15M3 20h13M7 7h5v4H7z"/><path d="M15 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V9l-2.5-2.5"/></svg>',
@@ -485,22 +548,32 @@ const CATS = [
   {name:'Cà phê / Trạm', svg:ICONS.coffee},
   {name:'Vé / Khác', svg:ICONS.ticket}
 ];
-
 const LEGACY_SVG = {
-  'Di chuyển': ICONS.fuel,
-  'Ở': ICONS.camp,
-  'Vé tham quan': ICONS.ticket,
-  'Vui chơi': ICONS.coffee,
-  'Khác': ICONS.ticket
+  'Di chuyển': ICONS.fuel, 'Ở': ICONS.camp, 'Vé tham quan': ICONS.ticket,
+  'Vui chơi': ICONS.coffee, 'Khác': ICONS.ticket
 };
 const catSvg = n => (CATS.find(c => c.name === n)?.svg) || LEGACY_SVG[n] || ICONS.ticket;
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const genRoomCode = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const arr = new Uint8Array(6);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, b => chars[b % chars.length]).join('');
+};
+const validRoomCode = c => /^[A-Z2-9]{6,12}$/.test(c);
+
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-const newTrip = name => ({id: uid(), name, members: [], expenses: [], created: Date.now()});
+const newTrip = (name, code = null) => ({id: uid(), code, name, members: [], expenses: [], created: Date.now()});
+const shareUrl = code => {
+  const u = new URL(location.href);
+  u.search = '?cung=' + code;
+  u.hash = '';
+  return u.toString();
+};
 
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.trips && s.trips.length) return s; } catch {}
@@ -514,6 +587,196 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const trip = () => state.trips.find(t => t.id === state.currentId) || state.trips[0];
 const nameOf = id => (trip().members.find(m => m.id === id) || {name: '(đã xoá)'}).name;
 
+/* ---------- Cloud Sync Engine (Firestore + IndexedDB Offline Queue) ---------- */
+let fb = null;
+let activeSyncCode = null;
+let unsubs = [];
+let pendingState = {trip: false, members: false, expenses: false};
+let isOnline = navigator.onLine;
+window.addEventListener('online', () => { isOnline = true; updateSyncPill(); });
+window.addEventListener('offline', () => { isOnline = false; updateSyncPill(); });
+
+function extractCodeInput(raw) {
+  const str = (raw || '').trim();
+  try {
+    if (str.includes('cung=')) {
+      const m = str.match(/[?&]cung=([A-Za-z0-9]+)/i);
+      if (m) return m[1].toUpperCase();
+    }
+  } catch {}
+  return str.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+// Check URL ?cung=XXXXXX on startup
+(function checkUrlRoom() {
+  const raw = new URLSearchParams(location.search).get('cung');
+  if (!raw) return;
+  const code = raw.trim().toUpperCase();
+  if (!validRoomCode(code)) return;
+  let existing = state.trips.find(x => x.code === code);
+  if (!existing) {
+    existing = newTrip('Cung ' + code, code);
+    state.trips.push(existing);
+  }
+  state.currentId = existing.id;
+  save();
+})();
+
+function updateSyncPill() {
+  const t = trip();
+  const btn = $('syncBtn');
+  const lbl = $('syncLabel');
+  btn.classList.remove('live', 'pending');
+  if (!t.code) {
+    lbl.textContent = 'Bật sổ chung';
+    return;
+  }
+  const hasPending = !isOnline || !fb || pendingState.trip || pendingState.members || pendingState.expenses;
+  if (hasPending) {
+    btn.classList.add('pending');
+    lbl.textContent = (!isOnline ? 'Offline ' : 'Đồng bộ ') + t.code;
+  } else {
+    btn.classList.add('live');
+    lbl.textContent = t.code;
+  }
+  if ($('syncSheet').open) renderSyncSheet();
+}
+
+function stopSync() {
+  unsubs.forEach(fn => { try { fn(); } catch {} });
+  unsubs = [];
+  activeSyncCode = null;
+  pendingState = {trip: false, members: false, expenses: false};
+}
+
+function attachSync(code) {
+  if (!fb || !code) { stopSync(); updateSyncPill(); return; }
+  if (activeSyncCode === code) return;
+  stopSync();
+  activeSyncCode = code;
+  updateSyncPill();
+
+  const tripRef = fb.doc(fb.db, 'trips', code);
+  const memCol = fb.collection(fb.db, 'trips', code, 'members');
+  const expCol = fb.collection(fb.db, 'trips', code, 'expenses');
+
+  unsubs.push(fb.onSnapshot(tripRef, {includeMetadataChanges: true}, snap => {
+    const t = state.trips.find(x => x.code === code);
+    if (!t) return;
+    pendingState.trip = snap.metadata.hasPendingWrites;
+    if (snap.exists()) {
+      const d = snap.data();
+      if (d.name && document.activeElement !== $('renameTrip')) {
+        t.name = d.name;
+        if ($('tripSheet').open) $('renameTrip').value = t.name;
+      }
+      if (d.created) t.created = d.created;
+      render(true);
+    } else if (!snap.metadata.fromCache) {
+      // Room doesn't exist on server yet -> create initial room doc from local state
+      pushTripMeta(t);
+    }
+    updateSyncPill();
+  }, () => updateSyncPill()));
+
+  unsubs.push(fb.onSnapshot(memCol, {includeMetadataChanges: true}, snap => {
+    const t = state.trips.find(x => x.code === code);
+    if (!t) return;
+    pendingState.members = snap.metadata.hasPendingWrites;
+    t.members = snap.docs
+      .map(d => ({id: d.id, name: d.data().name, created: d.data().created || 0}))
+      .sort((a, b) => a.created - b.created);
+    render(true);
+    updateSyncPill();
+  }, () => updateSyncPill()));
+
+  unsubs.push(fb.onSnapshot(expCol, {includeMetadataChanges: true}, snap => {
+    const t = state.trips.find(x => x.code === code);
+    if (!t) return;
+    pendingState.expenses = snap.metadata.hasPendingWrites;
+    t.expenses = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    render(true);
+    updateSyncPill();
+  }, () => updateSyncPill()));
+}
+
+async function pushTripMeta(t) {
+  if (!fb || !t.code) return;
+  const cleanName = (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường';
+  await fb.setDoc(fb.doc(fb.db, 'trips', t.code), {
+    name: cleanName,
+    created: Number(t.created) || Date.now(),
+    updatedAt: Date.now()
+  });
+}
+
+async function uploadFullTripToCloud(t, code) {
+  if (!fb) { toast('Đang tải bộ đồng bộ, thử lại sau 2 giây'); return false; }
+  const batch = fb.writeBatch(fb.db);
+  const cleanName = (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường';
+  const baseTime = Date.now();
+  batch.set(fb.doc(fb.db, 'trips', code), {
+    name: cleanName,
+    created: Number(t.created) || baseTime,
+    updatedAt: baseTime
+  });
+  t.members.forEach((m, idx) => {
+    const created = Number(m.created) || (baseTime + idx);
+    m.created = created;
+    batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), {
+      name: String(m.name || 'Tay lái').trim().slice(0, 60) || 'Tay lái',
+      created
+    });
+  });
+  t.expenses.forEach((e, idx) => {
+    const validSplit = (Array.isArray(e.split) ? e.split : []).filter(Boolean).slice(0, 60);
+    if (!validSplit.length || !(e.amount > 0)) return;
+    batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), {
+      desc: String(e.desc || e.cat || 'Khoản chi').trim().slice(0, 200) || 'Khoản chi',
+      amount: Math.min(10000000000, Math.round(e.amount)),
+      payer: String(e.payer).slice(0, 40),
+      cat: String(e.cat || 'Vé / Khác').slice(0, 40),
+      split: validSplit,
+      date: String(e.date || '').slice(0, 16),
+      ts: Number(e.ts) || (baseTime + idx)
+    });
+  });
+  t.code = code;
+  save();
+  attachSync(code);
+  await batch.commit();
+  return true;
+}
+
+async function initFirebase() {
+  if (location.protocol === 'file:') return;
+  try {
+    const [{initializeApp}, fs] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js')
+    ]);
+    const app = initializeApp(FIREBASE_CONFIG);
+    let db;
+    try {
+      db = fs.initializeFirestore(app, {
+        localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})
+      });
+    } catch {
+      db = fs.getFirestore(app);
+    }
+    fb = {
+      db, doc: fs.doc, collection: fs.collection, setDoc: fs.setDoc,
+      deleteDoc: fs.deleteDoc, onSnapshot: fs.onSnapshot,
+      writeBatch: fs.writeBatch, getDoc: fs.getDoc
+    };
+    if (trip().code) attachSync(trip().code);
+    updateSyncPill();
+  } catch {
+    updateSyncPill();
+  }
+}
+
+/* ---------- Math & Formatting ---------- */
 function parseAmount(raw) {
   let s = raw.trim().toLowerCase().replace(/\s|đ|vnd/g, '');
   if (!s) return NaN;
@@ -566,19 +829,34 @@ const dayLabel = d => {
 };
 
 /* ---------- Render ---------- */
-function render() {
+function syncUrlBar(t) {
+  if (location.protocol === 'file:') return;
+  const target = t.code ? '?cung=' + t.code : location.pathname;
+  const current = location.search ? location.search : location.pathname;
+  if (t.code ? location.search !== '?cung=' + t.code : location.search !== '') {
+    try { history.replaceState(null, '', target); } catch {}
+  }
+}
+
+function render(fromSnapshot = false) {
   const t = trip(); const {bal, total, cats} = compute(t); const n = t.members.length;
   $('tripTitle').textContent = t.name;
   $('crewCount').textContent = `${n} tay lái`;
   $('gaugeTotal').textContent = fmt(total);
   $('gaugePer').textContent = n ? fmt(total / n) : '0đ';
 
+  syncUrlBar(t);
+  if (!fromSnapshot) {
+    if (t.code) attachSync(t.code); else stopSync();
+  }
+  updateSyncPill();
+
   // Expenses
   const ev = $('view-expenses');
   if (!t.expenses.length) {
     const motoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l3 4.5h2.5M13 6h3l2.5 11.5M8 10l-2-3H4"/></svg>';
     ev.innerHTML = n
-      ? `<div class="empty">${motoSvg}<strong>Chưa ghi chặng chi nào</strong>Bấm nút + màu cam ở góc dưới để ghi xăng, ăn uống, nghỉ đêm...</div>`
+      ? `<div class="empty">${motoSvg}<strong>Chưa ghi chặng chi nào</strong>Bấm nút + màu cam ở góc dưới để ghi xăng, ăn uống, nghỉ đêm...${t.code ? '<br><span class="muted">Sổ chung ' + esc(t.code) + ' đang bật, ai nhập là cả đoàn thấy ngay.</span>' : ''}</div>`
       : `<div class="empty">${motoSvg}<strong>Chưa có anh em nào trong đoàn</strong>Thêm danh sách đội xe trước rồi mới chia tiền dọc đường được.<br><button class="btn" data-goto="members">Lập đội xe</button></div>`;
   } else {
     const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.ts - a.ts);
@@ -588,7 +866,7 @@ function render() {
       const sum = list.reduce((s, e) => s + e.amount, 0);
       return `<div class="day"><span>${dayLabel(d)}</span><span>${fmt(sum)}</span></div><div class="list">${list.map(e => {
         const all = e.split.length === n;
-        return `<button class="item" data-edit="${e.id}">
+        return `<button class="item" data-edit="${esc(e.id)}">
           <span class="cat-dot" aria-hidden="true">${catSvg(e.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(e.desc)}</span>
           <span class="item-sub">${esc(nameOf(e.payer))} chi, ${all ? 'chia cả đoàn' : 'chia ' + e.split.length + ' người'}</span></span>
@@ -600,7 +878,7 @@ function render() {
   // Members
   $('memberList').innerHTML = n ? `<h2>Đội hình (${n} tay lái)</h2>` + t.members.map(m => `
     <div class="member"><span class="who"><span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>${esc(m.name)}</span>
-    <button class="icon-btn" data-del-member="${m.id}" aria-label="Xoá ${esc(m.name)}">
+    <button class="icon-btn" data-del-member="${esc(m.id)}" aria-label="Xoá ${esc(m.name)}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
     : `<div class="muted">Chưa có ai trong đoàn. Nhập tên từng người ở ô phía trên.</div>`;
 
@@ -609,7 +887,7 @@ function render() {
   const catEntries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
   $('view-summary').innerHTML = `
     <div class="work-plate">
-      <div class="rivets"><span class="rivet-dot"></span><span>Phiếu chốt cung</span><span class="rivet-dot"></span></div>
+      <div class="rivets"><span class="rivet-dot"></span><span>Phiếu chốt cung${t.code ? ' • Mã ' + esc(t.code) : ''}</span><span class="rivet-dot"></span></div>
       <div class="muted">Bình quân mỗi tay lái</div>
       <div class="per">${n ? fmt(total / n) : '0đ'} <small>/ người</small></div>
       <div class="muted" style="margin:4px 0 14px">Tổng cung ${fmt(total)} cho ${n} tay lái (${t.expenses.length} khoản)</div>
@@ -648,16 +926,74 @@ function go(tab) {
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
 
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2000); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- Live Sync Sheet UI ---------- */
+function renderSyncSheet() {
+  const t = trip();
+  const body = $('syncBody');
+  if (!t.code) {
+    body.innerHTML = `
+      <p class="muted" style="margin-top:0">Biến cung <strong>${esc(t.name)}</strong> thành sổ chung để cả đoàn cùng mở trên điện thoại, ai ghi xăng hay ăn uống là máy mọi người tự nhảy số theo thời gian thực. Mất sóng trên đèo vẫn ghi được, có 4G tự đồng bộ lên.</p>
+      <div class="stack">
+        <button class="btn block" id="enableCloudBtn">Tạo mã sổ chung cho cung này</button>
+      </div>
+      <hr class="divider">
+      <div class="field" style="margin-bottom:0">
+        <label for="syncJoinInput">Hoặc vào sổ chung bạn bè đã tạo</label>
+        <form id="syncJoinForm" class="row">
+          <input class="input code-input grow" id="syncJoinInput" placeholder="MÃ CUNG (VD: K7M4P9)" maxlength="60" autocomplete="off">
+          <button class="btn ghost" type="submit">Vào</button>
+        </form>
+      </div>`;
+  } else {
+    const url = shareUrl(t.code);
+    const hasPending = !isOnline || !fb || pendingState.trip || pendingState.members || pendingState.expenses;
+    body.innerHTML = `
+      <div class="room-box">
+        <div class="muted">Mã cung của đoàn</div>
+        <div class="room-code">${esc(t.code)}</div>
+        <div style="font-size:13px;color:${hasPending ? 'var(--tach)' : 'var(--green)'};font-weight:600">
+          ${!isOnline ? 'Đang mất mạng — vẫn ghi bình thường, có sóng tự đẩy lên' : hasPending ? 'Đang đồng bộ dữ liệu lên đám mây...' : 'Đang kết nối trực tuyến thời gian thực'}
+        </div>
+        <div class="room-url">${esc(url)}</div>
+      </div>
+      <div class="stack">
+        <button class="btn block" id="shareLinkBtn">Gửi link mời cả đoàn vào sổ</button>
+        <button class="btn ghost block" id="copyCodeBtn">Sao chép mã cung (${esc(t.code)})</button>
+        <button class="btn danger block" id="unlinkCloudBtn">Ngắt sổ chung (chỉ giữ bản riêng trên máy)</button>
+      </div>
+      <p class="hint" style="margin-top:12px">Mẹo: trên iPhone nếu cài app ra màn hình chính, mở app lên rồi nhập mã <strong>${esc(t.code)}</strong> một lần là lần sau mở icon tự đồng bộ luôn.</p>`;
+  }
+}
+$('syncBtn').addEventListener('click', () => { renderSyncSheet(); $('syncSheet').showModal(); });
+
+function joinByCode(rawInput) {
+  const code = extractCodeInput(rawInput);
+  if (!validRoomCode(code)) { toast('Mã cung gồm 6-12 chữ/số (không có 0, 1, I, O)'); return; }
+  let target = state.trips.find(x => x.code === code);
+  if (!target) {
+    target = newTrip('Cung ' + code, code);
+    state.trips.push(target);
+  }
+  state.currentId = target.id;
+  $('syncSheet').close(); $('tripSheet').close();
+  render(); go('expenses');
+  toast('Đã vào sổ chung ' + code);
+}
 
 /* ---------- Members ---------- */
 $('memberForm').addEventListener('submit', e => {
   e.preventDefault();
-  const t = trip(), name = $('memberName').value.trim();
+  const t = trip(), name = $('memberName').value.trim().slice(0, 60);
   if (!name) return;
   if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('Tên này đã có trong đoàn'); return; }
-  t.members.push({id: uid(), name});
-  $('memberName').value = ''; render(); $('memberName').focus();
+  const member = {id: uid(), name, created: Date.now()};
+  t.members.push(member);
+  $('memberName').value = ''; render(true); $('memberName').focus();
+  if (fb && t.code) {
+    fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', member.id), {name: member.name, created: member.created});
+  }
 });
 
 /* ---------- Expense sheet ---------- */
@@ -691,7 +1027,7 @@ function openExpense(id) {
 }
 function updatePreview() {
   const v = $('expAmount').value, n = parseAmount(v);
-  $('amountPreview').textContent = !v ? 'Gõ tắt được: 150k, 1.5tr' : n ? '= ' + fmt(n) : 'Số tiền chưa đúng';
+  $('amountPreview').textContent = !v ? 'Gõ tắt được: 150k, 1.5tr' : n > 10000000000 ? 'Số tiền tối đa 10 tỷ' : n ? '= ' + fmt(n) : 'Số tiền chưa đúng';
 }
 $('expAmount').addEventListener('input', updatePreview);
 $('fab').addEventListener('click', () => openExpense());
@@ -703,41 +1039,118 @@ $('expForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
   const amount = parseAmount($('expAmount').value);
-  const cat = document.querySelector('#catPills input:checked')?.value || 'Vé / Khác';
+  const cat = (document.querySelector('#catPills input:checked')?.value || 'Vé / Khác').slice(0, 40);
   const payer = document.querySelector('#payerPills input:checked')?.value;
-  const split = [...document.querySelectorAll('#splitPills input:checked')].map(i => i.value);
-  if (!amount) { toast('Nhập số tiền, ví dụ 250000 hoặc 250k'); $('expAmount').focus(); return; }
+  const split = [...document.querySelectorAll('#splitPills input:checked')].map(i => i.value).slice(0, 60);
+  if (!amount || amount > 10000000000) { toast('Nhập số tiền hợp lệ, ví dụ 250000 hoặc 250k'); $('expAmount').focus(); return; }
   if (!payer) { toast('Chọn người trả'); return; }
   if (!split.length) { toast('Chọn ít nhất 1 người để chia'); return; }
-  const data = {desc: $('expDesc').value.trim() || cat, amount, payer, cat, split, date: $('expDate').value};
-  if (editingId) Object.assign(t.expenses.find(x => x.id === editingId), data);
-  else t.expenses.push({id: uid(), ts: Date.now(), ...data});
+  const desc = ($('expDesc').value.trim() || cat).slice(0, 200);
+  const date = String($('expDate').value || '').slice(0, 16);
+  let expObj;
+  if (editingId) {
+    expObj = t.expenses.find(x => x.id === editingId);
+    if (expObj) Object.assign(expObj, {desc, amount, payer, cat, split, date});
+  } else {
+    expObj = {id: uid(), ts: Date.now(), desc, amount, payer, cat, split, date};
+    t.expenses.push(expObj);
+  }
   localStorage.setItem(KEY + ':lastPayer', payer);
-  $('expSheet').close(); render(); toast(editingId ? 'Đã lưu thay đổi' : 'Đã ghi khoản chi');
+  $('expSheet').close(); render(true); toast(editingId ? 'Đã lưu thay đổi' : 'Đã ghi khoản chi');
+  if (fb && t.code && expObj) {
+    fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), {
+      desc: expObj.desc, amount: expObj.amount, payer: expObj.payer,
+      cat: expObj.cat, split: expObj.split, date: expObj.date, ts: Number(expObj.ts) || Date.now()
+    });
+  }
 });
 $('expDelete').addEventListener('click', () => {
   if (!confirm('Xoá khoản chi này?')) return;
-  const t = trip(); t.expenses = t.expenses.filter(x => x.id !== editingId);
-  $('expSheet').close(); render(); toast('Đã xoá khoản chi');
+  const t = trip(), delId = editingId;
+  t.expenses = t.expenses.filter(x => x.id !== delId);
+  $('expSheet').close(); render(true); toast('Đã xoá khoản chi');
+  if (fb && t.code && delId) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', delId));
 });
 
-/* ---------- Global clicks ---------- */
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-edit],[data-del-member],[data-goto],[data-close],[data-trip],#shareBtn');
+/* ---------- Global clicks & Sync actions ---------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-edit],[data-del-member],[data-goto],[data-close],[data-trip],#shareBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn');
   if (!el) return;
   if (el.dataset.edit) openExpense(el.dataset.edit);
   else if (el.dataset.goto) go(el.dataset.goto);
   else if ('close' in el.dataset) el.closest('dialog').close();
   else if (el.dataset.trip) { state.currentId = el.dataset.trip; $('tripSheet').close(); render(); go('expenses'); }
   else if (el.id === 'shareBtn') shareResult();
+  else if (el.id === 'enableCloudBtn') {
+    el.disabled = true; el.textContent = 'Đang tạo sổ chung...';
+    const code = genRoomCode();
+    const ok = await uploadFullTripToCloud(trip(), code);
+    if (ok) { renderSyncSheet(); render(true); toast('Đã bật sổ chung mã ' + code); }
+    else { el.disabled = false; el.textContent = 'Tạo mã sổ chung cho cung này'; }
+  }
+  else if (el.id === 'shareLinkBtn') {
+    const t = trip(), url = shareUrl(t.code);
+    const msg = `🏍️ Sổ chi tiêu chung cung "${t.name}" (Mã: ${t.code})\nAnh em bấm link này để xem & nhập chi phí trực tiếp:\n${url}`;
+    if (navigator.share) { try { await navigator.share({title: t.name, text: msg}); return; } catch (err) { if (err.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); toast('Đã sao chép link sổ chung, dán vào nhóm Zalo là xong'); }
+    catch { prompt('Sao chép link sổ chung:', url); }
+  }
+  else if (el.id === 'copyCodeBtn') {
+    const code = trip().code;
+    try { await navigator.clipboard.writeText(code); toast('Đã sao chép mã ' + code); }
+    catch { prompt('Mã cung:', code); }
+  }
+  else if (el.id === 'unlinkCloudBtn') {
+    const t = trip();
+    if (!confirm(`Ngắt kết nối máy này khỏi sổ chung ${t.code}? Bản dữ liệu hiện tại vẫn giữ riêng trên máy này.`)) return;
+    stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Đã chuyển về chế độ lưu riêng trên máy');
+  }
   else if (el.dataset.delMember) {
     const t = trip(), m = el.dataset.delMember;
     const used = t.expenses.some(ex => ex.payer === m || ex.split.includes(m));
     if (!confirm(used ? `${nameOf(m)} đã có trong các khoản chi. Xoá người này sẽ xoá luôn khoản họ trả và chia lại phần còn lại. Tiếp tục?` : `Xoá ${nameOf(m)} khỏi đoàn?`)) return;
-    t.expenses = t.expenses.filter(ex => ex.payer !== m).map(ex => ({...ex, split: ex.split.filter(id => id !== m)})).filter(ex => ex.split.length);
-    t.members = t.members.filter(x => x.id !== m); render();
+    const removedExpIds = [];
+    const updatedExps = [];
+    t.expenses = t.expenses.filter(ex => {
+      if (ex.payer === m) { removedExpIds.push(ex.id); return false; }
+      return true;
+    }).map(ex => {
+      if (ex.split.includes(m)) {
+        const nextSplit = ex.split.filter(id => id !== m);
+        if (!nextSplit.length) { removedExpIds.push(ex.id); return null; }
+        const copy = {...ex, split: nextSplit};
+        updatedExps.push(copy);
+        return copy;
+      }
+      return ex;
+    }).filter(Boolean);
+    t.members = t.members.filter(x => x.id !== m);
+    render(true);
+    if (fb && t.code) {
+      const batch = fb.writeBatch(fb.db);
+      batch.delete(fb.doc(fb.db, 'trips', t.code, 'members', m));
+      removedExpIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'expenses', id)));
+      updatedExps.forEach(ex => batch.set(fb.doc(fb.db, 'trips', t.code, 'expenses', ex.id), {
+        desc: ex.desc, amount: ex.amount, payer: ex.payer, cat: ex.cat,
+        split: ex.split, date: String(ex.date || ''), ts: Number(ex.ts) || Date.now()
+      }));
+      batch.commit();
+    }
   }
 });
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'syncJoinForm') {
+    e.preventDefault();
+    joinByCode($('syncJoinInput').value);
+  }
+});
+$('joinQuickForm').addEventListener('submit', e => {
+  e.preventDefault();
+  joinByCode($('joinQuickCode').value);
+  $('joinQuickCode').value = '';
+});
+
 document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
 /* ---------- Share ---------- */
@@ -747,6 +1160,7 @@ function resultText() {
   t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (${nameOf(e.payer)} chi)\n`);
   const tr = settle(bal);
   s += `\n⚡ Chuyển khoản chốt sổ:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from)} chuyển ${nameOf(x.to)}: ${fmt(x.amount)}`).join('\n') : 'Anh em chi đều nhau, không ai nợ ai.');
+  if (t.code) s += `\n\n🔗 Sổ chung trực tuyến (${t.code}): ${shareUrl(t.code)}`;
   return s;
 }
 async function shareResult() {
@@ -761,38 +1175,56 @@ function openTrips() {
   const t = trip();
   $('tripList').innerHTML = [...state.trips].sort((a, b) => b.created - a.created).map(x => {
     const {total} = compute(x);
-    return `<button class="trip-opt" data-trip="${x.id}" aria-current="${x.id === t.id}">
-      <span><strong>${esc(x.name)}</strong><br><span class="muted">${x.members.length} tay lái, ${x.expenses.length} khoản</span></span>
+    return `<button class="trip-opt" data-trip="${esc(x.id)}" aria-current="${x.id === t.id}">
+      <span><strong>${esc(x.name)}</strong>${x.code ? `<span class="tag-cloud">${esc(x.code)}</span>` : ''}<br><span class="muted">${x.members.length} tay lái, ${x.expenses.length} khoản</span></span>
       <span class="display" style="font-weight:700;color:var(--tach)">${fmt(total)}</span></button>`;
   }).join('');
   $('renameTrip').value = t.name;
+  $('deleteTripBtn').textContent = t.code ? `Rời sổ chung ${t.code} trên máy này` : 'Xoá cung này';
   $('tripSheet').showModal();
 }
 $('tripBtn').addEventListener('click', openTrips);
-$('renameTrip').addEventListener('input', e => { trip().name = e.target.value || 'Cung đường'; render(); });
+
+let renameTimer = null;
+$('renameTrip').addEventListener('input', e => {
+  const t = trip();
+  t.name = (e.target.value || 'Cung đường').slice(0, 120);
+  render(true);
+  if (fb && t.code) {
+    clearTimeout(renameTimer);
+    renameTimer = setTimeout(() => pushTripMeta(t), 400);
+  }
+});
+
 $('newTripForm').addEventListener('submit', e => {
   e.preventDefault();
-  const name = $('newTripName').value.trim() || 'Cung đường mới';
+  const name = ($('newTripName').value.trim() || 'Cung đường mới').slice(0, 120);
   const t = newTrip(name);
   const cur = trip();
   if (cur.members.length && confirm(`Giữ nguyên đội xe ${cur.members.length} người từ "${cur.name}" sang cung mới?`))
-    t.members = cur.members.map(m => ({id: uid(), name: m.name}));
+    t.members = cur.members.map((m, i) => ({id: uid(), name: m.name, created: Date.now() + i}));
   state.trips.push(t); state.currentId = t.id;
   $('newTripName').value = ''; $('tripSheet').close(); render();
   go(t.members.length ? 'expenses' : 'members'); toast(`Đã mở cung "${name}"`);
 });
+
 $('deleteTripBtn').addEventListener('click', () => {
   const t = trip();
-  if (!confirm(`Xoá cung "${t.name}" cùng toàn bộ khoản chi?`)) return;
+  const msg = t.code
+    ? `Gỡ sổ chung "${t.name}" (${t.code}) khỏi máy này? Dữ liệu trên đám mây vẫn giữ cho cả đoàn, khi cần nhập lại mã ${t.code} là vào lại được.`
+    : `Xoá cung "${t.name}" cùng toàn bộ khoản chi trên máy này?`;
+  if (!confirm(msg)) return;
+  if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
   if (!state.trips.length) state.trips.push(newTrip('Cung đường mới'));
   state.currentId = state.trips[0].id;
-  $('tripSheet').close(); render(); go('expenses'); toast('Đã xoá cung đường');
+  $('tripSheet').close(); render(); go('expenses');
+  toast(t.code ? 'Đã rời sổ chung trên máy này' : 'Đã xoá cung đường');
 });
 
 $('exportBtn').addEventListener('click', async () => {
   const t = trip();
-  const json = JSON.stringify({app: 'chia-tien-tour', version: 2, trip: t}, null, 2);
+  const json = JSON.stringify({app: 'chia-tien-tour', version: 2, trip: {...t, code: null}}, null, 2);
   const fname = t.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^\w]+/g, '-').toLowerCase() + '.json';
   const file = new File([json], fname, {type: 'application/json'});
   if (navigator.canShare && navigator.canShare({files: [file]})) {
@@ -826,7 +1258,7 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 
-render(); go('expenses');
+render(); go('expenses'); initFirebase();
 </script>
 </body>
 </html>

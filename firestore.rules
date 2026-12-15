@@ -1,0 +1,118 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper & Domain Validator Functions
+    // =========================================================================
+
+    // Capability-URL room codes: unenumerable uppercase base32-style codes (6-12 chars).
+    function validTripId(tripId) {
+      return tripId is string
+        && tripId.matches('^[A-Z2-9]{6,12}$');
+    }
+
+    // Subcollection document IDs (memberId, expenseId): non-empty bounded string.
+    function validDocId(docId) {
+      return docId is string
+        && docId.size() >= 1
+        && docId.size() <= 40;
+    }
+
+    // Finite non-negative epoch timestamp number (rejects NaN, +/-Infinity, and negatives).
+    function isValidTimestampNum(val) {
+      return (val is int || val is float)
+        && val >= 0
+        && val <= 9007199254740991;
+    }
+
+    // Strict schema validator for /trips/{tripId} (invoked on both create and update).
+    function isValidTrip(data) {
+      return data.keys().hasAll(['name', 'created'])
+        && data.keys().hasOnly(['name', 'created', 'updatedAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && isValidTimestampNum(data.created)
+        && (!('updatedAt' in data) || isValidTimestampNum(data.updatedAt));
+    }
+
+    // Strict schema validator for /trips/{tripId}/members/{memberId} (create and update).
+    function isValidMember(data) {
+      return data.keys().hasAll(['name', 'created'])
+        && data.keys().hasOnly(['name', 'created'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && isValidTimestampNum(data.created);
+    }
+
+    // Strict schema validator for /trips/{tripId}/expenses/{expenseId} (create and update).
+    function isValidExpense(data) {
+      return data.keys().hasAll(['desc', 'amount', 'payer', 'cat', 'split', 'date', 'ts'])
+        && data.keys().hasOnly(['desc', 'amount', 'payer', 'cat', 'split', 'date', 'ts'])
+        && data.desc is string
+        && data.desc.size() >= 1
+        && data.desc.size() <= 200
+        && (data.amount is int || data.amount is float)
+        && data.amount > 0
+        && data.amount <= 10000000000
+        && data.payer is string
+        && data.payer.size() >= 1
+        && data.payer.size() <= 40
+        && data.cat is string
+        && data.cat.size() >= 1
+        && data.cat.size() <= 40
+        && data.split is list
+        && data.split.size() >= 1
+        && data.split.size() <= 60
+        && data.split.join('').size() >= data.split.size()
+        && data.split.join('').size() <= 2400
+        && data.date is string
+        && data.date.size() <= 16
+        && isValidTimestampNum(data.ts);
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    match /trips/{tripId} {
+      // Capability-URL access: clients must know the exact room code; listing is forbidden.
+      allow get: if validTripId(tripId);
+      allow list: if false;
+
+      allow create: if validTripId(tripId) && isValidTrip(request.resource.data);
+      allow update: if validTripId(tripId) && isValidTrip(request.resource.data);
+      allow delete: if validTripId(tripId);
+
+      match /members/{memberId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(memberId)
+          && isValidMember(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(memberId)
+          && isValidMember(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+
+      match /expenses/{expenseId} {
+        allow get, list: if validTripId(tripId);
+        allow create: if validTripId(tripId)
+          && validDocId(expenseId)
+          && isValidExpense(request.resource.data);
+        allow update: if validTripId(tripId)
+          && validDocId(expenseId)
+          && isValidExpense(request.resource.data);
+        allow delete: if validTripId(tripId);
+      }
+    }
+
+    // Default deny for all other paths in the database.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
