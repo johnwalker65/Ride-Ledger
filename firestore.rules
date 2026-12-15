@@ -276,12 +276,19 @@ service cloud.firestore {
 
       match /members/{memberId} {
         allow get, list: if validTripId(tripId);
+        // Anyone may add a member or edit a profile (bike, phone, seat), but the crew role and the
+        // riding position can only be set by the owner and approved editors.
         allow create: if validTripId(tripId)
           && validDocId(memberId)
-          && isValidMember(request.resource.data);
+          && isValidMember(request.resource.data)
+          && (canEditRoute(tripId)
+            || (request.resource.data.get('role', '') == '' && !('pos' in request.resource.data)));
         allow update: if validTripId(tripId)
           && validDocId(memberId)
-          && isValidMember(request.resource.data);
+          && isValidMember(request.resource.data)
+          && (canEditRoute(tripId)
+            || (request.resource.data.get('role', '') == resource.data.get('role', '')
+              && request.resource.data.get('pos', 0) == resource.data.get('pos', 0)));
         allow delete: if validTripId(tripId);
       }
 

@@ -571,6 +571,110 @@
     box-shadow:0 10px 26px rgba(30,43,37,.35);
   }
   .toast.show{opacity:1}
+
+  /* ===== v7 dashboard theme ===== */
+  :root{
+    --bg:#EBEFE9; --soft:#F4F6F2; --soft2:#E3E9E0; --line:#D5DDD1; --line2:#E5EBE1;
+    --ink:#14211C; --muted:#5E6B63; --forest:#1B5E46; --ok:#16803C;
+    --cockpit:#0F211B; --cockpit2:#1A3B2F; --glass:rgba(255,255,255,.09); --glass-line:rgba(255,255,255,.16);
+    --shadow:0 1px 2px rgba(15,33,27,.06),0 10px 26px rgba(15,33,27,.07);
+    --shadow-sm:0 1px 2px rgba(15,33,27,.08);
+    --r:18px;
+  }
+  body{
+    background-color:var(--bg);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520' fill='none' stroke='%23C9D3C4' stroke-width='1.3'%3E%3Cpath d='M260 60c90-6 170 54 186 140 16 88-34 170-126 198-96 29-196-14-226-96C64 218 120 70 260 60z'/%3E%3Cpath d='M262 100c70-4 134 42 146 108 12 70-28 134-100 154-76 21-154-12-178-76-26-70 18-176 132-186z'/%3E%3Cpath d='M264 142c52-2 98 30 106 80 8 52-22 98-76 112-56 14-116-10-132-60-16-52 20-126 102-132z'/%3E%3C/svg%3E"),
+      radial-gradient(700px 320px at 100% 0,rgba(232,89,12,.07),transparent 60%);
+    background-repeat:no-repeat,no-repeat;background-position:right -170px top 230px,0 0;background-attachment:fixed;
+  }
+  header{
+    background:radial-gradient(520px 220px at 90% -20%,rgba(245,158,11,.30),transparent 60%),
+      linear-gradient(160deg,var(--cockpit2) 0%,var(--cockpit) 70%);
+    padding:calc(10px + var(--safe-t)) 14px 18px;border-radius:0 0 26px 26px;
+    box-shadow:0 10px 28px rgba(15,33,27,.28);
+  }
+  header::after{display:none}
+  header{position:relative}
+  .trip-btn,.lang-btn,.sync-pill{background:var(--glass);border-color:var(--glass-line);color:#fff;box-shadow:none;backdrop-filter:blur(8px)}
+  .trip-btn h1{color:#fff}
+  .trip-btn svg{color:#FDBA74}
+  .lang-btn,.sync-pill{color:rgba(255,255,255,.82)}
+  .lang-btn b{color:#FDBA74}
+  .sync-pill.live{background:rgba(22,128,60,.28);border-color:rgba(74,222,128,.5);color:#fff}
+  .sync-pill.pending{background:rgba(245,158,11,.25);border-color:rgba(251,191,36,.6);color:#FEF3C7}
+  .sync-pill.live .led{box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+  .gauges{gap:8px;margin-top:12px}
+  .gauge-cell{background:var(--glass);border:1px solid var(--glass-line);box-shadow:none;padding:9px 10px;border-radius:16px}
+  .gauge-label{color:rgba(255,255,255,.62);font-size:11px;letter-spacing:.02em}
+  .odometer-val{color:#fff;font-size:20px}
+  .gauge-cell.primary{background:linear-gradient(135deg,var(--brand2),var(--brand));border-color:transparent;box-shadow:0 8px 18px rgba(232,89,12,.35)}
+  main{padding-top:16px}
+
+  /* floating bottom bar */
+  nav.tabs{
+    left:50%;right:auto;transform:translateX(-50%);width:min(536px,calc(100% - 20px));
+    bottom:calc(10px + var(--safe-b));padding:6px;border-radius:24px;
+    background:rgba(15,33,27,.94);box-shadow:0 14px 34px rgba(15,33,27,.4);
+  }
+  nav.tabs button{color:rgba(255,255,255,.62);border-radius:18px}
+  nav.tabs button[aria-current="page"]{color:#fff;background:linear-gradient(135deg,var(--brand2),var(--brand));box-shadow:0 6px 14px rgba(232,89,12,.35)}
+  .fab{bottom:calc(92px + var(--safe-b))}
+
+  /* cards & segmented control */
+  .card,.list,.room-card{border:1px solid var(--line2)}
+  .seg{background:rgba(15,33,27,.07)}
+  .seg button[aria-selected="true"]{color:var(--cockpit)}
+  .day{color:var(--cockpit);margin:22px 4px 8px}
+  .day span:first-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--brand);margin-right:8px;box-shadow:0 0 0 4px rgba(232,89,12,.18)}
+  .input:focus{box-shadow:0 0 0 4px rgba(232,89,12,.14)}
+  .btn.mango{background:linear-gradient(135deg,#2E8F6B,var(--forest))}
+
+  /* hero: progress + next stop */
+  .hero{
+    background:linear-gradient(150deg,var(--cockpit2),var(--cockpit));color:#fff;border-radius:22px;
+    padding:16px;margin-bottom:14px;box-shadow:0 14px 30px rgba(15,33,27,.25);position:relative;overflow:hidden;
+  }
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(260px 160px at 100% 0,rgba(245,158,11,.35),transparent 65%)}
+  .hero > *{position:relative}
+  .hero-top{display:flex;align-items:center;gap:14px}
+  .ring{
+    --p:0;flex:0 0 78px;height:78px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--brand2) calc(var(--p) * 1%),rgba(255,255,255,.16) 0);
+  }
+  .ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#16302A}
+  .ring b{position:relative;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700}
+  .hero-main{flex:1;min-width:0}
+  .hero-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FDBA74}
+  .hero-t{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;line-height:1.1;margin:2px 0;word-break:break-word}
+  .hero-s{font-size:13px;color:rgba(255,255,255,.72)}
+  .hero-go{
+    flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+    background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border-radius:16px;
+    padding:10px 14px;font-size:12px;font-weight:700;box-shadow:0 8px 18px rgba(232,89,12,.4);
+  }
+  .hero-go svg{width:20px;height:20px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .hero-stats div{background:var(--glass);border:1px solid var(--glass-line);border-radius:14px;padding:8px 10px}
+  .hero-stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .hero-stats span{font-size:11px;color:rgba(255,255,255,.62)}
+
+  /* route: vertical rail timeline */
+  .list.rail{background:none;box-shadow:none;border:none;border-radius:0;overflow:visible;position:relative;padding-left:2px}
+  .list.rail::before{content:"";position:absolute;left:20px;top:18px;bottom:18px;width:3px;border-radius:3px;
+    background:repeating-linear-gradient(180deg,#B9C7B4 0 6px,transparent 6px 11px)}
+  .rail .stop-row{
+    background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow-sm);
+    margin:0 0 10px 0;padding:12px 12px 12px 50px;
+  }
+  .rail .stop-row:last-child{margin-bottom:0}
+  .rail .check-btn{position:absolute;left:8px;top:13px;flex:none;z-index:1;border-color:#9FB19A;background:var(--card);box-shadow:0 0 0 5px var(--bg)}
+  .rail .check-btn.on{background:var(--ok);border-color:var(--ok)}
+  .rail .stop-row.done{opacity:.72}
+  .rail .stop-row.adhoc{background:linear-gradient(90deg,#FFF1E2,var(--card) 70%);box-shadow:inset 3px 0 0 var(--brand)}
+  .time-tag{background:var(--cockpit);color:#fff}
+  .map-btn{background:#E6F2EE;color:var(--forest)}
 </style>
 </head>
 <body>
@@ -819,6 +923,7 @@
       <div class="field">
         <span class="field-label">Role in the crew</span>
         <div class="pills" id="memRolePills"></div>
+        <div class="hint" id="memRoleHint" hidden>Only the trip owner and approved editors can change crew roles.</div>
       </div>
       <div class="field">
         <span class="field-label">Seat</span>
@@ -925,6 +1030,13 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Next stop": "Điểm tiếp theo",
+"Route complete! All stops are done.": "Hoàn thành lộ trình! Đã qua hết các điểm dừng.",
+"{0}% done": "{0}% hoàn thành",
+"Stops done": "Điểm đã qua",
+"Distance (km)": "Quãng đường (km)",
+"Days": "Số ngày",
+"Only the trip owner and approved editors can change crew roles.": "Chỉ chủ hành trình và người được cấp quyền mới đổi được vai trò trong đoàn.",
 "Who are you?": "Bạn là ai trong đoàn?",
 "Pick your name so the owner can find you when giving edit rights.": "Chọn tên của bạn để chủ hành trình tìm thấy bạn khi cấp quyền sửa.",
 "Another name": "Tên khác",
@@ -1447,7 +1559,7 @@ const BIKER_GEAR_PRESET = [
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const genRoomCode = () => {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const arr = new Uint8Array(6);
+  const arr = new Uint8Array(8);
   crypto.getRandomValues(arr);
   return Array.from(arr, b => chars[b % chars.length]).join('');
 };
@@ -1484,7 +1596,7 @@ const newTrip = (name, code = null) => normalizeTrip({id: uid(), code, name, cre
 
 const shareUrl = code => {
   const u = new URL(location.href);
-  u.search = '?cung=' + code;
+  u.search = '?c=' + code;
   u.hash = '';
   return u.toString();
 };
@@ -1537,13 +1649,13 @@ window.addEventListener('offline', () => { isOnline = false; updateSyncPill(); }
 
 function extractCodeInput(raw) {
   const str = (raw || '').trim();
-  const m = str.match(/[?&]cung=([A-Za-z0-9]+)/i);
+  const m = str.match(/[?&](?:c|cung)=([A-Za-z0-9]+)/i);
   if (m) return m[1].toUpperCase();
   return str.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
 (function checkUrlRoom() {
-  const raw = new URLSearchParams(location.search).get('cung');
+  const raw = (p => p.get('c') || p.get('cung'))(new URLSearchParams(location.search));
   if (!raw) return;
   const code = raw.trim().toUpperCase();
   if (!validRoomCode(code)) return;
@@ -2001,8 +2113,8 @@ let expSub = 'log';        // 'log' | 'fund' | 'budget'
 
 function syncUrlBar(t) {
   if (location.protocol === 'file:') return;
-  const target = t.code ? '?cung=' + t.code : location.pathname;
-  if (t.code ? location.search !== '?cung=' + t.code : location.search !== '') {
+  const target = t.code ? '?c=' + t.code : location.pathname;
+  if (t.code ? location.search !== '?c=' + t.code : location.search !== '') {
     try { history.replaceState(null, '', target); } catch {}
   }
 }
@@ -2051,20 +2163,38 @@ function dayStartRow(t, day) {
 function renderRouteView(t, totalKm, doneStops) {
   const el = $('view-route');
   const stops = [...(t.stops || [])].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created));
-  const headHtml = `
+  const next = stops.find(x => !x.done);
+  const pct = stops.length ? Math.round(doneStops / stops.length * 100) : 0;
+  const dayCount = new Set(stops.map(x => x.day || 1)).size;
+  const nextUrl = next ? mapsHref(next.place) : '';
+  const heroHtml = stops.length ? `
+    <div class="hero">
+      <div class="hero-top">
+        <div class="ring" style="--p:${pct}" role="img" aria-label="${esc(L('{0}% done', pct))}"><b>${pct}%</b></div>
+        <div class="hero-main">
+          ${next ? `<div class="hero-k">${L('Next stop')}</div>
+          <div class="hero-t">${esc(next.title)}</div>
+          <div class="hero-s">${esc(L('Day {0}', next.day || 1))}${next.time ? ' · ' + esc(next.time) : ''}${next.km ? ' · +' + Number(next.km) + ' km' : ''}</div>`
+          : `<div class="hero-k">🏁</div><div class="hero-t">${L('Route complete! All stops are done.')}</div>`}
+        </div>
+        ${nextUrl ? `<a class="hero-go" href="${esc(nextUrl)}" target="_blank" rel="noopener" aria-label="${esc(L('Open Google Maps'))}">${ICONS.pin}<span>Maps</span></a>` : ''}
+      </div>
+      <div class="hero-stats">
+        <div><b>${doneStops}/${stops.length}</b><span>${L('Stops done')}</span></div>
+        <div><b>${totalKm || '–'}</b><span>${L('Distance (km)')}</span></div>
+        <div><b>${dayCount}</b><span>${L('Days')}</span></div>
+      </div>
+    </div>` : '';
+  const headHtml = heroHtml + `
     <div class="card">
       <div class="card-head">
         <h2>${L('Route plan')}</h2>
         <div class="row" style="gap:6px;flex:0 0 auto">${stops.length ? `<button class="btn sm ghost" id="sharePlanBtn">${L('Share itinerary')}</button>` : ''}${canEditRoute(t) ? `<button class="btn sm ghost" id="importKmlBtn">${L('Import My Maps')}</button>` : ''}</div>
       </div>
-      <div class="grid-2" style="align-items:end">
+      <div>
         <div>
           <label class="field-label" for="routeStartDate">${L('Start date')}</label>
           <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}" ${canEditRoute(t) ? '' : 'disabled'}>
-        </div>
-        <div class="stat-box" style="padding:11px 12px">
-          <div class="lbl">${L('Ride progress')}</div>
-          <div class="val" style="color:var(--accent)">${stops.length ? L('{0}/{1} stops', doneStops, stops.length) : L('{0} stops', 0)}${totalKm ? `, ${totalKm}km` : ''}</div>
         </div>
       </div>
       <div class="route-actions">
@@ -2094,7 +2224,7 @@ function renderRouteView(t, totalKm, doneStops) {
     const dayKm = list.reduce((sum, x) => sum + (Number(x.km) || 0), 0);
     return `<div class="day" data-day="${esc(day)}"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : L('{0} stops', list.length)}</span></div>
       ${dayStartRow(t, +day)}
-      <div class="list">${list.map(s => {
+      <div class="list rail">${list.map(s => {
         const k = STOP_KINDS.find(x => x.id === s.kind) || STOP_KINDS[0];
         const mUrl = mapsHref(s.place);
         return `<div class="stop-row ${s.done ? 'done' : ''} ${s.adhoc ? 'adhoc' : ''}">
@@ -2856,6 +2986,9 @@ function openMemberSheet(id) {
   $('memEditBike').value = m.bike || '';
   $('memEditPhone').value = m.phone || '';
   $('memRolePills').innerHTML = ROLES.map(r => pill('radio', 'memRole', r.id, esc(roleName(r)), (m.role || '') === r.id)).join('');
+  const roleLocked = !canEditRoute(t);
+  document.querySelectorAll('#memRolePills input').forEach(i => { i.disabled = roleLocked; });
+  $('memRoleHint').hidden = !roleLocked;
   const seat = seatOptions(t, m.id);
   const curSeat = riderOf(m, t) ? m.pillionOf : '';
   $('memSeatPills').innerHTML = seat.list.map(o => pill('radio', 'memSeat', o.value, esc(o.label), o.value === curSeat)).join('');
@@ -2877,14 +3010,14 @@ $('memberEditForm').addEventListener('submit', ev => {
   const newName = $('memEditName').value.trim().slice(0, 60);
   if (!newName) { toast('Name cannot be empty'); return; }
   m.name = newName;
-  m.role = document.querySelector('#memRolePills input:checked')?.value || '';
+  if (canEditRoute(t)) m.role = document.querySelector('#memRolePills input:checked')?.value || '';
   m.bike = $('memEditBike').value.trim().slice(0, 80);
   m.phone = $('memEditPhone').value.trim().slice(0, 24);
   const seatVal = document.querySelector('#memSeatPills input:checked')?.value || '';
   const seatRider = seatVal ? t.members.find(x => x.id === seatVal) : null;
   m.pillionOf = seatRider && seatRider.id !== m.id && !riderOf(seatRider, t) && !pillionsOf(m.id, t).length
     && !pillionsOf(seatVal, t).some(p => p.id !== m.id) ? seatVal : '';
-  if (m.role === 'Thủ quỹ' && !t.treasurerId) {
+  if (canEditRoute(t) && m.role === 'Thủ quỹ' && !t.treasurerId) {
     t.treasurerId = m.id;
     if (fb && t.code) pushTripMeta(t);
   }
@@ -3622,7 +3755,7 @@ document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn'))
 /* ---------- Language switch (EN / VI) ---------- */
 const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
   '#daySheetTitle,#dayHint,#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
-  '#stopKindPills,#memRolePills,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
+  '#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
 function applyStaticLang() {
   document.documentElement.lang = lang;
   document.title = L('Ride Ledger - Biker Trip Planner & Expense Splitter');
