@@ -1,5 +1,5 @@
 // Chia tiền tour - service worker: chạy offline sau lần mở đầu tiên.
-const VERSION = 'v2.0.0';
+const VERSION = 'v3.0.0';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts';
 const ASSETS = [
