@@ -2,7 +2,7 @@
 
 Web app (PWA) toàn diện cho anh em chạy cung: lên lộ trình từng ngày, phân công đồ đoàn, chia cặp ngủ phòng qua đêm, lưu đội hình gọi nhanh, quản lý dự trù + quỹ chung và chia tiền tối ưu cuối chuyến. Hỗ trợ **sổ chung đồng bộ thời gian thực** qua Firebase Firestore và **chạy offline khi mất sóng trên đèo**.
 
-Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
+Link chạy trực tiếp: https://rideledger.pages.dev/ (địa chỉ cũ johnwalker65.github.io/tour-fee-cal/ tự chuyển hướng sang đây)
 
 ## 5 Phân hệ chính
 
