@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EAF3EC">
+<meta name="theme-color" content="#2B2A5A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -714,6 +714,73 @@
   .hero-stats div{background:#fff;border:1px solid #D5E5DA}
   .hero-stats span{color:var(--muted)}
   .time-tag{background:var(--forest);color:#fff}
+  .fab{width:auto;height:54px;padding:0 22px;border-radius:28px;font-family:"Barlow Condensed","Be Vietnam Pro",sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .join-card{background:linear-gradient(150deg,#E3F2E8,#F7FBF3);border:1px solid #CFE3D5;border-radius:16px;padding:12px 14px}
+  .join-card strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.15}
+  .join-card div{color:var(--forest);font-weight:700;margin-top:2px}
+  #welcome{position:relative;overflow:hidden;display:none;min-height:100vh;padding:calc(14px + var(--safe-t)) 18px 36px;flex-direction:column;align-items:center;text-align:center;gap:14px}
+  body.welcome #welcome{display:flex}
+  body.welcome header,body.welcome main,body.welcome nav.tabs,body.welcome .fab{display:none}
+  #welcome .lang-btn{align-self:flex-end;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+  #welcomeCode{font-family:inherit;font-size:16px;font-weight:500;text-transform:none;letter-spacing:normal}
+  .welcome-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #welcome > :not(.welcome-bg){position:relative;z-index:1}
+  .welcome-logo{width:min(240px,70%);height:auto;margin-top:4px}
+  #welcome h1{margin:0;font-size:32px;line-height:1.1}
+  .welcome-sub{margin:0 0 4px;color:var(--muted)}
+  #welcome .card{width:100%;max-width:420px;text-align:left;margin-bottom:0}
+  /* ===== v7.6 dusk palette (indigo / plum / orange / gold) ===== */
+  :root{
+    --bg:#F5F1F6; --soft:#F9F6FA; --soft2:#ECE5EF; --line:#DDD3E2; --line2:#EBE4EE;
+    --ink:#1B1830; --muted:#6A6378; --forest:#3E2F63; --accent:#B8430C;
+    --cockpit:#2B2A5A; --cockpit2:#4A2F69;
+    --brand:#EE6A1C; --brand2:#FFB02E;
+    --shadow:0 1px 2px rgba(43,42,90,.07),0 10px 26px rgba(43,42,90,.09);
+    --shadow-sm:0 1px 2px rgba(43,42,90,.09);
+  }
+  body{
+    background-image:radial-gradient(640px 320px at 100% 0,rgba(240,138,60,.14),transparent 62%),
+      radial-gradient(560px 300px at 0 18%,rgba(154,63,107,.10),transparent 64%);
+    background-repeat:no-repeat;background-position:0 0;background-attachment:fixed;
+  }
+  header{
+    background:radial-gradient(420px 200px at 85% 120%,rgba(255,197,107,.55),transparent 62%),
+      linear-gradient(165deg,#2B2A5A 0%,#7A3668 62%,#C9577A 100%);
+    border-bottom:0;box-shadow:0 12px 28px rgba(43,42,90,.30);
+  }
+  .trip-btn,.lang-btn,.sync-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none;backdrop-filter:blur(8px)}
+  .trip-btn h1{color:#fff}
+  .trip-btn svg{color:#FFC56B}
+  .lang-btn,.sync-pill{color:rgba(255,255,255,.88)}
+  .lang-btn b{color:#FFC56B}
+  .sync-pill.live{background:rgba(22,128,60,.32);border-color:rgba(74,222,128,.55);color:#fff}
+  .sync-pill.pending{background:rgba(255,176,46,.28);border-color:rgba(255,197,107,.7);color:#FFF3D6}
+  .sync-pill.live .led{box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+  .gauge-cell{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);box-shadow:none}
+  .gauge-label{color:rgba(255,255,255,.78)}
+  .odometer-val{color:#fff}
+  .gauge-cell.primary{background:linear-gradient(135deg,#FFB02E,#EE6A1C);box-shadow:0 8px 18px rgba(238,106,28,.38)}
+  nav.tabs{background:rgba(31,28,66,.96);border:0;box-shadow:0 14px 34px rgba(31,28,66,.45)}
+  nav.tabs button{color:rgba(255,255,255,.66)}
+  nav.tabs button[aria-current="page"]{color:#fff;background:linear-gradient(135deg,#FFB02E,#EE6A1C);box-shadow:0 6px 14px rgba(238,106,28,.4)}
+  .hero{background:linear-gradient(150deg,#2B2A5A 0%,#7A3668 70%,#C9577A 100%);color:#fff;border:0;box-shadow:0 14px 30px rgba(43,42,90,.30)}
+  .hero::before{background:radial-gradient(260px 160px at 100% 100%,rgba(255,197,107,.5),transparent 65%)}
+  .ring{background:conic-gradient(#FFC56B calc(var(--p) * 1%),rgba(255,255,255,.2) 0)}
+  .ring::before{background:#3A2B63}
+  .hero-k{color:#FFC56B}
+  .hero-s{color:rgba(255,255,255,.78)}
+  .hero-stats div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24)}
+  .hero-stats span{color:rgba(255,255,255,.74)}
+  .time-tag{background:var(--cockpit);color:#fff}
+  .map-btn{background:#EFE7F5;color:#4A2F69}
+  .seg{background:rgba(43,42,90,.08)}
+  .day span:first-child::before{box-shadow:0 0 0 4px rgba(238,106,28,.2)}
+  .list.rail::before{background:repeating-linear-gradient(180deg,#C6B5D3 0 6px,transparent 6px 11px)}
+  .rail .check-btn{border-color:#A99BBB}
+  .rail .stop-row.adhoc{background:linear-gradient(90deg,#FFEFE0,var(--card) 70%)}
+  .join-card{background:linear-gradient(150deg,#EFE7F5,#FBF7F2);border:1px solid #DDD0E8}
+  .join-card div{color:#4A2F69}
+  .input:focus{box-shadow:0 0 0 4px rgba(238,106,28,.16)}
 </style>
 </head>
 <body>
@@ -777,6 +844,37 @@
     <section class="view" id="view-summary" aria-label="Settle up"></section>
   </main>
 
+  <section id="welcome" aria-label="Welcome">
+    <svg class="welcome-bg" viewBox="0 0 300 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F7EC"/><stop offset="1" stop-color="#E2EEDF"/></linearGradient></defs>
+      <rect width="300" height="560" fill="url(#wbg)"/>
+      <g fill="none" stroke="#8FB79B" stroke-width="1.2" opacity=".55">
+        <ellipse cx="90" cy="150" rx="150" ry="70"/><ellipse cx="90" cy="150" rx="120" ry="54"/><ellipse cx="90" cy="150" rx="90" ry="40"/><ellipse cx="90" cy="150" rx="60" ry="26"/><ellipse cx="90" cy="150" rx="30" ry="12"/>
+        <g transform="rotate(-18 240 420)"><ellipse cx="240" cy="420" rx="170" ry="90"/><ellipse cx="240" cy="420" rx="135" ry="70"/><ellipse cx="240" cy="420" rx="100" ry="50"/><ellipse cx="240" cy="420" rx="65" ry="30"/></g>
+        <ellipse cx="30" cy="500" rx="110" ry="50"/><ellipse cx="30" cy="500" rx="75" ry="32"/>
+      </g>
+      <path d="M30 530 C90 470 40 420 120 390 C190 365 150 300 230 270 C270 255 260 215 280 190" fill="none" stroke="#E8650F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <g fill="#E8650F"><circle cx="30" cy="530" r="6"/><circle cx="120" cy="390" r="5"/><circle cx="230" cy="270" r="5"/></g>
+      <path d="M280 190 v-26 q0-10-9-10 q-9 0-9 10 q0 9 9 22 q9-13 9-22z" fill="#C8281E"/>
+      <g opacity=".16" transform="translate(222 70)" stroke="#14231B" stroke-width="2" fill="none"><circle r="34"/><circle r="26"/><path d="M0-40 L7 0 L0 40 L-7 0Z" fill="#14231B"/><path d="M-40 0 H40"/></g>
+    </svg>
+    <button class="lang-btn" id="welcomeLang" type="button" aria-label="Switch language"></button>
+    <img class="welcome-logo" src="icons/logo-full.png" alt="The Nomad Republic" width="240" height="160">
+    <h1 id="welcomeTitle">Nomads, carve your odyssey.</h1>
+    <p class="welcome-sub">Create a new trip, or enter a code to join the crew.</p>
+    <form id="welcomeCreate" class="card">
+      <h2>Create a new trip</h2>
+      <input class="input" id="welcomeName" maxlength="120" placeholder="New trip name" autocomplete="off" aria-label="New trip name">
+      <button class="btn block" type="submit" style="margin-top:10px">Create trip</button>
+    </form>
+    <form id="welcomeJoin" class="card">
+      <h2>Join a trip</h2>
+      <p class="hint" style="margin-top:0">Paste the link or type the trip code you received.</p>
+      <input class="input code-input" id="welcomeCode" maxlength="200" placeholder="Trip link or code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Trip link or code">
+      <button class="btn ghost block" type="submit" style="margin-top:10px">Join trip</button>
+    </form>
+  </section>
+
   <button class="fab" id="fab" aria-label="Add new">+</button>
 
   <nav class="tabs" aria-label="Switch screen">
@@ -837,24 +935,29 @@
   </form>
 </dialog>
 
-<!-- Who are you sheet -->
+<!-- Join trip / who are you sheet -->
 <dialog class="sheet" id="meSheet" aria-labelledby="meSheetTitle">
   <form id="meForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="meSheetTitle">Who are you?</h2>
+      <h2 id="meSheetTitle">Join this trip?</h2>
       <button type="button" class="icon-btn" data-close aria-label="Close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
-      <p class="hint" style="margin-top:0">Pick your name so the owner can find you when giving edit rights.</p>
+      <div class="join-card"><strong id="joinName"></strong><div id="joinCounts"></div></div>
+      <p class="hint" style="margin-top:12px">Pick your name in the crew, or add yourself below.</p>
       <div class="pills" id="mePills"></div>
       <div class="field" style="margin-top:12px">
-        <label for="meOther">Another name</label>
+        <label for="meOther">Not in the list? Add your name</label>
         <input class="input" id="meOther" maxlength="60" autocomplete="off">
       </div>
+      <div class="field" id="meSeatField" hidden>
+        <label for="meSeat">How are you riding?</label>
+        <select class="input" id="meSeat"></select>
+      </div>
       <div class="stack">
-        <button class="btn block" type="submit">Save my name</button>
-        <button class="btn ghost block" type="button" id="meLater">Later</button>
+        <button class="btn block" type="submit" id="meJoinBtn">Join trip</button>
+        <button class="btn ghost block" type="button" id="meLater">Not now</button>
       </div>
     </div>
   </form>
@@ -1035,7 +1138,7 @@
   <div class="sheet-body">
     <div id="tripList"></div>
     <form id="newTripForm" class="row" style="margin:6px 0 14px">
-      <input class="input grow" id="newTripName" placeholder="New trip name, e.g. Ha Giang 4D3N" autocomplete="off" aria-label="New trip name">
+      <input class="input grow" id="newTripName" placeholder="New trip name" autocomplete="off" aria-label="New trip name">
       <button class="btn" type="submit">Create</button>
     </form>
 
@@ -1069,6 +1172,40 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Create a new trip, or enter a code to join the crew.": "Tạo hành trình mới, hoặc nhập mã để vào đoàn.",
+"Create a new trip": "Tạo hành trình mới",
+"Create trip": "Tạo hành trình",
+"Join a trip": "Tham gia hành trình",
+"Paste the link or type the trip code you received.": "Dán link hoặc nhập mã hành trình bạn đã nhận.",
+"Trip link or code": "Link hoặc mã hành trình",
+"Enter a trip name first": "Hãy nhập tên hành trình trước",
+"Enter the trip link or code first": "Hãy nhập link hoặc mã hành trình trước",
+"Trip created": "Đã tạo hành trình",
+"+ Stop": "+ Điểm dừng",
+"+ Expense": "+ Khoản chi",
+"Join this trip?": "Tham gia hành trình này?",
+"Join trip": "Tham gia",
+"Not now": "Không tham gia",
+"Pick your name in the crew, or add yourself below.": "Chọn tên của bạn trong đoàn, hoặc tự thêm tên bên dưới.",
+"Not in the list? Add your name": "Chưa có tên? Thêm tên của bạn",
+"How are you riding?": "Bạn đi bằng gì?",
+"Nobody in the crew yet.": "Đoàn chưa có ai.",
+"{0} people: {1} riders + {2} pillion": "{0} người: {1} người lái + {2} người ngồi sau",
+"{0} people: {1} riders": "{0} người: {1} người lái",
+"{0} joined the trip": "{0} đã tham gia hành trình",
+"Someone joined the trip": "Có người vừa tham gia hành trình",
+"{0} people joined the trip": "{0} người vừa tham gia hành trình",
+"View crew": "Xem đội hình",
+"You joined the trip. Now {0}": "Bạn đã tham gia hành trình. Hiện có {0}",
+"You did not join this trip": "Bạn chưa tham gia hành trình này",
+"Trip not found. Check the link or code.": "Không tìm thấy hành trình. Kiểm tra lại link hoặc mã.",
+"Could not join the trip": "Không tham gia được hành trình",
+"Only the person who logged it, the owner or approved editors can delete this": "Chỉ người nhập khoản này, chủ hành trình hoặc người được cấp quyền mới xoá được",
+"Only the owner or approved editors can remove this member": "Chỉ chủ hành trình hoặc người được cấp quyền mới xoá được thành viên này",
+"🏍️ Join the trip \"{0}\" ({1})\nTap the link and confirm to join. Route, rooms and expenses are shared live:\n{2}": "🏍️ Tham gia hành trình \"{0}\" ({1})\nBấm link rồi xác nhận tham gia. Lộ trình, phòng và chi phí được cập nhật chung theo thời gian thực:\n{2}",
+"This item was deleted by someone else": "Mục này đã bị người khác xoá",
+"Someone else just changed this item. Overwrite it with your version?": "Người khác vừa sửa mục này. Ghi đè bằng bản của bạn?",
+"Could not create the shared log. Your data is safe on this device.": "Không tạo được sổ chung. Dữ liệu của bạn vẫn an toàn trên máy này.",
 "Owner recovery key": "Mã khôi phục quyền chủ",
 "Save this key somewhere safe. If you lose this phone or clear its data, enter the key on another device to get ownership back.": "Hãy lưu mã này ở nơi an toàn. Nếu mất điện thoại hoặc xoá dữ liệu trình duyệt, nhập mã này ở máy khác để lấy lại quyền chủ.",
 "Copy key": "Sao chép mã",
@@ -1254,7 +1391,7 @@ const VI = {
  "Edit room / tent": "Sửa phòng / lều",
  "Live shared log": "Mã hành trình & sổ chung trực tuyến",
  "Your trips": "Danh sách hành trình",
- "New trip name, e.g. Ha Giang 4D3N": "Tên hành trình mới, ví dụ: Hà Giang 4N3Đ",
+ "New trip name": "Tên hành trình mới",
  "New trip name": "Tên hành trình mới",
  "Create": "Tạo",
  "ENTER TRIP CODE (E.G. K7M4P9)": "NHẬP MÃ HÀNH TRÌNH (VD: K7M4P9X2)",
@@ -1547,6 +1684,8 @@ const askText = (m, d) => prompt(L(m), d);
 
 const KEY = 'chia-tien-tour-v2';
 const FUND_ID = '__FUND__';
+/* App Check: paste the reCAPTCHA v3 site key here to switch it on (see README). Empty = off. */
+const APP_CHECK_SITE_KEY = '';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBbtlJuF9INhYyjG7iFf26AGFuIIJm9OPE",
   authDomain: "chot-cung-biker-65.firebaseapp.com",
@@ -1636,7 +1775,7 @@ const normalizeTrip = raw => ({
   members: Array.isArray(raw.members) ? raw.members.map((m, i) => ({
     id: m.id || uid(), name: m.name || 'Rider', created: Number(m.created) || (Date.now() + i),
     role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0,
-    pillionOf: m.pillionOf || '', pos: Number(m.pos) || 0
+    pillionOf: m.pillionOf || '', pos: Number(m.pos) || 0, by: m.by || ''
   })) : [],
   expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
   stops: Array.isArray(raw.stops) ? raw.stops : [],
@@ -1646,8 +1785,12 @@ const normalizeTrip = raw => ({
   days: Array.isArray(raw.days) ? raw.days : [],
   access: Array.isArray(raw.access) ? raw.access : [],
   ownerUid: String(raw.ownerUid || ''),
+  blank: !!raw.blank,
   created: Number(raw.created) || Date.now()
 });
+/* First launch (and after the last trip is removed): a placeholder with no name or data. The welcome screen is shown instead of the app. */
+const isBlankTrip = t => !!t && !!t.blank && !t.code;
+const blankTrip = () => normalizeTrip({id: uid(), name: DEFAULT_TRIP, blank: true, created: Date.now()});
 const newTrip = (name, code = null) => normalizeTrip({id: uid(), code, name, created: Date.now()});
 
 const shareUrl = code => {
@@ -1666,7 +1809,7 @@ function load() {
     }
   } catch {}
   let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
-  const t = normalizeTrip({name: old?.trip || DEFAULT_TRIP, members: old?.members || [], expenses: old?.expenses || []});
+  const t = normalizeTrip({name: old?.trip || DEFAULT_TRIP, members: old?.members || [], expenses: old?.expenses || [], blank: !old});
   return {currentId: t.id, trips: [t]};
 }
 let state = load();
@@ -1677,6 +1820,13 @@ const nameOf = (id, t = trip()) => id === FUND_ID ? L('Group fund') : (t.members
 /* Pillion passengers are crew members whose pillionOf points at the rider they sit behind. */
 const riderOf = (m, t = trip()) => m.pillionOf ? t.members.find(x => x.id === m.pillionOf && x.id !== m.id && !x.pillionOf) : undefined;
 const pillionsOf = (rid, t = trip()) => t.members.filter(x => x.pillionOf === rid && riderOf(x, t));
+/* "8 people: 6 riders + 2 pillion" */
+function crewCountText(t = trip()) {
+  const n = t.members.length;
+  if (!n) return L('Nobody in the crew yet.');
+  const pil = t.members.filter(m => riderOf(m, t)).length, rid = n - pil;
+  return pil ? L('{0} people: {1} riders + {2} pillion', n, rid, pil) : L('{0} people: {1} riders', n, rid);
+}
 const bikeCount = (t = trip()) => t.members.filter(m => !riderOf(m, t)).length;
 /* Riding order: bikes sorted by their lineup position (unplaced ones last, in join order). */
 const bikeSort = (a, b) => ((a.pos || 1e9) - (b.pos || 1e9)) || ((a.created || 0) - (b.created || 0));
@@ -1710,6 +1860,7 @@ function extractCodeInput(raw) {
   return str.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
+let pendingJoinCode = '';
 (function checkUrlRoom() {
   const raw = (p => p.get('c') || p.get('cung'))(new URLSearchParams(location.search));
   if (!raw) return;
@@ -1719,8 +1870,10 @@ function extractCodeInput(raw) {
   if (!existing) {
     existing = newTrip('Trip ' + code, code);
     state.trips.push(existing);
+    pendingJoinCode = code;
   }
   state.currentId = existing.id;
+  state.trips = state.trips.filter(x => !x.blank);
   save();
 })();
 
@@ -1759,6 +1912,9 @@ function canEditRoute(t = trip()) {
   const me = myUid();
   return !!me && (t.ownerUid === me || myAccess(t)?.status === 'editor');
 }
+const canDeleteExpense = (e, t = trip()) => canEditRoute(t) || (!!e.by && e.by === myUid());
+const memberInExpenses = (id, t = trip()) => t.expenses.some(ex => ex.payer === id || (ex.split || []).includes(id));
+const canDeleteMember = (m, t = trip()) => canEditRoute(t) || (!!m.by && m.by === myUid() && !memberInExpenses(m.id, t));
 const isOwnerOf = (t = trip()) => !t.code || (!!t.ownerUid && t.ownerUid === myUid());
 const NO_EDIT_MSG = 'Only the owner or approved editors can change the route';
 
@@ -1786,7 +1942,7 @@ function cleanTripDoc(t) {
 /* Trip metadata for merge-writes: people who may not change the route never send startDate. */
 function tripMetaDoc(t) {
   const d = cleanTripDoc(t);
-  if (!canEditRoute(t)) delete d.startDate;
+  if (!canEditRoute(t)) { delete d.startDate; delete d.name; }
   return d;
 }
 function cleanMemberDoc(m) {
@@ -1798,6 +1954,7 @@ function cleanMemberDoc(m) {
     phone: String(m.phone || '').trim().slice(0, 24),
     fundPaid: Math.max(0, Math.min(10000000000, Math.round(Number(m.fundPaid) || 0))),
     ...(m.pillionOf ? {pillionOf: String(m.pillionOf).slice(0, 40)} : {}),
+    ...(m.by ? {by: String(m.by).slice(0, 128)} : {}),
     ...(Number(m.pos) > 0 ? {pos: Math.min(999, Math.round(Number(m.pos)))} : {})
   };
 }
@@ -1809,7 +1966,8 @@ function cleanExpenseDoc(e) {
     cat: String(e.cat || 'Vé / Khác').slice(0, 40),
     split: (Array.isArray(e.split) ? e.split : []).filter(Boolean).map(x => String(x).slice(0, 40)).slice(0, 60),
     date: String(e.date || '').slice(0, 16),
-    ts: Number(e.ts) || Date.now()
+    ts: Number(e.ts) || Date.now(),
+    ...(e.by ? {by: String(e.by).slice(0, 128)} : {})
   };
 }
 function cleanStopDoc(s) {
@@ -1879,6 +2037,7 @@ function attachSync(code) {
       render(true);
       refreshSyncSheet();
     } else if (!snap.metadata.fromCache) {
+      if (pendingJoinCode === code) { declineJoin(); toast('Trip not found. Check the link or code.'); return; }
       pushTripMeta(t);
     }
     updateSyncPill();
@@ -1941,6 +2100,7 @@ function stopWhen(s) {
   return L('Day {0}', s.day) + (s.time ? ' · ' + s.time : '') + (s.by ? ' · ' + L('Added by {0}', s.by) : '');
 }
 function itemSub(s) {
+  if (s.kind === 'join') return s.sub;
   if (s.kind === 'depart') return routeDayTitle(trip().startDate, s.day) + (s.by ? ' · ' + L('Set by {0}', s.by) : '');
   return stopWhen(s);
 }
@@ -1951,15 +2111,26 @@ function showCrewAlert(items) {
   const kinds = new Set(alertQueue.map(x => x.kind || 'adhoc'));
   const head = kinds.size > 1 ? L('{0} crew alerts', n)
     : kinds.has('depart') ? (n > 1 ? L('{0} departure times set', n) : L('Departure time set'))
+    : kinds.has('join') ? (n > 1 ? L('{0} people joined the trip', n) : L('Someone joined the trip'))
     : (n > 1 ? L('{0} unplanned stops added', n) : L('Unplanned stop added'));
-  const icon = kinds.size === 1 && kinds.has('depart') ? '⏰' : '🚧';
+  const icon = kinds.size === 1 && kinds.has('depart') ? '⏰' : kinds.size === 1 && kinds.has('join') ? '👋' : '🚧';
   el.innerHTML = `<div class="ca-title">${icon} ${esc(head)}</div>` +
     alertQueue.slice(-3).map(x => `<div class="ca-item"><strong>${esc(x.title)}</strong><br><span>${esc(itemSub(x))}</span></div>`).join('') +
-    `<div class="ca-btns"><button class="btn sm" data-ca="view">${esc(L('View route'))}</button><button class="btn sm ghost" data-ca="ok">${esc(L('Got it'))}</button></div>`;
+    `<div class="ca-btns"><button class="btn sm" data-ca="view">${esc(L(kinds.size === 1 && kinds.has('join') ? 'View crew' : 'View route'))}</button><button class="btn sm ghost" data-ca="ok">${esc(L('Got it'))}</button></div>`;
   el.classList.add('show');
   try { navigator.vibrate?.([200, 100, 200]); } catch {}
   const last = items[items.length - 1];
   pushNotify(head, `${last.title} · ${itemSub(last)}`);
+}
+function checkJoinAlerts(snap, code) {
+  const key = 'join-' + code, me = myUid();
+  const seen = readSeen(key);
+  if (!seen) { if (!snap.metadata.fromCache) writeSeen(key, snap.docs.map(d => d.id)); return; }
+  const fresh = snap.docs.filter(d => !seen.includes(d.id) && d.id !== me && !d.metadata.hasPendingWrites);
+  if (!fresh.length) return;
+  writeSeen(key, seen.concat(fresh.map(d => d.id)));
+  const t = trip();
+  showCrewAlert(fresh.map(d => ({id: d.id, kind: 'join', title: L('{0} joined the trip', d.data().name), sub: crewCountText(t)})));
 }
 function checkDayAlerts(snap, code) {
   const key = 'days-' + code;
@@ -1986,6 +2157,7 @@ $('crewAlert').addEventListener('click', e => {
   const last = alertQueue[alertQueue.length - 1];
   alertQueue = [];
   $('crewAlert').classList.remove('show');
+  if (b.dataset.ca === 'view' && last && last.kind === 'join') { go('members'); return; }
   if (b.dataset.ca === 'view') {
     go('route');
     if (last) setTimeout(() => document.querySelector(last.kind === 'depart' ? `[data-day="${last.day}"]` : `[data-edit-stop="${CSS.escape(last.id)}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'}), 80);
@@ -1997,28 +2169,49 @@ async function pushTripMeta(t) {
   await fb.setDoc(fb.doc(fb.db, 'trips', t.code), tripMetaDoc(t), {merge: true});
 }
 
+/* Create the shared log. Writes go out in batches of at most 400 (Firestore allows 500 per batch), the trip
+   document first. If the server rejects any batch, the local trip is restored exactly as it was. */
+const WRITE_CHUNK = 400;
 async function uploadFullTripToCloud(t, code) {
   if (!fb) { toast('Sync is still loading, try again in 2 seconds'); return false; }
-  const batch = fb.writeBatch(fb.db);
+  const keep = ['ownerUid', 'access', 'members', 'expenses', 'stops', 'gears', 'rooms', 'budgets', 'days'];
+  const backup = JSON.stringify(Object.fromEntries(keep.map(k => [k, t[k]])));
   t.ownerUid = fb.uid || '';
   t.access = [];
-  batch.set(fb.doc(fb.db, 'trips', code), cleanTripDoc(t));
+  const ref = (...p) => fb.doc(fb.db, 'trips', code, ...p);
+  const head = [[fb.doc(fb.db, 'trips', code), cleanTripDoc(t)]];
   if (fb.uid) {
     const rk = genRecoveryKey();
-    batch.set(fb.doc(fb.db, 'trips', code, 'recovery', 'current'), {key: rk});
+    head.push([ref('recovery', 'current'), {key: rk}]);
     try { localStorage.setItem(RK_PREFIX + code, rk); } catch {}
   }
-  (t.days || []).forEach(d => batch.set(fb.doc(fb.db, 'trips', code, 'days', String(d.day)), cleanDayDoc(d)));
-  t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), cleanMemberDoc(m)); });
-  t.expenses.forEach(e => { const ce = cleanExpenseDoc(e); if (ce.split.length) batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), ce); });
-  t.stops.forEach(s => batch.set(fb.doc(fb.db, 'trips', code, 'stops', s.id), cleanStopDoc(s)));
-  t.gears.forEach(g => batch.set(fb.doc(fb.db, 'trips', code, 'gears', g.id), cleanGearDoc(g)));
-  t.rooms.forEach(r => batch.set(fb.doc(fb.db, 'trips', code, 'rooms', r.id), cleanRoomDoc(r)));
-  t.budgets.forEach(b => batch.set(fb.doc(fb.db, 'trips', code, 'budgets', b.id), cleanBudgetDoc(b)));
+  const rest = [];
+  (t.days || []).forEach(d => rest.push([ref('days', String(d.day)), cleanDayDoc(d)]));
+  t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); rest.push([ref('members', m.id), cleanMemberDoc(m)]); });
+  t.expenses.forEach(e => { const ce = cleanExpenseDoc(e); if (ce.split.length) rest.push([ref('expenses', e.id), ce]); });
+  t.stops.forEach(x => rest.push([ref('stops', x.id), cleanStopDoc(x)]));
+  t.gears.forEach(g => rest.push([ref('gears', g.id), cleanGearDoc(g)]));
+  t.rooms.forEach(r => rest.push([ref('rooms', r.id), cleanRoomDoc(r)]));
+  t.budgets.forEach(x => rest.push([ref('budgets', x.id), cleanBudgetDoc(x)]));
+  const batches = [head];
+  for (let i = 0; i < rest.length; i += WRITE_CHUNK) batches.push(rest.slice(i, i + WRITE_CHUNK));
+
   t.code = code;
   save();
   attachSync(code);
-  await batch.commit();
+  // Queue every batch in order without waiting, so going offline never blocks the UI.
+  const jobs = batches.map(list => { const b = fb.writeBatch(fb.db); list.forEach(([r, d]) => b.set(r, d)); return b.commit(); });
+  Promise.all(jobs).catch(err => {
+    const c = err && err.code;
+    if (c === 'unavailable' || c === 'deadline-exceeded' || c === 'cancelled') return;   // offline: writes stay queued
+    stopSync();
+    Object.assign(t, JSON.parse(backup));
+    t.code = null;
+    t.ownerUid = '';
+    try { localStorage.removeItem(RK_PREFIX + code); } catch {}
+    save(); render(); renderSyncSheet();
+    toast('Could not create the shared log. Your data is safe on this device.');
+  });
   return true;
 }
 
@@ -2043,6 +2236,13 @@ async function initFirebase() {
       import('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js').catch(() => null)
     ]);
     const app = initializeApp(FIREBASE_CONFIG);
+    if (APP_CHECK_SITE_KEY) {
+      try {
+        const ac = await import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app-check.js');
+        if (['localhost', '127.0.0.1'].includes(location.hostname)) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+        ac.initializeAppCheck(app, {provider: new ac.ReCaptchaV3Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true});
+      } catch {}
+    }
     let db;
     try {
       db = fs.initializeFirestore(app, {
@@ -2183,6 +2383,9 @@ function syncUrlBar(t) {
 /* ---------- Main Render ---------- */
 function render(fromSnapshot = false) {
   const t = trip();
+  const blank = isBlankTrip(t);
+  document.body.classList.toggle('welcome', blank);
+  if (blank) { $('welcomeLang').innerHTML = lang === 'vi' ? 'EN / <b>VI</b>' : '<b>EN</b> / VI'; return; }
   const calc = compute(t);
   const {bal, total, cats, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal, budgetCats} = calc;
   const n = t.members.length;
@@ -2204,6 +2407,7 @@ function render(fromSnapshot = false) {
   }
   updateSyncPill();
   updateFab();
+  if ($('meSheet').open) fillJoinSheet();
 
   renderRouteView(t, totalKm, doneStops);
   if (document.activeElement?.closest('#view-prep')?.tagName !== 'INPUT') renderPrepView(t);
@@ -2695,9 +2899,11 @@ function updateFab() {
   const fab = $('fab');
   if (currentTab === 'route') {
     fab.hidden = false;
-    fab.setAttribute('aria-label', L('Add a route leg'));
+    fab.textContent = canEditRoute(trip()) ? L('+ Stop') : '🚧 ' + L('Unplanned stop');
+    fab.setAttribute('aria-label', canEditRoute(trip()) ? L('Add a route leg') : L('Unplanned stop'));
   } else if (currentTab === 'expenses' && expSub === 'log') {
     fab.hidden = false;
+    fab.textContent = L('+ Expense');
     fab.setAttribute('aria-label', L('Log an expense'));
   } else {
     fab.hidden = true;
@@ -2800,11 +3006,34 @@ function joinByCode(rawInput) {
   if (!target) {
     target = newTrip('Trip ' + code, code);
     state.trips.push(target);
+    pendingJoinCode = code;
   }
   state.currentId = target.id;
+  state.trips = state.trips.filter(x => !x.blank);
   $('syncSheet').close(); $('tripSheet').close();
   render(); go('route');
   toast(L('Joined shared log {0}', code));
+}
+
+/* ---------- Edit conflict guard ----------
+   Remember the editable fields of an item when its sheet opens. If someone else changed them by the time
+   you press Save, ask before overwriting; if they deleted the item, say so instead of silently dropping the edit. */
+const EDIT_FIELDS = {
+  stop: ['day', 'time', 'kind', 'title', 'km', 'place', 'note', 'adhoc', 'by'],
+  exp: ['desc', 'amount', 'payer', 'cat', 'split', 'date'],
+  member: ['name', 'role', 'bike', 'phone', 'pillionOf'],
+  room: ['name', 'note', 'members']
+};
+const openSnap = {};
+const editSig = (kind, o) => JSON.stringify(EDIT_FIELDS[kind].map(k => o[k] ?? ''));
+function snapOpen(kind, o) { openSnap[kind] = o ? {id: o.id, sig: editSig(kind, o)} : null; }
+function guardEdit(kind, list, id, sheetId) {
+  if (!id) return false;
+  const cur = (list || []).find(x => x.id === id);
+  if (!cur) { toast('This item was deleted by someone else'); $(sheetId).close(); return true; }
+  const s = openSnap[kind];
+  if (s && s.id === id && s.sig !== editSig(kind, cur)) return !askOk('Someone else just changed this item. Overwrite it with your version?');
+  return false;
 }
 
 /* ---------- Route Stop Sheet ---------- */
@@ -2834,6 +3063,7 @@ function openStopSheet(id = null, adhoc = false) {
   const t = trip();
   const s = id ? (t.stops || []).find(x => x.id === id) : null;
   editingStopId = s ? s.id : null;
+  snapOpen('stop', s);
   const locked = !s && !canEditRoute(t);
   if (locked) adhoc = true;
   const maxDay = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 1), 1);
@@ -2865,6 +3095,7 @@ function openStopSheet(id = null, adhoc = false) {
 $('stopForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
+  if (guardEdit('stop', t.stops, editingStopId, 'stopSheet')) return;
   const title = $('stopTitle').value.trim().slice(0, 160);
   if (!title) { toast('Enter a leg or stop name'); $('stopTitle').focus(); return; }
   const data = {
@@ -3007,36 +3238,102 @@ async function registerSelf(t, name, silent) {
   try { await fb.setDoc(accessRef(t, me), {name, status: 'viewer', created: Date.now()}); if (!silent) toast('Name saved'); }
   catch { whoBusy = ''; }
 }
+let joinDone = false;
+function fillJoinSheet() {
+  const t = trip(), pending = !!pendingJoinCode && t.code === pendingJoinCode;
+  $('meSheetTitle').textContent = pending ? L('Join this trip?') : L('Who are you?');
+  $('joinName').textContent = t.name;
+  $('joinCounts').textContent = crewCountText(t);
+  $('meJoinBtn').textContent = pending ? L('Join trip') : L('Save my name');
+  $('meLater').textContent = pending ? L('Not now') : L('Later');
+  const keep = document.querySelector('#mePills input:checked')?.value || '';
+  $('mePills').innerHTML = crewOrder(t).map(m => pill('radio', 'meName', m.name, esc(m.name), m.name === keep)).join('');
+  const seatKeep = $('meSeat').value;
+  const opts = seatOptions(t).list.filter(o => o.ok);
+  $('meSeat').innerHTML = opts.map(o => `<option value="${esc(o.value)}">${esc(o.value ? o.label : L('Own bike (rider)'))}</option>`).join('');
+  if (opts.some(o => o.value === seatKeep)) $('meSeat').value = seatKeep;
+}
 function openWhoSheet() {
-  const t = trip();
-  $('mePills').innerHTML = t.members.map(m => pill('radio', 'meName', m.name, esc(m.name), false)).join('');
+  fillJoinSheet();
   $('meOther').value = '';
+  $('meSeatField').hidden = true;
+  joinDone = false;
   $('meSheet').showModal();
 }
+$('meOther').addEventListener('input', () => {
+  const typed = $('meOther').value.trim();
+  $('meSeatField').hidden = !typed;
+  if (typed) document.querySelectorAll('#mePills input').forEach(i => { i.checked = false; });
+});
+function declineJoin() {
+  const code = pendingJoinCode;
+  pendingJoinCode = '';
+  const i = state.trips.findIndex(x => x.code === code);
+  if (i < 0) return;
+  stopSync();
+  state.trips.splice(i, 1);
+  if (!state.trips.length) state.trips.push(blankTrip());
+  state.currentId = state.trips[0].id;
+  save(); render(); go('route');
+}
 function onAccessSnap(snap, code) {
+  checkJoinAlerts(snap, code);
   if (!snap.metadata.fromCache) accessSyncedCode = code;
   refreshSyncSheet();
   maybePromptWho();
 }
 function maybePromptWho() {
   const t = trip();
-  if (!fb || !t.code || accessSyncedCode !== t.code || !t.ownerUid || isOwnerOf(t) || !myUid() || myAccess(t) || whoBusy === t.code) return;
-  try { if (sessionStorage.getItem('ride-ledger-who-skip')) return; } catch {}
-  let me = ''; try { me = localStorage.getItem(ME_KEY) || ''; } catch {}
-  if (me) { registerSelf(t, me, true); return; }
+  if (!fb || !t.code || accessSyncedCode !== t.code || !myUid() || whoBusy === t.code) return;
+  const pending = pendingJoinCode === t.code;
+  if (isOwnerOf(t) || myAccess(t)) { if (pending) pendingJoinCode = ''; return; }
+  if (!pending) {
+    if (!t.ownerUid) return;
+    try { if (sessionStorage.getItem('ride-ledger-who-skip')) return; } catch {}
+    let me = ''; try { me = localStorage.getItem(ME_KEY) || ''; } catch {}
+    if (me) { registerSelf(t, me, true); return; }
+  }
+  if ($('meSheet').open) { fillJoinSheet(); return; }
   if (document.querySelector('dialog[open]')) return;
   openWhoSheet();
 }
-$('meForm').addEventListener('submit', ev => {
+$('meForm').addEventListener('submit', async ev => {
   ev.preventDefault();
-  const name = ($('meOther').value.trim() || document.querySelector('#mePills input:checked')?.value || '').slice(0, 60);
+  const t = trip(), me = myUid();
+  const typed = $('meOther').value.trim().slice(0, 60);
+  const name = typed || document.querySelector('#mePills input:checked')?.value || '';
   if (!name) { toast('Enter your name first'); return; }
+  if (!fb || !t.code || !me) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
+  const existing = t.members.find(m => m.name.toLowerCase() === name.toLowerCase());
+  joinDone = true;
   $('meSheet').close();
-  registerSelf(trip(), name, false);
+  try { localStorage.setItem(ME_KEY, existing ? existing.name : name); } catch {}
+  whoBusy = t.code;
+  const who = existing ? existing.name : name;
+  try {
+    const batch = fb.writeBatch(fb.db);
+    batch.set(accessRef(t, me), {name: who, status: 'viewer', created: Date.now()});
+    if (!existing) {
+      const seat = $('meSeat').value;
+      const seatOk = seat && seatOptions(t).list.some(o => o.ok && o.value === seat);
+      const m = {id: uid(), name: who, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0, pillionOf: seatOk ? seat : '', by: me};
+      t.members.push(m);
+      batch.set(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
+    }
+    markSeen('join-' + t.code, me);
+    pendingJoinCode = '';
+    render(true);
+    toast(L('You joined the trip. Now {0}', crewCountText(t)));
+    await batch.commit();
+  } catch { whoBusy = ''; toast('Could not join the trip'); }
 });
 $('meLater').addEventListener('click', () => {
-  try { sessionStorage.setItem('ride-ledger-who-skip', '1'); } catch {}
+  if (!(pendingJoinCode && trip().code === pendingJoinCode)) { try { sessionStorage.setItem('ride-ledger-who-skip', '1'); } catch {} }
   $('meSheet').close();
+});
+$('meSheet').addEventListener('close', () => {
+  if (joinDone) { joinDone = false; return; }
+  if (pendingJoinCode && trip().code === pendingJoinCode) { declineJoin(); toast('You did not join this trip'); }
 });
 async function setAccessLevel(t, uid, editor) {
   const a = (t.access || []).find(x => x.id === uid);
@@ -3075,7 +3372,7 @@ $('memberForm').addEventListener('submit', e => {
   const seat = $('memberSeat').value;
   const seatRider = seat ? t.members.find(x => x.id === seat) : null;
   const pillionOf = seatRider && !riderOf(seatRider, t) && !pillionsOf(seat, t).length ? seat : '';
-  const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0, pillionOf};
+  const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0, pillionOf, ...(myUid() ? {by: myUid()} : {})};
   t.members.push(member);
   $('memberName').value = ''; render(true); $('memberName').focus();
   if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', member.id), cleanMemberDoc(member));
@@ -3086,6 +3383,8 @@ function openMemberSheet(id) {
   const t = trip(), m = t.members.find(x => x.id === id);
   if (!m) return;
   editingMemberId = m.id;
+  snapOpen('member', m);
+  $('memDeleteBtn').hidden = !canDeleteMember(m, t);
   $('memEditName').value = m.name;
   $('memEditBike').value = m.bike || '';
   $('memEditPhone').value = m.phone || '';
@@ -3111,6 +3410,7 @@ $('memberEditForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip(), m = t.members.find(x => x.id === editingMemberId);
   if (!m) return;
+  if (guardEdit('member', t.members, editingMemberId, 'memberSheet')) return;
   const newName = $('memEditName').value.trim().slice(0, 60);
   if (!newName) { toast('Name cannot be empty'); return; }
   m.name = newName;
@@ -3137,6 +3437,8 @@ $('memDeleteBtn').addEventListener('click', () => {
 
 function deleteMember(m) {
   const t = trip();
+  const mem = t.members.find(x => x.id === m);
+  if (mem && !canDeleteMember(mem, t)) { toast('Only the owner or approved editors can remove this member'); return; }
   const used = t.expenses.some(ex => ex.payer === m || (ex.split || []).includes(m));
   if (!askOk(used ? L('{0} is in existing expenses. Removing them also deletes the expenses they paid and re-splits the rest. Continue?', nameOf(m, t)) : L('Remove {0} from the crew?', nameOf(m, t)))) return;
   const removedExpIds = [], updatedExps = [], updatedRooms = [], updatedGears = [], updatedMembers = [];
@@ -3188,6 +3490,7 @@ function openRoomSheet(id = null) {
   if (!t.members.length) { toast('Add your crew first to assign rooms'); go('members'); return; }
   const r = id ? (t.rooms || []).find(x => x.id === id) : null;
   editingRoomId = r ? r.id : null;
+  snapOpen('room', r);
   $('roomSheetTitle').textContent = r ? L('Edit room / tent') : L('Add a new room / tent');
   $('roomDeleteBtn').hidden = !r;
   $('roomName').value = r ? r.name : L('Room {0}', (t.rooms?.length || 0) + 1);
@@ -3204,6 +3507,7 @@ function openRoomSheet(id = null) {
 $('roomForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
+  if (guardEdit('room', t.rooms, editingRoomId, 'roomSheet')) return;
   const name = ($('roomName').value.trim() || L('Room {0}', '').trim()).slice(0, 80);
   const note = $('roomNote').value.trim().slice(0, 160);
   const chosen = [...document.querySelectorAll('#roomMemberPills input:checked')].map(i => i.value);
@@ -3283,6 +3587,7 @@ function openExpense(id) {
   if (!t.members.length) { toast('Add your crew first'); go('members'); $('memberName').focus(); return; }
   const e = id ? t.expenses.find(x => x.id === id) : null;
   editingId = e ? e.id : null;
+  snapOpen('exp', e);
   const calc = compute(t);
   const lastPayer = localStorage.getItem(KEY + ':lastPayer');
   const defaultPayer = (lastPayer === FUND_ID || t.members.some(m => m.id === lastPayer)) ? lastPayer : (calc.fundCollected > 0 ? FUND_ID : t.members[0].id);
@@ -3290,7 +3595,7 @@ function openExpense(id) {
   const split = new Set(e ? e.split : t.members.map(m => m.id));
   $('expSheetTitle').textContent = e ? L('Edit expense') : L('Log an expense');
   $('expSave').textContent = e ? L('Save changes') : L('Save expense');
-  $('expDelete').hidden = !e;
+  $('expDelete').hidden = !e || !canDeleteExpense(e, t);
   $('expAmount').value = e ? numLoc(e.amount) : '';
   $('expDesc').value = e ? e.desc : '';
   $('expDate').value = e ? (e.date || '') : today();
@@ -3319,6 +3624,7 @@ $('toggleAll').addEventListener('click', () => {
 $('expForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
+  if (guardEdit('exp', t.expenses, editingId, 'expSheet')) return;
   const amount = parseAmount($('expAmount').value);
   const cat = (document.querySelector('#catPills input:checked')?.value || 'Vé / Khác').slice(0, 40);
   const payer = document.querySelector('#payerPills input:checked')?.value;
@@ -3333,7 +3639,7 @@ $('expForm').addEventListener('submit', ev => {
     expObj = t.expenses.find(x => x.id === editingId);
     if (expObj) Object.assign(expObj, {desc, amount, payer, cat, split, date});
   } else {
-    expObj = {id: uid(), ts: Date.now(), desc, amount, payer, cat, split, date};
+    expObj = {id: uid(), ts: Date.now(), desc, amount, payer, cat, split, date, ...(myUid() ? {by: myUid()} : {})};
     t.expenses.push(expObj);
   }
   localStorage.setItem(KEY + ':lastPayer', payer);
@@ -3341,8 +3647,10 @@ $('expForm').addEventListener('submit', ev => {
   if (fb && t.code && expObj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), cleanExpenseDoc(expObj));
 });
 $('expDelete').addEventListener('click', () => {
-  if (!askOk('Delete this expense?')) return;
   const t = trip(), delId = editingId;
+  const cur = t.expenses.find(x => x.id === delId);
+  if (cur && !canDeleteExpense(cur, t)) { toast('Only the person who logged it, the owner or approved editors can delete this'); return; }
+  if (!askOk('Delete this expense?')) return;
   t.expenses = t.expenses.filter(x => x.id !== delId);
   $('expSheet').close(); render(true); toast('Expense deleted');
   if (fb && t.code && delId) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', delId));
@@ -3492,7 +3800,7 @@ document.addEventListener('click', async e => {
   }
   else if (el.id === 'shareLinkBtn') {
     const url = shareUrl(t.code);
-    const msg = L('🏍️ Trip plan & shared expense log "{0}" (Code: {1})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n{2}', t.name, t.code, url);
+    const msg = L('🏍️ Join the trip "{0}" ({1})\nTap the link and confirm to join. Route, rooms and expenses are shared live:\n{2}', t.name, crewCountText(t), url);
     shareText(msg, url);
   }
   else if (el.id === 'copyCodeBtn') {
@@ -3638,6 +3946,7 @@ function openTrips() {
       <span class="display" style="font-weight:700;color:var(--accent)">${fmt(total || budgetTotal)}</span></button>`;
   }).join('');
   $('renameTrip').value = t.name;
+  $('renameTrip').disabled = !canEditRoute(t);
   $('deleteTripBtn').textContent = t.code ? L('Leave shared log {0} on this device', t.code) : L('Delete this trip');
   $('tripSheet').showModal();
 }
@@ -3645,6 +3954,7 @@ $('tripBtn').addEventListener('click', openTrips);
 
 $('renameTrip').addEventListener('input', e => {
   const t = trip();
+  if (!canEditRoute(t)) return;
   t.name = (e.target.value || 'Trip').slice(0, 120);
   render(true);
   scheduleMetaPush(t);
@@ -3673,7 +3983,7 @@ $('deleteTripBtn').addEventListener('click', () => {
   if (!askOk(msg)) return;
   if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
-  if (!state.trips.length) state.trips.push(newTrip(DEFAULT_TRIP));
+  if (!state.trips.length) state.trips.push(blankTrip());
   state.currentId = state.trips[0].id;
   $('tripSheet').close(); render(); go('route');
   toast(t.code ? 'Left the shared log on this device' : 'Trip deleted');
@@ -3867,13 +4177,13 @@ document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn'))
 /* ---------- Language switch (EN / VI) ---------- */
 const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
   '#daySheetTitle,#dayHint,#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
-  '#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
+  '#welcomeTitle,#meSheetTitle,#joinName,#joinCounts,#mePills,#meSeat,#meJoinBtn,#meLater,#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
 function applyStaticLang() {
   document.documentElement.lang = lang;
   document.title = L('Ride Ledger - Biker Trip Planner & Expense Splitter');
   $('langBtn').innerHTML = lang === 'vi' ? 'EN / <b>VI</b>' : '<b>EN</b> / VI';
   $('langBtn').setAttribute('aria-label', L('Switch language'));
-  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members').forEach(root => {
+  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members, #welcome').forEach(root => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = w.nextNode())) {
@@ -3888,7 +4198,7 @@ function applyStaticLang() {
       node.nodeValue = node.__lead + L(node.__en) + node.__trail;
     }
   });
-  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members, main > section').forEach(root => {
+  document.querySelectorAll('header, nav.tabs, dialog.sheet, #view-members, #welcome, main > section').forEach(root => {
     [root, ...root.querySelectorAll('[placeholder],[aria-label]')].forEach(el => {
       if (el.closest(STATIC_SKIP)) return;
       el.__en = el.__en || {};
@@ -3908,6 +4218,26 @@ function setLang(next) {
   if ($('syncSheet').open) renderSyncSheet();
 }
 $('langBtn').addEventListener('click', () => setLang(lang === 'vi' ? 'en' : 'vi'));
+$('welcomeLang').addEventListener('click', () => setLang(lang === 'vi' ? 'en' : 'vi'));
+$('welcomeCreate').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('welcomeName').value.trim().slice(0, 120);
+  if (!name) { toast('Enter a trip name first'); $('welcomeName').focus(); return; }
+  const nt = newTrip(name);
+  state.trips = state.trips.filter(x => !x.blank);
+  state.trips.push(nt);
+  state.currentId = nt.id;
+  $('welcomeName').value = '';
+  save(); render(); go('route');
+  toast('Trip created');
+});
+$('welcomeJoin').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('welcomeCode').value;
+  if (!v.trim()) { toast('Enter the trip link or code first'); $('welcomeCode').focus(); return; }
+  joinByCode(v);
+  if (!isBlankTrip(trip())) $('welcomeCode').value = '';
+});
 
 applyStaticLang();
 render(); go(trip().stops.length ? 'route' : 'expenses'); initFirebase();

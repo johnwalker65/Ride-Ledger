@@ -95,7 +95,7 @@ service cloud.firestore {
     // Strict schema validator for /trips/{tripId}/members/{memberId} (create and update).
     function isValidMember(data) {
       return data.keys().hasAll(['name', 'created'])
-        && data.keys().hasOnly(['name', 'created', 'role', 'bike', 'phone', 'fundPaid', 'pillionOf', 'pos'])
+        && data.keys().hasOnly(['name', 'created', 'role', 'bike', 'phone', 'fundPaid', 'pillionOf', 'pos', 'by'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 60
@@ -105,6 +105,7 @@ service cloud.firestore {
         && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
         && (!('pillionOf' in data) || (data.pillionOf is string && data.pillionOf.size() <= 40))
         && (!('pos' in data) || ((data.pos is int || data.pos is float) && data.pos >= 1 && data.pos <= 999))
+        && (!('by' in data) || (data.by is string && data.by.size() >= 1 && data.by.size() <= 128))
         && (!('fundPaid' in data) || (
           (data.fundPaid is int || data.fundPaid is float)
           && data.fundPaid >= 0
@@ -115,7 +116,7 @@ service cloud.firestore {
     // Strict schema validator for /trips/{tripId}/expenses/{expenseId} (create and update).
     function isValidExpense(data) {
       return data.keys().hasAll(['desc', 'amount', 'payer', 'cat', 'split', 'date', 'ts'])
-        && data.keys().hasOnly(['desc', 'amount', 'payer', 'cat', 'split', 'date', 'ts'])
+        && data.keys().hasOnly(['desc', 'amount', 'payer', 'cat', 'split', 'date', 'ts', 'by'])
         && data.desc is string
         && data.desc.size() >= 1
         && data.desc.size() <= 200
@@ -135,6 +136,7 @@ service cloud.firestore {
         && data.split.join('').size() <= 2400
         && data.date is string
         && data.date.size() <= 16
+        && (!('by' in data) || (data.by is string && data.by.size() >= 1 && data.by.size() <= 128))
         && isValidTimestampNum(data.ts);
     }
 
@@ -255,6 +257,8 @@ service cloud.firestore {
           || (resource.data.get('ownerUid', '') == '' && signedIn() && request.resource.data.ownerUid == request.auth.uid)
           || (signedIn() && request.resource.data.ownerUid == request.auth.uid && recoveryProven(tripId)))
         && (request.resource.data.get('startDate', '') == resource.data.get('startDate', '')
+          || canEditRoute(tripId))
+        && (request.resource.data.name == resource.data.name
           || canEditRoute(tripId));
       allow delete: if validTripId(tripId)
         && (resource.data.get('ownerUid', '') == ''
@@ -317,25 +321,37 @@ service cloud.firestore {
           && validDocId(memberId)
           && isValidMember(request.resource.data)
           && (canEditRoute(tripId)
-            || (request.resource.data.get('role', '') == '' && !('pos' in request.resource.data)));
+            || (request.resource.data.get('role', '') == '' && !('pos' in request.resource.data)
+              && (!('by' in request.resource.data) || (signedIn() && request.resource.data.by == request.auth.uid))));
         allow update: if validTripId(tripId)
           && validDocId(memberId)
           && isValidMember(request.resource.data)
           && (canEditRoute(tripId)
             || (request.resource.data.get('role', '') == resource.data.get('role', '')
-              && request.resource.data.get('pos', 0) == resource.data.get('pos', 0)));
-        allow delete: if validTripId(tripId);
+              && request.resource.data.get('pos', 0) == resource.data.get('pos', 0)
+              && request.resource.data.get('by', '') == resource.data.get('by', '')));
+        // Owner and editors can remove anyone; others only the members they added themselves.
+        allow delete: if validTripId(tripId)
+          && (canEditRoute(tripId)
+            || (signedIn() && resource.data.get('by', '') == request.auth.uid));
       }
 
       match /expenses/{expenseId} {
         allow get, list: if validTripId(tripId);
         allow create: if validTripId(tripId)
           && validDocId(expenseId)
-          && isValidExpense(request.resource.data);
+          && isValidExpense(request.resource.data)
+          && (!('by' in request.resource.data) || (signedIn() && request.resource.data.by == request.auth.uid));
+        // Anyone can fix an amount, but the creator stamp cannot be changed (except by owner/editors).
         allow update: if validTripId(tripId)
           && validDocId(expenseId)
-          && isValidExpense(request.resource.data);
-        allow delete: if validTripId(tripId);
+          && isValidExpense(request.resource.data)
+          && (canEditRoute(tripId)
+            || request.resource.data.get('by', '') == resource.data.get('by', ''));
+        // Owner and editors can delete any expense; others only the ones they logged.
+        allow delete: if validTripId(tripId)
+          && (canEditRoute(tripId)
+            || (signedIn() && resource.data.get('by', '') == request.auth.uid));
       }
 
       match /stops/{stopId} {

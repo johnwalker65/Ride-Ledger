@@ -57,3 +57,10 @@ Logo The Nomad Republic nằm ở `assets/the-nomad-republic.png`. Chạy `pytho
    ```powershell
    npx.cmd -y firebase-tools@latest deploy --only firestore:rules
    ```
+
+## App Check (chống bot ghi dữ liệu, v7.3)
+App đã có sẵn code App Check nhưng đang tắt (`APP_CHECK_SITE_KEY` trong `index.html` để trống). Bật như sau:
+1. Vào https://www.google.com/recaptcha/admin, tạo khoá **reCAPTCHA v3**, thêm tên miền `rideledger.pages.dev` (và `localhost` nếu cần thử). Lấy **Site key** và **Secret key**.
+2. Firebase Console > **App Check** > tab **Apps** > chọn app web > **reCAPTCHA** > dán **Secret key**.
+3. Dán **Site key** vào hằng số `APP_CHECK_SITE_KEY` trong `index.html`, commit và push, đợi Cloudflare triển khai.
+4. Dùng app vài ngày, xem trang App Check thấy phần lớn yêu cầu đã "Verified" thì mới bấm **Enforce** cho **Cloud Firestore** và **Authentication**. Bật enforce quá sớm sẽ chặn những điện thoại chưa cập nhật bản mới.
