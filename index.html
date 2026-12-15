@@ -723,9 +723,6 @@
   body.welcome header,body.welcome main,body.welcome nav.tabs,body.welcome .fab{display:none}
   #welcome .lang-btn{align-self:flex-end;background:#fff;border:1.5px solid var(--line);color:var(--muted)}
   #welcomeCode{font-family:inherit;font-size:16px;font-weight:500;text-transform:none;letter-spacing:normal}
-  .welcome-install{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:var(--shadow-sm)}
-  .welcome-install svg{color:var(--brand)}
-  .welcome-install-hint{max-width:360px;margin:0}
   .welcome-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   #welcome > :not(.welcome-bg){position:relative;z-index:1}
   .welcome-logo{width:min(240px,70%);height:auto;margin-top:4px}
@@ -876,11 +873,6 @@
       <input class="input code-input" id="welcomeCode" maxlength="200" placeholder="Trip link or code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Trip link or code">
       <button class="btn ghost block" type="submit" style="margin-top:10px">Join trip</button>
     </form>
-    <button class="welcome-install" id="welcomeInstall" type="button" hidden>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-      Install app to Home Screen
-    </button>
-    <p class="hint welcome-install-hint" id="welcomeInstallHint" hidden></p>
   </section>
 
   <button class="fab" id="fab" aria-label="Add new">+</button>
@@ -1180,8 +1172,6 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
-"Install app to Home Screen": "Cài app vào Màn hình chính",
-"Open your browser menu and choose \"Install app\" or \"Add to Home Screen\".": "Mở menu của trình duyệt rồi chọn \"Cài đặt ứng dụng\" hoặc \"Thêm vào Màn hình chính\".",
 "Create a new trip, or enter a code to join the crew.": "Tạo hành trình mới, hoặc nhập mã để vào đoàn.",
 "Create a new trip": "Tạo hành trình mới",
 "Create trip": "Tạo hành trình",
@@ -4027,25 +4017,12 @@ $('importFile').addEventListener('change', async e => {
 /* ---------- Install (PWA) ---------- */
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
-window.addEventListener('appinstalled', () => { $('welcomeInstall').hidden = true; $('welcomeInstallHint').hidden = true; });
 $('installBtn').addEventListener('click', async () => {
   if (!deferredPrompt) return;
   deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true;
 });
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-if (isIOS && !standalone) $('iosHint').hidden = false;
-$('welcomeInstall').hidden = !!standalone;
-$('welcomeInstall').addEventListener('click', async () => {
-  const hint = $('welcomeInstallHint');
-  if (deferredPrompt) {
-    deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true;
-    return;
-  }
-  hint.textContent = isIOS ? L('On iPhone: tap Safari\'s Share button, then "Add to Home Screen" to install.')
-    : L('Open your browser menu and choose "Install app" or "Add to Home Screen".');
-  hint.hidden = false;
-});
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 
 
