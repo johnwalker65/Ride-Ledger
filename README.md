@@ -26,6 +26,16 @@ Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
 - **Giao diện sáng** kiểu biker phiêu lưu: nền giấy cát, đường đèo ở đầu trang, màu cam hoàng hôn và xanh rừng, font Barlow Condensed cho tiêu đề và số tiền.
 - **Người ngồi sau (Pillion):** ở tab Đội xe, chọn ô *Chỗ ngồi* khi thêm người, hoặc bấm nút **+ Ngồi sau** trên thẻ của rider. Người ngồi sau được ghép với rider, tính là một thành viên của đoàn (chia tiền, xếp phòng, quỹ đoàn như bình thường). Mỗi xe tối đa một người ngồi sau; xoá rider thì người ngồi sau tự thành rider riêng. Cần deploy lại `firestore.rules` để sổ chung đồng bộ trường `pillionOf`.
 
+## Giờ xuất phát & phân quyền (v6.5)
+
+- Đầu mỗi ngày trong tab Route có dòng **Xuất phát**: bấm **Đặt giờ xuất phát**, tick **Thông báo cho cả đoàn** để mọi máy đang mở app nhận banner, tuỳ chọn gửi luôn vào nhóm chat.
+- **Chỉ chủ hành trình và người được cấp quyền** mới sửa lộ trình, nhập My Maps, đổi ngày bắt đầu và đặt giờ xuất phát. Thành viên khác vẫn tick hoàn thành điểm dừng và báo điểm phát sinh.
+- Người tạo mã hành trình tự thành chủ. Hành trình cũ chưa có chủ: mở **Mã hành trình** rồi bấm **Tôi là người tạo, nhận quyền chủ**. Thành viên bấm **Xin quyền sửa**, chủ duyệt trong cùng màn hình.
+- Phân quyền được chặn ở `firestore.rules` bằng đăng nhập ẩn danh Firebase. **Phải bật Authentication > Sign-in method > Anonymous** trong Firebase Console và deploy lại rules. Danh tính nằm trong trình duyệt của máy: xoá dữ liệu trình duyệt hoặc gỡ app cài trên màn hình chính sẽ mất quyền chủ.
+## Điểm phát sinh (v6.4)
+
+Ở tab Route bấm **Điểm phát sinh** để thêm điểm dừng ngoài kế hoạch (nổ lốp, sập cầu, đổi đường...). Điểm có nhãn PHÁT SINH và tên người thêm. Ai đang mở app với cùng mã hành trình sẽ thấy banner báo ngay; bấm **Bật thông báo đoàn** để có thêm thông báo của trình duyệt. App không có máy chủ đẩy thông báo nên người đóng app sẽ thấy banner ở lần mở sau, vì vậy form có sẵn tuỳ chọn gửi luôn vào nhóm chat. **Cần deploy lại `firestore.rules`** (thêm trường `adhoc`, `by`).
+
 ## Logo
 
 Logo The Nomad Republic nằm ở `assets/the-nomad-republic.png`. Chạy `python tools/make-assets.py` để tạo lại logo trong app và các icon (`icons/`) trên nền bình minh hợp với giao diện.

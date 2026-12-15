@@ -2,8 +2,8 @@
 
 Run from the project folder:  python tools/make-assets.py
 
-- icons/logo-full.png     full logo with the wordmark (white background, used with mix-blend-mode:multiply)
-- icons/logo-emblem.png   emblem only (header badge)
+- icons/logo-full.png     full logo with the wordmark, transparent background
+- icons/logo-emblem.png   emblem only (header badge), transparent background
 - icons/icon-*.png        app icons: emblem on a sunrise / ridge background that matches the app theme
 """
 import os
@@ -27,15 +27,59 @@ emblem = emblem.crop((0, max(0, ys.min() - 4), emblem.width, emblem.height))
 
 
 def to_width(im, w):
-    return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    if im.mode != 'RGBA':
+        return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    # resize with premultiplied alpha so no white halo appears around the edges
+    arr = np.asarray(im).astype(float)
+    pre = arr.copy()
+    pre[..., :3] *= arr[..., 3:4] / 255.0
+    h = round(im.height * w / im.width)
+    chans = [np.asarray(Image.fromarray(pre[..., i].astype('float32'), 'F').resize((w, h), Image.LANCZOS)) for i in range(4)]
+    out = np.stack(chans, axis=-1)
+    al = np.clip(out[..., 3:4], 0, 255)
+    rgb = np.where(al > 0.5, out[..., :3] * 255.0 / np.maximum(al, 1), 0)
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), al]).astype('uint8'), 'RGBA')
+
+
+def white_to_transparent(rgb_img):
+    """Drop the white backdrop (and white letter counters) but keep the silver star opaque."""
+    a = np.asarray(rgb_img).astype(float)
+    h, w, _ = a.shape
+    near = (a.min(axis=2) >= 244)
+    mask = Image.fromarray(np.dstack([near * 255] * 3).astype('uint8'), 'RGB')
+    for seed in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+        if mask.getpixel(seed) == (255, 255, 255):
+            ImageDraw.floodfill(mask, seed, (128, 0, 0))
+    bg = np.asarray(mask)[..., 0] == 128              # white connected to the outside
+    wordmark_y = int(1044 * w / 1024)
+    bg[wordmark_y:] |= near[wordmark_y:]              # letter counters inside the wordmark
+    band = np.asarray(Image.fromarray((bg * 255).astype('uint8'), 'L').filter(ImageFilter.MaxFilter(7))) > 0
+    band &= ~bg                                       # anti-aliased edge pixels next to the backdrop
+    alpha = np.full((h, w), 255.0)
+    alpha[bg] = 0
+    deficit = (255 - a).max(axis=2) / 255.0           # colour-to-alpha against white
+    safe = np.where(deficit > 0.02, deficit, 1.0)
+    rec = np.clip(255 - (255 - a) / safe[..., None], 0, 255)
+    alpha[band] = np.where(deficit[band] > 0.04, deficit[band] * 255, 0)
+    out = a.copy()
+    out[band] = rec[band]
+    return Image.fromarray(np.dstack([out, alpha]).astype('uint8'), 'RGBA')
+
 
 
 fa = np.asarray(logo).astype(int)
 fy = np.where((fa.min(axis=2) < 225).any(axis=1))[0]
 fx = np.where((fa.min(axis=2) < 225).any(axis=0))[0]
-full = logo.crop((max(0, fx.min() - 10), max(0, fy.min() - 10), min(W, fx.max() + 10), min(H, fy.max() + 10)))
-to_width(full, 720).save(os.path.join(OUT, 'logo-full.png'), optimize=True)
-to_width(emblem, 512).save(os.path.join(OUT, 'logo-emblem.png'), optimize=True)
+logo_rgba = white_to_transparent(logo)
+box = (max(0, fx.min() - 10), max(0, fy.min() - 10), min(W, fx.max() + 10), min(H, fy.max() + 10))
+to_width(logo_rgba.crop(box), 720).save(os.path.join(OUT, 'logo-full.png'), optimize=True)
+ebox = (int(55 * k), 0, int(970 * k), int(1044 * k))
+em_rgba = logo_rgba.crop(ebox)
+ea = np.asarray(em_rgba)[..., 3]
+ety = np.where((ea > 10).any(axis=1))[0]
+etx = np.where((ea > 10).any(axis=0))[0]
+em_rgba = em_rgba.crop((max(0, etx.min() - 4), max(0, ety.min() - 4), min(em_rgba.width, etx.max() + 5), min(em_rgba.height, ety.max() + 5)))
+to_width(em_rgba, 512).save(os.path.join(OUT, 'logo-emblem.png'), optimize=True)
 
 
 def background(size):

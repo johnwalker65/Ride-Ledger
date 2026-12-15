@@ -27,10 +27,45 @@ service cloud.firestore {
         && val <= 9007199254740991;
     }
 
+    // -------------------------------------------------------------------------
+    // Route permissions.
+    // A trip has an optional owner (ownerUid, a Firebase anonymous-auth uid). The owner and
+    // anyone the owner approved (access/{uid}.status == 'editor') may change the route, the
+    // start date and the daily departure times. A trip with no owner yet (created by an older
+    // app version) stays open until its creator claims it.
+    // getAfter/existsAfter are used so a batch that creates the trip and its route together passes.
+    // -------------------------------------------------------------------------
+    function tripPath(tripId) {
+      return /databases/$(database)/documents/trips/$(tripId);
+    }
+
+    function tripOwner(tripId) {
+      return existsAfter(tripPath(tripId)) ? getAfter(tripPath(tripId)).data.get('ownerUid', '') : '';
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(tripId) {
+      return signedIn() && tripOwner(tripId) == request.auth.uid;
+    }
+
+    function isEditor(tripId) {
+      return isOwner(tripId)
+        || (signedIn()
+          && exists(/databases/$(database)/documents/trips/$(tripId)/access/$(request.auth.uid))
+          && get(/databases/$(database)/documents/trips/$(tripId)/access/$(request.auth.uid)).data.status == 'editor');
+    }
+
+    function canEditRoute(tripId) {
+      return tripOwner(tripId) == '' || isEditor(tripId);
+    }
+
     // Strict schema validator for /trips/{tripId} (invoked on both create and update).
     function isValidTrip(data) {
       return data.keys().hasAll(['name', 'created'])
-        && data.keys().hasOnly(['name', 'created', 'updatedAt', 'startDate', 'treasurerId', 'fundTarget'])
+        && data.keys().hasOnly(['name', 'created', 'updatedAt', 'startDate', 'treasurerId', 'fundTarget', 'ownerUid'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 120
@@ -38,6 +73,7 @@ service cloud.firestore {
         && (!('updatedAt' in data) || isValidTimestampNum(data.updatedAt))
         && (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 16))
         && (!('treasurerId' in data) || (data.treasurerId is string && data.treasurerId.size() <= 40))
+        && (!('ownerUid' in data) || (data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128))
         && (!('fundTarget' in data) || (
           (data.fundTarget is int || data.fundTarget is float)
           && data.fundTarget >= 0
@@ -93,7 +129,7 @@ service cloud.firestore {
     // Strict schema validator for /trips/{tripId}/stops/{stopId} (create and update).
     function isValidStop(data) {
       return data.keys().hasAll(['day', 'title', 'done', 'created'])
-        && data.keys().hasOnly(['day', 'time', 'title', 'place', 'km', 'kind', 'note', 'done', 'created'])
+        && data.keys().hasOnly(['day', 'time', 'title', 'place', 'km', 'kind', 'note', 'done', 'created', 'adhoc', 'by'])
         && (data.day is int || data.day is float)
         && data.day >= 1
         && data.day <= 60
@@ -110,7 +146,33 @@ service cloud.firestore {
           && data.km <= 50000
         ))
         && (!('kind' in data) || (data.kind is string && data.kind.size() <= 30))
-        && (!('note' in data) || (data.note is string && data.note.size() <= 300));
+        && (!('note' in data) || (data.note is string && data.note.size() <= 300))
+        && (!('adhoc' in data) || data.adhoc is bool)
+        && (!('by' in data) || (data.by is string && data.by.size() <= 60));
+    }
+
+    // Strict schema validator for /trips/{tripId}/days/{day}: departure time of one day.
+    function isValidDay(data) {
+      return data.keys().hasAll(['day', 'start'])
+        && data.keys().hasOnly(['day', 'start', 'notifyAt', 'by'])
+        && (data.day is int || data.day is float)
+        && data.day >= 1
+        && data.day <= 60
+        && data.start is string
+        && data.start.size() <= 16
+        && (!('notifyAt' in data) || isValidTimestampNum(data.notifyAt))
+        && (!('by' in data) || (data.by is string && data.by.size() <= 60));
+    }
+
+    // Strict schema validator for /trips/{tripId}/access/{uid}: a request to edit, or an approval.
+    function isValidAccess(data) {
+      return data.keys().hasAll(['name', 'status', 'created'])
+        && data.keys().hasOnly(['name', 'status', 'created'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && (data.status == 'pending' || data.status == 'editor')
+        && isValidTimestampNum(data.created);
     }
 
     // Strict schema validator for /trips/{tripId}/gears/{gearId} (create and update).
@@ -170,9 +232,46 @@ service cloud.firestore {
       allow get: if validTripId(tripId);
       allow list: if false;
 
-      allow create: if validTripId(tripId) && isValidTrip(request.resource.data);
-      allow update: if validTripId(tripId) && isValidTrip(request.resource.data);
-      allow delete: if validTripId(tripId);
+      // Only the signed-in creator can become owner; ownership can be claimed once (when unset) and never changed.
+      allow create: if validTripId(tripId)
+        && isValidTrip(request.resource.data)
+        && (!('ownerUid' in request.resource.data)
+          || (signedIn() && request.resource.data.ownerUid == request.auth.uid));
+      allow update: if validTripId(tripId)
+        && isValidTrip(request.resource.data)
+        && (request.resource.data.get('ownerUid', '') == resource.data.get('ownerUid', '')
+          || (resource.data.get('ownerUid', '') == '' && signedIn() && request.resource.data.ownerUid == request.auth.uid))
+        && (request.resource.data.get('startDate', '') == resource.data.get('startDate', '')
+          || canEditRoute(tripId));
+      allow delete: if validTripId(tripId)
+        && (resource.data.get('ownerUid', '') == ''
+          || (signedIn() && resource.data.ownerUid == request.auth.uid));
+
+      match /access/{uid} {
+        allow get, list: if validTripId(tripId);
+        // Anyone signed in may ask for edit access for themselves (always as 'pending').
+        allow create: if validTripId(tripId)
+          && signedIn()
+          && request.auth.uid == uid
+          && isValidAccess(request.resource.data)
+          && request.resource.data.status == 'pending';
+        // Only the owner approves; a person may withdraw their own entry.
+        allow update: if validTripId(tripId)
+          && isOwner(tripId)
+          && isValidAccess(request.resource.data);
+        allow delete: if validTripId(tripId)
+          && signedIn()
+          && (request.auth.uid == uid || isOwner(tripId));
+      }
+
+      match /days/{dayId} {
+        allow get, list: if validTripId(tripId);
+        allow create, update: if validTripId(tripId)
+          && validDocId(dayId)
+          && isValidDay(request.resource.data)
+          && canEditRoute(tripId);
+        allow delete: if validTripId(tripId) && canEditRoute(tripId);
+      }
 
       match /members/{memberId} {
         allow get, list: if validTripId(tripId);
@@ -198,13 +297,18 @@ service cloud.firestore {
 
       match /stops/{stopId} {
         allow get, list: if validTripId(tripId);
+        // Editors change the route. Any signed-in member can report an unplanned stop and tick stops done.
         allow create: if validTripId(tripId)
           && validDocId(stopId)
-          && isValidStop(request.resource.data);
+          && isValidStop(request.resource.data)
+          && (canEditRoute(tripId)
+            || (signedIn() && request.resource.data.get('adhoc', false) == true));
         allow update: if validTripId(tripId)
           && validDocId(stopId)
-          && isValidStop(request.resource.data);
-        allow delete: if validTripId(tripId);
+          && isValidStop(request.resource.data)
+          && (canEditRoute(tripId)
+            || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done'])));
+        allow delete: if validTripId(tripId) && canEditRoute(tripId);
       }
 
       match /gears/{gearId} {

@@ -86,9 +86,9 @@
     border-radius:14px;min-height:42px;box-shadow:var(--shadow-sm);
   }
   .trip-btn:active{border-color:var(--brand)}
-  .brand-logo{width:44px;height:auto;max-height:40px;object-fit:contain;mix-blend-mode:multiply;flex:0 0 auto}
+  .brand-logo{width:44px;height:auto;max-height:40px;object-fit:contain;flex:0 0 auto}
   .brand-foot{display:flex;justify-content:center;margin-top:24px}
-  .brand-foot img{width:min(230px,72%);height:auto;mix-blend-mode:multiply}
+  .brand-foot img{width:min(230px,72%);height:auto}
   .route-badge{
     background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;
     font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;
@@ -518,6 +518,34 @@
   .stack > * + *{margin-top:10px}
   .hint{font-size:12px;color:var(--muted)}
 
+  .adhoc-tag{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FDE2D3;color:var(--danger);padding:1px 8px;border-radius:999px}
+  .stop-row.adhoc{background:linear-gradient(90deg,#FFF1E2,transparent 65%);box-shadow:inset 3px 0 0 var(--brand)}
+  .stop-by{font-size:12px;color:var(--muted);margin-top:2px}
+  .adhoc-box{background:#FFF3E8;border:1.5px dashed var(--brand);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+  .adhoc-box .chk{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--accent);cursor:pointer}
+  .adhoc-box .chk.plain{font-weight:600;color:var(--ink);margin-top:10px}
+  .adhoc-box input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--brand);margin:0}
+  .adhoc-box .hint{margin-top:8px}
+  .route-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .crew-alert{
+    position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:120;
+    background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:none;
+    border-left:6px solid var(--brand);box-shadow:0 14px 34px rgba(30,43,37,.45);max-width:520px;margin:0 auto;
+  }
+  .crew-alert.show{display:block}
+  .crew-alert .ca-title{font-weight:800;font-size:16px;margin-bottom:6px}
+  .crew-alert .ca-item{font-size:14px;margin-bottom:6px;word-break:break-word}
+  .crew-alert .ca-item span{color:#D9E2DC;font-size:12px}
+  .crew-alert .ca-btns{display:flex;gap:8px;margin-top:10px}
+  .crew-alert .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+  .day-start{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 2px 8px;font-size:13px;color:var(--muted)}
+  .day-start b{font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--accent);background:#FFF1E2;border-radius:999px;padding:0 9px}
+  .day-start em{font-style:normal}
+  .viewer-note{margin-top:12px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .sub-h{margin:0 0 6px;font-size:16px}
+  .label-sm{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px}
+  .access-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
+  .access-row > span:first-child{font-weight:600;word-break:break-word;min-width:0}
   .toast{
     position:fixed;left:50%;bottom:calc(158px + var(--safe-b));transform:translateX(-50%);
     background:var(--ink);color:#fff;
@@ -540,7 +568,7 @@
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language"><b>EN</b> / VI</button>
       <button class="sync-pill" id="syncBtn" aria-haspopup="dialog">
         <span class="led" aria-hidden="true"></span>
-        <span id="syncLabel">Shared log</span>
+        <span id="syncLabel">Trip code</span>
       </button>
     </div>
     <div class="gauges">
@@ -649,6 +677,32 @@
   </form>
 </dialog>
 
+<!-- Departure time sheet -->
+<dialog class="sheet" id="daySheet" aria-labelledby="daySheetTitle">
+  <form id="dayForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="daySheetTitle">Departure time</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="dayStart">Departure time</label>
+        <input class="input" type="time" id="dayStart">
+      </div>
+      <div class="adhoc-box">
+        <label class="chk"><input type="checkbox" id="dayNotify" checked><span>Notify the whole crew</span></label>
+        <label class="chk plain"><input type="checkbox" id="dayShare" checked><span>Also send to the group chat</span></label>
+        <div class="hint" id="dayHint"></div>
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit">Save departure time</button>
+        <button class="btn ghost block" type="button" id="dayClear">Clear departure time</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 <!-- Route Stop sheet -->
 <dialog class="sheet" id="stopSheet" aria-labelledby="stopSheetTitle">
   <form id="stopForm" method="dialog">
@@ -658,6 +712,17 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
+      <div class="adhoc-box">
+        <label class="chk"><input type="checkbox" id="stopAdhoc"><span>Unplanned stop (alert the crew)</span></label>
+        <div id="adhocExtra" hidden>
+          <div class="field" style="margin:10px 0 0">
+            <label for="stopBy">Added by</label>
+            <select class="input" id="stopBy"></select>
+          </div>
+          <label class="chk plain" id="stopShareRow"><input type="checkbox" id="stopShare" checked><span>Also send to the group chat</span></label>
+          <div class="hint" id="adhocHint"></div>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="field">
           <label for="stopDay">Day number</label>
@@ -814,11 +879,76 @@
 
 <input type="file" id="kmlFile" multiple hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="crew-alert" id="crewAlert" role="alert" aria-live="assertive"></div>
 
 <script>
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Route editing": "Quyền chỉnh lộ trình",
+"This trip has no owner yet, so anyone with the code can edit the route. If you created it, claim it to lock the route.": "Hành trình này chưa có chủ nên ai có mã cũng sửa được lộ trình. Nếu bạn là người tạo, hãy nhận quyền chủ để khoá lại.",
+"I created this trip, claim ownership": "Tôi là người tạo, nhận quyền chủ",
+"You are the owner. Only you and the people you approve can edit the route, My Maps and departure times.": "Bạn là chủ hành trình. Chỉ bạn và người bạn duyệt mới sửa được lộ trình, My Maps và giờ xuất phát.",
+"Requests": "Yêu cầu",
+"Editors": "Người được sửa",
+"No editors yet.": "Chưa có ai được cấp quyền.",
+"Approve": "Duyệt",
+"Decline": "Từ chối",
+"Remove": "Gỡ quyền",
+"You can edit the route, My Maps and departure times.": "Bạn được sửa lộ trình, My Maps và giờ xuất phát.",
+"Give up edit access": "Bỏ quyền sửa",
+"Request sent, waiting for the owner to approve.": "Đã gửi yêu cầu, đang chờ chủ hành trình duyệt.",
+"Cancel request": "Huỷ yêu cầu",
+"View only. Ask the owner for permission to edit the route.": "Chỉ xem. Hãy xin chủ hành trình cấp quyền sửa lộ trình.",
+"Your name": "Tên của bạn",
+"Request edit access": "Xin quyền sửa",
+"Sign-in for permissions is not ready yet. Check your connection and reopen the app.": "Chưa đăng nhập được để phân quyền. Kiểm tra kết nối rồi mở lại app.",
+"View only. The owner can let you edit the route.": "Chỉ xem. Chủ hành trình có thể cấp quyền sửa lộ trình cho bạn.",
+"Ask for edit access": "Xin quyền sửa",
+"Only the owner or approved editors can change the route": "Chỉ chủ hành trình hoặc người được cấp quyền mới sửa được lộ trình",
+"You are now the owner of this trip": "Bạn đã là chủ hành trình này",
+"Could not claim ownership": "Không nhận được quyền chủ",
+"Request sent": "Đã gửi yêu cầu",
+"Could not send the request": "Không gửi được yêu cầu",
+"Could not update access": "Không cập nhật được quyền",
+"Enter your name first": "Nhập tên của bạn trước",
+"Editor added": "Đã cấp quyền sửa",
+"Access removed": "Đã gỡ quyền",
+"Departs": "Xuất phát",
+"Departure time not set": "Chưa đặt giờ xuất phát",
+"Change": "Đổi",
+"Set departure time": "Đặt giờ xuất phát",
+"Departure time": "Giờ xuất phát",
+"Notify the whole crew": "Thông báo cho cả đoàn",
+"Save departure time": "Lưu giờ xuất phát",
+"Clear departure time": "Xoá giờ xuất phát",
+"Departure time saved": "Đã lưu giờ xuất phát",
+"Departure time saved, crew alerted": "Đã lưu giờ xuất phát, đã báo cả đoàn",
+"Departure time cleared": "Đã xoá giờ xuất phát",
+"Day {0} departure: {1}": "Ngày {0} xuất phát lúc {1}",
+"⏰ Day {0} departure: {1}": "⏰ Ngày {0} xuất phát lúc {1}",
+"Departure time set": "Đã đặt giờ xuất phát",
+"{0} departure times set": "Có {0} giờ xuất phát mới",
+"{0} crew alerts": "Có {0} thông báo mới",
+"Set by {0}": "Đặt bởi {0}",
+"Unplanned stop (alert the crew)": "Điểm phát sinh (báo cho cả đoàn)",
+"Added by": "Người thêm",
+"Also send to the group chat": "Gửi luôn vào nhóm chat",
+"Unplanned": "Phát sinh",
+"Unplanned stop": "Điểm phát sinh",
+"Turn on crew alerts": "Bật thông báo đoàn",
+"Everyone using this shared log gets an alert in the app.": "Mọi người đang dùng nhật ký chung sẽ nhận thông báo trong app.",
+"This trip has no shared log yet, so only the group chat message reaches the crew.": "Hành trình này chưa có nhật ký chung nên chỉ tin nhắn vào nhóm chat mới đến được cả đoàn.",
+"Nobody selected": "Chưa chọn",
+"Added by {0}": "Thêm bởi {0}",
+"🚧 UNPLANNED STOP — {0}": "🚧 ĐIỂM PHÁT SINH — {0}",
+"Unplanned stop added": "Có điểm phát sinh mới",
+"{0} unplanned stops added": "Có {0} điểm phát sinh mới",
+"View route": "Xem lộ trình",
+"Got it": "Đã rõ",
+"Unplanned stop added, crew alerted": "Đã thêm điểm phát sinh, đã báo cả đoàn",
+"Crew alerts are on": "Đã bật thông báo đoàn",
+"Crew alerts are blocked in your browser settings": "Trình duyệt đang chặn thông báo, hãy bật lại trong cài đặt",
  "TRIP": "CUNG",
  "Name or nickname, e.g. Tom": "Tên hoặc biệt danh, vd: Tí",
  "Member name": "Tên thành viên",
@@ -884,22 +1014,22 @@ const VI = {
  "Delete this room": "Xoá phòng này",
  "Add a new room / tent": "Thêm phòng / lều mới",
  "Edit room / tent": "Sửa phòng / lều",
- "Live shared log": "Sổ chung trực tuyến",
- "Your trips": "Danh sách cung đường",
- "New trip name, e.g. Ha Giang 4D3N": "Tên cung mới, ví dụ: Hà Giang 4N3Đ",
- "New trip name": "Tên cung mới",
+ "Live shared log": "Mã hành trình & sổ chung trực tuyến",
+ "Your trips": "Danh sách hành trình",
+ "New trip name, e.g. Ha Giang 4D3N": "Tên hành trình mới, ví dụ: Hà Giang 4N3Đ",
+ "New trip name": "Tên hành trình mới",
  "Create": "Tạo",
  "ENTER TRIP CODE (E.G. K7M4P9)": "NHẬP MÃ CUNG (VD: K7M4P9)",
- "Enter trip code": "Nhập mã cung",
- "Join trip": "Vào cung",
- "Rename current trip": "Đổi tên cung hiện tại",
+ "Enter trip code": "Nhập mã hành trình",
+ "Join trip": "Vào hành trình",
+ "Rename current trip": "Đổi tên hành trình hiện tại",
  "Install app to home screen": "Cài app ra màn hình chính",
  "On iPhone: tap Safari's Share button, then \"Add to Home Screen\" to install.": "Trên iPhone: bấm nút Chia sẻ của Safari, rồi chọn \"Thêm vào Màn hình chính\" để cài.",
  "Export backup file (.json)": "Xuất file sao lưu (.json)",
- "Import trip file": "Nhập file cung",
- "Delete this trip": "Xoá cung này",
+ "Import trip file": "Nhập file hành trình",
+ "Delete this trip": "Xoá hành trình này",
  "Switch language": "Đổi ngôn ngữ",
- "Ride Ledger - Biker Trip Planner & Expense Splitter": "Chốt Cung - Lên kế hoạch & chia tiền tour biker",
+ "Ride Ledger - Biker Trip Planner & Expense Splitter": "Chốt Hành Trình - Lên kế hoạch & chia tiền tour biker",
  "Group fund": "Quỹ đoàn",
  "(deleted)": "(đã xoá)",
  "Offline {0}": "Mất sóng {0}",
@@ -1047,20 +1177,20 @@ const VI = {
  "Share {0} ({1})": "Phần chia {0} ({1})",
  "Add a route leg": "Thêm chặng lộ trình",
  "Turn <strong>{0}</strong> into a shared log so the whole crew can open it on their phones: see the Maps route, claim gear, check rooms and log expenses in real time. It still works with no signal on a mountain pass and syncs once you are back online.": "Biến <strong>{0}</strong> thành sổ chung để cả đoàn mở trên điện thoại: xem lộ trình Maps, nhận đồ, xem phòng và ghi chi tiêu theo thời gian thực. Mất sóng trên đèo vẫn dùng được, có sóng lại sẽ tự đồng bộ.",
- "Create a shared code for this trip": "Tạo mã chung cho cung này",
+ "Create a shared code for this trip": "Tạo mã chung cho hành trình này",
  "Creating shared log...": "Đang tạo sổ chung...",
  "Or join a shared log a friend created": "Hoặc vào sổ chung do bạn bè tạo",
  "TRIP CODE (E.G. K7M4P9)": "MÃ CUNG (VD: K7M4P9)",
  "Join": "Vào",
- "Crew trip code": "Mã cung của đoàn",
+ "Crew trip code": "Mã hành trình của đoàn",
  "Offline: keep working as normal, it will sync when you have signal": "Mất sóng: cứ dùng bình thường, có sóng sẽ tự đồng bộ",
  "Syncing to the cloud...": "Đang đồng bộ lên đám mây...",
  "Connected live in real time": "Đã kết nối thời gian thực",
  "Send the invite link to the crew": "Gửi link mời cho cả đoàn",
- "Copy trip code ({0})": "Sao chép mã cung ({0})",
+ "Copy trip code ({0})": "Sao chép mã hành trình ({0})",
  "Disconnect shared log (keep a private copy on this device)": "Ngắt sổ chung (giữ bản riêng trên máy này)",
  "Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>{0}</strong> once and it will sync automatically every time you open the icon.": "Mẹo: trên iPhone, nếu cài app ra màn hình chính, hãy mở app và nhập mã <strong>{0}</strong> một lần, sau đó mỗi lần mở biểu tượng sẽ tự đồng bộ.",
- "Trip codes are 6-12 letters/digits (no 0, 1, I or O)": "Mã cung gồm 6-12 chữ/số (không có 0, 1, I, O)",
+ "Trip codes are 6-12 letters/digits (no 0, 1, I or O)": "Mã hành trình gồm 6-12 chữ/số (không có 0, 1, I, O)",
  "Joined shared log {0}": "Đã vào sổ chung {0}",
  "Enter a leg or stop name": "Nhập tên chặng hoặc điểm dừng",
  "Route updated": "Đã cập nhật lộ trình",
@@ -1103,7 +1233,7 @@ const VI = {
  "Shared log enabled, code {0}": "Đã bật sổ chung, mã {0}",
  "🏍️ Trip plan & shared expense log \"{0}\" (Code: {1})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n{2}": "🏍️ Kế hoạch tour & sổ chi tiêu chung \"{0}\" (Mã: {1})\nBấm link để xem lộ trình Maps, nhận đồ, xem phòng và ghi chi tiêu trực tiếp:\n{2}",
  "Copied code {0}": "Đã sao chép mã {0}",
- "Trip code:": "Mã cung:",
+ "Trip code:": "Mã hành trình:",
  "Disconnect this device from shared log {0}? The current data stays on this device as a private copy.": "Ngắt máy này khỏi sổ chung {0}? Dữ liệu hiện tại vẫn giữ trên máy như một bản riêng.",
  "Switched to private storage on this device": "Đã chuyển sang lưu riêng trên máy này",
  "Enter a valid budget amount, e.g. 1.2m": "Nhập số tiền dự trù hợp lệ, vd: 1.2tr",
@@ -1128,13 +1258,13 @@ const VI = {
  "Copied, paste it into your group chat": "Đã sao chép, dán vào nhóm chat nhé",
  "Copy this text:": "Sao chép đoạn này:",
  "Leave shared log {0} on this device": "Rời sổ chung {0} trên máy này",
- "New trip": "Cung mới",
- "Keep the same {0} riders (with bike & phone info) from \"{1}\" in the new trip?": "Giữ nguyên {0} người (kèm xe & số điện thoại) từ \"{1}\" cho cung mới?",
- "Opened trip \"{0}\"": "Đã mở cung \"{0}\"",
+ "New trip": "Hành trình mới",
+ "Keep the same {0} riders (with bike & phone info) from \"{1}\" in the new trip?": "Giữ nguyên {0} người (kèm xe & số điện thoại) từ \"{1}\" cho hành trình mới?",
+ "Opened trip \"{0}\"": "Đã mở hành trình \"{0}\"",
  "Remove shared log \"{0}\" ({1}) from this device? The cloud data stays for the whole crew, and you can rejoin any time with code {1}.": "Gỡ sổ chung \"{0}\" ({1}) khỏi máy này? Dữ liệu trên mạng vẫn còn cho cả đoàn, bạn có thể vào lại bất cứ lúc nào bằng mã {1}.",
- "Delete trip \"{0}\" with its whole route and expenses on this device?": "Xoá cung \"{0}\" cùng toàn bộ lộ trình và chi tiêu trên máy này?",
+ "Delete trip \"{0}\" with its whole route and expenses on this device?": "Xoá hành trình \"{0}\" cùng toàn bộ lộ trình và chi tiêu trên máy này?",
  "Left the shared log on this device": "Đã rời sổ chung trên máy này",
- "Trip deleted": "Đã xoá cung",
+ "Trip deleted": "Đã xoá hành trình",
  "Saved file {0}": "Đã lưu file {0}",
  "Imported \"{0}\"": "Đã nhập \"{0}\"",
  "That file is not in this app's format": "File này không đúng định dạng của app",
@@ -1142,7 +1272,7 @@ const VI = {
  "Could not read that file. Export it from My Maps as KML or KMZ.": "Không đọc được file này. Hãy xuất từ My Maps ở dạng KML hoặc KMZ.",
  "No map points found in that file": "Không tìm thấy điểm nào trong file này",
  "That map has too many points (max {0})": "Bản đồ có quá nhiều điểm (tối đa {0})",
- "A trip can have at most 60 days": "Một cung tối đa 60 ngày",
+ "A trip can have at most 60 days": "Một hành trình tối đa 60 ngày",
  "Import {0} points from {1} map layer(s) as route stops? Each layer becomes one day, added after the days you already have.": "Nhập {0} điểm từ {1} lớp bản đồ thành điểm dừng lộ trình? Mỗi lớp thành một ngày, thêm sau các ngày đang có.",
  "Imported {0} stops from My Maps": "Đã nhập {0} điểm dừng từ My Maps",
  "Imported {0} stops. {1} leg(s) without a route line use straight-line distance.": "Đã nhập {0} điểm dừng. {1} chặng không có đường vẽ nên tính km theo đường chim bay.",
@@ -1161,6 +1291,8 @@ const VI = {
  "Type the pillion's name, then tap Add": "Gõ tên người ngồi sau rồi bấm Thêm",
  "\nCrew ({0} riders, {1} bikes): ": "\nĐội xe ({0} người, {1} xe): ",
  "Shared log": "Sổ chung",
+"Trip code": "Mã hành trình",
+"Create trip code": "Tạo mã hành trình",
  "Spent · {0}% budget": "Đã chi · {0}% dự trù",
  "{0} file(s) could not be read and will be skipped.": "{0} file không đọc được và sẽ bị bỏ qua."
 };
@@ -1272,6 +1404,9 @@ const normalizeTrip = raw => ({
   gears: Array.isArray(raw.gears) ? raw.gears : [],
   rooms: Array.isArray(raw.rooms) ? raw.rooms : [],
   budgets: Array.isArray(raw.budgets) ? raw.budgets : [],
+  days: Array.isArray(raw.days) ? raw.days : [],
+  access: Array.isArray(raw.access) ? raw.access : [],
+  ownerUid: String(raw.ownerUid || ''),
   created: Number(raw.created) || Date.now()
 });
 const newTrip = (name, code = null) => normalizeTrip({id: uid(), code, name, created: Date.now()});
@@ -1323,7 +1458,7 @@ let activeSyncCode = null;
 let unsubs = [];
 let pendingState = {};
 let isOnline = navigator.onLine;
-window.addEventListener('online', () => { isOnline = true; updateSyncPill(); });
+window.addEventListener('online', () => { isOnline = true; updateSyncPill(); if (fb && !fb.uid) ensureAuth().then(() => { render(true); refreshSyncSheet(); }); });
 window.addEventListener('offline', () => { isOnline = false; updateSyncPill(); });
 
 function extractCodeInput(raw) {
@@ -1351,7 +1486,7 @@ function updateSyncPill() {
   const t = trip();
   const btn = $('syncBtn'), lbl = $('syncLabel');
   btn.classList.remove('live', 'pending');
-  if (!t.code) { lbl.textContent = L('Shared log'); return; }
+  if (!t.code) { lbl.textContent = L('Trip code'); return; }
   const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
   if (anyPending) {
     btn.classList.add('pending');
@@ -1370,8 +1505,34 @@ function stopSync() {
   pendingState = {};
 }
 
+/* ---------- Route permissions (enforced by firestore.rules through anonymous sign-in) ---------- */
+const UID_KEY = 'ride-ledger-uid';
+let authProblem = '';
+const cachedUid = () => { try { return localStorage.getItem(UID_KEY) || ''; } catch { return ''; } };
+const myUid = () => (fb && fb.uid) || cachedUid();
+const myAccess = t => { const me = myUid(); return me ? (t.access || []).find(a => a.id === me) : undefined; };
+/* A private trip is always yours. A shared trip with no owner yet is open to everyone with the code. */
+function canEditRoute(t = trip()) {
+  if (!t.code || !t.ownerUid) return true;
+  const me = myUid();
+  return !!me && (t.ownerUid === me || myAccess(t)?.status === 'editor');
+}
+const isOwnerOf = (t = trip()) => !t.code || (!!t.ownerUid && t.ownerUid === myUid());
+const NO_EDIT_MSG = 'Only the owner or approved editors can change the route';
+
+function cleanDayDoc(d) {
+  return {
+    day: Math.min(60, Math.max(1, Math.round(Number(d.day) || 1))),
+    start: String(d.start || '').slice(0, 16),
+    ...(Number(d.notifyAt) ? {notifyAt: Number(d.notifyAt)} : {}),
+    ...(String(d.by || '').trim() ? {by: String(d.by).trim().slice(0, 60)} : {})
+  };
+}
+const dayStartOf = (t, day) => (t.days || []).find(x => Number(x.day) === Number(day));
+
 function cleanTripDoc(t) {
   return {
+    ...(t.ownerUid ? {ownerUid: String(t.ownerUid).slice(0, 128)} : {}),
     name: (t.name || 'Trip').trim().slice(0, 120) || 'Trip',
     created: Number(t.created) || Date.now(),
     updatedAt: Date.now(),
@@ -1379,6 +1540,12 @@ function cleanTripDoc(t) {
     treasurerId: String(t.treasurerId || '').slice(0, 40),
     fundTarget: Math.max(0, Math.min(10000000000, Math.round(Number(t.fundTarget) || 0)))
   };
+}
+/* Trip metadata for merge-writes: people who may not change the route never send startDate. */
+function tripMetaDoc(t) {
+  const d = cleanTripDoc(t);
+  if (!canEditRoute(t)) delete d.startDate;
+  return d;
 }
 function cleanMemberDoc(m) {
   return {
@@ -1412,7 +1579,8 @@ function cleanStopDoc(s) {
     kind: String(s.kind || 'run').slice(0, 30),
     note: String(s.note || '').trim().slice(0, 300),
     done: Boolean(s.done),
-    created: Number(s.created) || Date.now()
+    created: Number(s.created) || Date.now(),
+    ...(s.adhoc ? {adhoc: true, ...(String(s.by || '').trim() ? {by: String(s.by).trim().slice(0, 60)} : {})} : {})
   };
 }
 function cleanGearDoc(g) {
@@ -1464,14 +1632,16 @@ function attachSync(code) {
       if ('startDate' in d && document.activeElement?.id !== 'routeStartDate') t.startDate = d.startDate || '';
       if ('treasurerId' in d) t.treasurerId = d.treasurerId || '';
       if ('fundTarget' in d && document.activeElement?.id !== 'fundTargetInput') t.fundTarget = Number(d.fundTarget) || 0;
+      t.ownerUid = d.ownerUid || '';
       render(true);
+      refreshSyncSheet();
     } else if (!snap.metadata.fromCache) {
       pushTripMeta(t);
     }
     updateSyncPill();
   }, () => updateSyncPill()));
 
-  const watchCol = (colName, prop, sortFn) => {
+  const watchCol = (colName, prop, sortFn, onSnap) => {
     const colRef = fb.collection(fb.db, 'trips', code, colName);
     unsubs.push(fb.onSnapshot(colRef, {includeMetadataChanges: true}, snap => {
       const t = state.trips.find(x => x.code === code);
@@ -1480,6 +1650,7 @@ function attachSync(code) {
       const arr = snap.docs.map(d => ({id: d.id, ...d.data()}));
       if (sortFn) arr.sort(sortFn);
       t[prop] = arr;
+      if (onSnap) onSnap(snap, code);
       render(true);
       updateSyncPill();
     }, () => updateSyncPill()));
@@ -1487,21 +1658,109 @@ function attachSync(code) {
 
   watchCol('members', 'members', (a, b) => (a.created || 0) - (b.created || 0));
   watchCol('expenses', 'expenses', null);
-  watchCol('stops', 'stops', (a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created));
+  watchCol('stops', 'stops', (a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created), checkAdhocAlerts);
   watchCol('gears', 'gears', (a, b) => (a.created || 0) - (b.created || 0));
   watchCol('rooms', 'rooms', (a, b) => (a.created || 0) - (b.created || 0));
   watchCol('budgets', 'budgets', (a, b) => (a.created || 0) - (b.created || 0));
+  watchCol('days', 'days', (a, b) => (a.day || 0) - (b.day || 0), checkDayAlerts);
+  watchCol('access', 'access', (a, b) => (a.created || 0) - (b.created || 0), refreshSyncSheet);
 }
+
+/* ---------- Unplanned stops: crew alerts ---------- */
+const SEEN_KEY = 'ride-ledger-seen-';
+const ME_KEY = 'ride-ledger-me';
+let alertQueue = [];
+function readSeen(code) {
+  try { const v = JSON.parse(localStorage.getItem(SEEN_KEY + code)); return Array.isArray(v) ? v : null; } catch { return null; }
+}
+function writeSeen(code, ids) {
+  try { localStorage.setItem(SEEN_KEY + code, JSON.stringify(ids.slice(-300))); } catch {}
+}
+function markSeen(code, id) {
+  if (!code || !id) return;
+  const seen = readSeen(code) || [];
+  if (!seen.includes(id)) { seen.push(id); writeSeen(code, seen); }
+}
+function checkAdhocAlerts(snap, code) {
+  const docs = snap.docs.filter(d => d.data().adhoc);
+  const seen = readSeen(code);
+  if (!seen) {
+    // first time on this device: remember what already exists, alert only about later ones
+    if (!snap.metadata.fromCache) writeSeen(code, docs.map(d => d.id));
+    return;
+  }
+  const fresh = docs.filter(d => !seen.includes(d.id) && !d.metadata.hasPendingWrites);
+  if (!fresh.length) return;
+  writeSeen(code, seen.concat(fresh.map(d => d.id)));
+  showCrewAlert(fresh.map(d => ({id: d.id, ...d.data()})));
+}
+function stopWhen(s) {
+  return L('Day {0}', s.day) + (s.time ? ' · ' + s.time : '') + (s.by ? ' · ' + L('Added by {0}', s.by) : '');
+}
+function itemSub(s) {
+  if (s.kind === 'depart') return routeDayTitle(trip().startDate, s.day) + (s.by ? ' · ' + L('Set by {0}', s.by) : '');
+  return stopWhen(s);
+}
+function showCrewAlert(items) {
+  alertQueue.push(...items);
+  const el = $('crewAlert');
+  const n = alertQueue.length;
+  const kinds = new Set(alertQueue.map(x => x.kind || 'adhoc'));
+  const head = kinds.size > 1 ? L('{0} crew alerts', n)
+    : kinds.has('depart') ? (n > 1 ? L('{0} departure times set', n) : L('Departure time set'))
+    : (n > 1 ? L('{0} unplanned stops added', n) : L('Unplanned stop added'));
+  const icon = kinds.size === 1 && kinds.has('depart') ? '⏰' : '🚧';
+  el.innerHTML = `<div class="ca-title">${icon} ${esc(head)}</div>` +
+    alertQueue.slice(-3).map(x => `<div class="ca-item"><strong>${esc(x.title)}</strong><br><span>${esc(itemSub(x))}</span></div>`).join('') +
+    `<div class="ca-btns"><button class="btn sm" data-ca="view">${esc(L('View route'))}</button><button class="btn sm ghost" data-ca="ok">${esc(L('Got it'))}</button></div>`;
+  el.classList.add('show');
+  try { navigator.vibrate?.([200, 100, 200]); } catch {}
+  const last = items[items.length - 1];
+  pushNotify(head, `${last.title} · ${itemSub(last)}`);
+}
+function checkDayAlerts(snap, code) {
+  const key = 'days-' + code;
+  const idOf = d => 'd' + d.data().day + '@' + d.data().notifyAt;
+  const docs = snap.docs.filter(d => d.data().notifyAt && d.data().start);
+  const seen = readSeen(key);
+  if (!seen) { if (!snap.metadata.fromCache) writeSeen(key, docs.map(idOf)); return; }
+  const fresh = docs.filter(d => !seen.includes(idOf(d)) && !d.metadata.hasPendingWrites);
+  if (!fresh.length) return;
+  writeSeen(key, seen.concat(fresh.map(idOf)));
+  showCrewAlert(fresh.map(d => { const x = d.data(); return {id: idOf(d), kind: 'depart', day: x.day, start: x.start, by: x.by, title: L('Day {0} departure: {1}', x.day, x.start)}; }));
+}
+function pushNotify(title, body) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const opts = {body, icon: 'icons/icon-192.png', tag: 'unplanned-stop'};
+  const fallback = () => { try { new Notification(title, opts); } catch {} };
+  if (navigator.serviceWorker?.getRegistration) {
+    navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification(title, opts) : fallback()).catch(fallback);
+  } else fallback();
+}
+$('crewAlert').addEventListener('click', e => {
+  const b = e.target.closest('[data-ca]');
+  if (!b) return;
+  const last = alertQueue[alertQueue.length - 1];
+  alertQueue = [];
+  $('crewAlert').classList.remove('show');
+  if (b.dataset.ca === 'view') {
+    go('route');
+    if (last) setTimeout(() => document.querySelector(last.kind === 'depart' ? `[data-day="${last.day}"]` : `[data-edit-stop="${CSS.escape(last.id)}"]`)?.scrollIntoView({block: 'center', behavior: 'smooth'}), 80);
+  }
+});
 
 async function pushTripMeta(t) {
   if (!fb || !t.code) return;
-  await fb.setDoc(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
+  await fb.setDoc(fb.doc(fb.db, 'trips', t.code), tripMetaDoc(t), {merge: true});
 }
 
 async function uploadFullTripToCloud(t, code) {
   if (!fb) { toast('Sync is still loading, try again in 2 seconds'); return false; }
   const batch = fb.writeBatch(fb.db);
+  t.ownerUid = fb.uid || '';
+  t.access = [];
   batch.set(fb.doc(fb.db, 'trips', code), cleanTripDoc(t));
+  (t.days || []).forEach(d => batch.set(fb.doc(fb.db, 'trips', code, 'days', String(d.day)), cleanDayDoc(d)));
   t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), cleanMemberDoc(m)); });
   t.expenses.forEach(e => { const ce = cleanExpenseDoc(e); if (ce.split.length) batch.set(fb.doc(fb.db, 'trips', code, 'expenses', e.id), ce); });
   t.stops.forEach(s => batch.set(fb.doc(fb.db, 'trips', code, 'stops', s.id), cleanStopDoc(s)));
@@ -1515,12 +1774,25 @@ async function uploadFullTripToCloud(t, code) {
   return true;
 }
 
+async function ensureAuth() {
+  if (!fb || !fb.fa) return;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    await Promise.race([fb.auth.authStateReady(), wait(4000)]);
+    if (!fb.auth.currentUser) await Promise.race([fb.fa.signInAnonymously(fb.auth), wait(8000)]);
+    authProblem = '';
+  } catch (e) { authProblem = (e && e.code) || 'error'; }
+  fb.uid = fb.auth.currentUser?.uid || fb.uid || '';
+  if (fb.uid) { try { localStorage.setItem(UID_KEY, fb.uid); } catch {} }
+}
+
 async function initFirebase() {
   if (location.protocol === 'file:') return;
   try {
-    const [{initializeApp}, fs] = await Promise.all([
+    const [{initializeApp}, fs, fa] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js')
+      import('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js'),
+      import('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js').catch(() => null)
     ]);
     const app = initializeApp(FIREBASE_CONFIG);
     let db;
@@ -1532,12 +1804,18 @@ async function initFirebase() {
       db = fs.getFirestore(app);
     }
     fb = {
-      db, doc: fs.doc, collection: fs.collection, setDoc: fs.setDoc,
+      db, doc: fs.doc, collection: fs.collection, setDoc: fs.setDoc, updateDoc: fs.updateDoc,
       deleteDoc: fs.deleteDoc, onSnapshot: fs.onSnapshot,
-      writeBatch: fs.writeBatch
+      writeBatch: fs.writeBatch,
+      fa, auth: fa ? fa.getAuth(app) : null, uid: cachedUid()
     };
+    if (fa) {
+      await ensureAuth();
+      fa.onAuthStateChanged(fb.auth, u => { if (u && u.uid !== fb.uid) { fb.uid = u.uid; try { localStorage.setItem(UID_KEY, u.uid); } catch {} render(true); refreshSyncSheet(); } });
+    }
     if (trip().code) attachSync(trip().code);
     updateSyncPill();
+    render(true);
   } catch {
     updateSyncPill();
   }
@@ -1689,6 +1967,12 @@ function render(fromSnapshot = false) {
 }
 
 /* 1. Render Lộ Trình */
+function dayStartRow(t, day) {
+  const d = dayStartOf(t, day), edit = canEditRoute(t);
+  if (!d && !edit) return '';
+  return `<div class="day-start"><span>🕒 ${d ? `${L('Departs')} <b>${esc(d.start)}</b>` : `<em>${L('Departure time not set')}</em>`}</span>${edit ? `<button class="btn sm ghost" data-day-start="${day}">${d ? L('Change') : L('Set departure time')}</button>` : ''}</div>`;
+}
+
 function renderRouteView(t, totalKm, doneStops) {
   const el = $('view-route');
   const stops = [...(t.stops || [])].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || (a.created - b.created));
@@ -1696,18 +1980,24 @@ function renderRouteView(t, totalKm, doneStops) {
     <div class="card">
       <div class="card-head">
         <h2>${L('Route plan')}</h2>
-        <div class="row" style="gap:6px;flex:0 0 auto">${stops.length ? `<button class="btn sm ghost" id="sharePlanBtn">${L('Share itinerary')}</button>` : ''}<button class="btn sm ghost" id="importKmlBtn">${L('Import My Maps')}</button></div>
+        <div class="row" style="gap:6px;flex:0 0 auto">${stops.length ? `<button class="btn sm ghost" id="sharePlanBtn">${L('Share itinerary')}</button>` : ''}${canEditRoute(t) ? `<button class="btn sm ghost" id="importKmlBtn">${L('Import My Maps')}</button>` : ''}</div>
       </div>
       <div class="grid-2" style="align-items:end">
         <div>
           <label class="field-label" for="routeStartDate">${L('Start date')}</label>
-          <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}">
+          <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}" ${canEditRoute(t) ? '' : 'disabled'}>
         </div>
         <div class="stat-box" style="padding:11px 12px">
           <div class="lbl">${L('Ride progress')}</div>
           <div class="val" style="color:var(--accent)">${stops.length ? L('{0}/{1} stops', doneStops, stops.length) : L('{0} stops', 0)}${totalKm ? `, ${totalKm}km` : ''}</div>
         </div>
       </div>
+      <div class="route-actions">
+        ${t.code ? '' : `<button class="btn sm" id="openSyncBtn">🔗 ${L('Create trip code')}</button>`}
+        <button class="btn sm" id="adhocStopBtn">🚧 ${L('Unplanned stop')}</button>
+        ${t.code && 'Notification' in window && Notification.permission === 'default' ? `<button class="btn sm ghost" id="alertPermBtn">🔔 ${L('Turn on crew alerts')}</button>` : ''}
+      </div>
+      ${t.code && !canEditRoute(t) ? `<div class="viewer-note">🔒 <span>${L('View only. The owner can let you edit the route.')}</span> <button class="btn sm ghost" id="openSyncBtn">${L('Ask for edit access')}</button></div>` : ''}
     </div>`;
 
   if (!stops.length) {
@@ -1716,7 +2006,7 @@ function renderRouteView(t, totalKm, doneStops) {
         ${ICONS.road}
         <strong>${L('No route planned yet')}</strong>
         ${L('Add start times, gas stops, pass viewpoints and homestays for each day. Tap once to open Google Maps while riding.')}
-        <div class="actions-row"><button class="btn" id="addFirstStopBtn">${L('+ Add the first leg')}</button></div>
+        ${canEditRoute(t) ? `<div class="actions-row"><button class="btn" id="addFirstStopBtn">${L('+ Add the first leg')}</button></div>` : ''}
         <div class="hint" style="margin-top:12px">${L('Drew your route in Google My Maps? Open the map, tap the ⋮ menu next to its title, choose Export to KML/KMZ, then tap Import My Maps above.')}</div>
       </div>`;
     return;
@@ -1727,19 +2017,22 @@ function renderRouteView(t, totalKm, doneStops) {
   el.innerHTML = headHtml + Object.keys(byDay).sort((a, b) => a - b).map(day => {
     const list = byDay[day];
     const dayKm = list.reduce((sum, x) => sum + (Number(x.km) || 0), 0);
-    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : L('{0} stops', list.length)}</span></div>
+    return `<div class="day" data-day="${esc(day)}"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : L('{0} stops', list.length)}</span></div>
+      ${dayStartRow(t, +day)}
       <div class="list">${list.map(s => {
         const k = STOP_KINDS.find(x => x.id === s.kind) || STOP_KINDS[0];
         const mUrl = mapsHref(s.place);
-        return `<div class="stop-row ${s.done ? 'done' : ''}">
+        return `<div class="stop-row ${s.done ? 'done' : ''} ${s.adhoc ? 'adhoc' : ''}">
           <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="${esc(L('Mark stop as done'))}">${ICONS.check}</button>
           <div class="stop-body" data-edit-stop="${esc(s.id)}">
             <div class="stop-meta">
+              ${s.adhoc ? `<span class="adhoc-tag">${L('Unplanned')}</span>` : ''}
               ${s.time ? `<span class="time-tag">${esc(s.time)}</span>` : ''}
               <span class="kind-tag">${esc(L(k.label))}</span>
               ${s.km ? `<span class="km-tag">+${Number(s.km)} km</span>` : ''}
             </div>
             <div class="stop-title">${esc(s.title)}</div>
+            ${s.adhoc && s.by ? `<div class="stop-by">${esc(L('Added by {0}', s.by))}</div>` : ''}
             ${s.place && !/^https?:\/\//i.test(s.place) ? `<div class="stop-note">📍 ${esc(s.place)}</div>` : ''}
             ${s.note ? `<div class="stop-note">${esc(s.note)}</div>` : ''}
           </div>
@@ -2095,6 +2388,31 @@ $('fab').addEventListener('click', () => {
 function toast(msg) { msg = L(msg); const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), Math.max(2300, msg.length * 45)); }
 
 /* ---------- Live Sync Sheet UI ---------- */
+function refreshSyncSheet() {
+  if ($('syncSheet').open && document.activeElement?.id !== 'accessName') renderSyncSheet();
+}
+function accessSectionHtml(t) {
+  const me = myUid(), list = t.access || [];
+  let h = `<hr class="divider"><h3 class="sub-h">${L('Route editing')}</h3>`;
+  if (!me) return h + `<p class="hint">${L('Sign-in for permissions is not ready yet. Check your connection and reopen the app.')}</p>`;
+  if (!t.ownerUid) {
+    return h + `<p class="hint">${L('This trip has no owner yet, so anyone with the code can edit the route. If you created it, claim it to lock the route.')}</p><button class="btn block" id="claimOwnerBtn">${L('I created this trip, claim ownership')}</button>`;
+  }
+  const row = (a, btns) => `<div class="access-row"><span>${esc(a.name)}</span><span class="row" style="gap:6px;flex:0 0 auto">${btns}</span></div>`;
+  if (isOwnerOf(t)) {
+    const pending = list.filter(a => a.status === 'pending'), editors = list.filter(a => a.status === 'editor');
+    h += `<p class="hint">${L('You are the owner. Only you and the people you approve can edit the route, My Maps and departure times.')}</p>`;
+    if (pending.length) h += `<div class="label-sm">${L('Requests')}</div>` + pending.map(a => row(a, `<button class="btn sm" data-access-ok="${esc(a.id)}">${L('Approve')}</button><button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Decline')}</button>`)).join('');
+    h += `<div class="label-sm">${L('Editors')}</div>` + (editors.length ? editors.map(a => row(a, `<button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Remove')}</button>`)).join('') : `<p class="hint">${L('No editors yet.')}</p>`);
+    return h;
+  }
+  const mine = myAccess(t);
+  if (mine?.status === 'editor') return h + `<p class="hint">✅ ${L('You can edit the route, My Maps and departure times.')}</p><button class="btn ghost block" data-access-del="${esc(me)}">${L('Give up edit access')}</button>`;
+  if (mine?.status === 'pending') return h + `<p class="hint">⏳ ${L('Request sent, waiting for the owner to approve.')}</p><button class="btn ghost block" data-access-del="${esc(me)}">${L('Cancel request')}</button>`;
+  let nm = ''; try { nm = localStorage.getItem(ME_KEY) || ''; } catch {}
+  return h + `<p class="hint">🔒 ${L('View only. Ask the owner for permission to edit the route.')}</p><div class="row"><input class="input grow" id="accessName" maxlength="60" placeholder="${esc(L('Your name'))}" value="${esc(nm)}" autocomplete="off"><button class="btn" id="reqAccessBtn">${L('Request edit access')}</button></div>`;
+}
+
 function renderSyncSheet() {
   const t = trip();
   const body = $('syncBody');
@@ -2129,6 +2447,7 @@ function renderSyncSheet() {
         <button class="btn ghost block" id="copyCodeBtn">${esc(L('Copy trip code ({0})', t.code))}</button>
         <button class="btn danger block" id="unlinkCloudBtn">${L('Disconnect shared log (keep a private copy on this device)')}</button>
       </div>
+      ${accessSectionHtml(t)}
       <p class="hint" style="margin-top:12px">${L('Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>{0}</strong> once and it will sync automatically every time you open the icon.', esc(t.code))}</p>`;
   }
 }
@@ -2154,22 +2473,51 @@ function pill(type, name, value, labelHtml, checked) {
   return `<label class="pill"><input type="${type}" name="${name}" value="${esc(value)}" ${checked ? 'checked' : ''}><span>${labelHtml}</span></label>`;
 }
 
-function openStopSheet(id = null) {
+function todayDayNo(t, fallback) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t.startDate || '');
+  if (!m) return fallback;
+  const now = new Date();
+  const n = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(+m[1], m[2] - 1, +m[3])) / 864e5) + 1;
+  return n >= 1 && n <= 60 ? n : fallback;
+}
+function syncAdhocUi() {
+  const on = $('stopAdhoc').checked;
+  $('adhocExtra').hidden = !on;
+  $('stopShareRow').hidden = !!editingStopId;
+  $('adhocHint').textContent = trip().code
+    ? L('Everyone using this shared log gets an alert in the app.')
+    : L('This trip has no shared log yet, so only the group chat message reaches the crew.');
+}
+$('stopAdhoc').addEventListener('change', syncAdhocUi);
+
+function openStopSheet(id = null, adhoc = false) {
   const t = trip();
   const s = id ? (t.stops || []).find(x => x.id === id) : null;
   editingStopId = s ? s.id : null;
+  const locked = !s && !canEditRoute(t);
+  if (locked) adhoc = true;
   const maxDay = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 1), 1);
   $('stopSheetTitle').textContent = s ? L('Edit stop / leg') : L('Add a leg / stop');
   $('stopSave').textContent = s ? L('Save changes') : L('Save to route');
   $('stopDelete').hidden = !s;
-  $('stopDay').value = s ? s.day : maxDay;
-  $('stopTime').value = s ? (s.time || '') : '06:00';
+  const nowHm = new Date().toTimeString().slice(0, 5);
+  $('stopDay').value = s ? s.day : (adhoc ? todayDayNo(t, maxDay) : maxDay);
+  $('stopTime').value = s ? (s.time || '') : (adhoc ? nowHm : '06:00');
   $('stopTitle').value = s ? s.title : '';
   $('stopKm').value = s && s.km ? s.km : '';
   $('stopPlace').value = s ? (s.place || '') : '';
   $('stopNote').value = s ? (s.note || '') : '';
   const curKind = s ? (s.kind || 'run') : 'run';
   $('stopKindPills').innerHTML = STOP_KINDS.map(k => pill('radio', 'stopKind', k.id, `${k.svg}${esc(L(k.label))}`, k.id === curKind)).join('');
+  $('stopAdhoc').checked = s ? !!s.adhoc : adhoc;
+  $('stopAdhoc').disabled = locked;
+  let me = ''; try { me = localStorage.getItem(ME_KEY) || ''; } catch {}
+  const who = s && s.by ? s.by : me;
+  const names = t.members.map(m => m.name);
+  if (who && !names.includes(who)) names.unshift(who);
+  $('stopBy').innerHTML = `<option value="">${esc(L('Nobody selected'))}</option>` + names.map(n => `<option value="${esc(n)}" ${n === who ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('stopShare').checked = true;
+  syncAdhocUi();
   $('stopSheet').showModal();
   if (!s) setTimeout(() => $('stopTitle').focus(), 50);
 }
@@ -2186,8 +2534,14 @@ $('stopForm').addEventListener('submit', ev => {
     title,
     km: Math.min(50000, Math.max(0, Number($('stopKm').value) || 0)),
     place: $('stopPlace').value.trim().slice(0, 300),
-    note: $('stopNote').value.trim().slice(0, 300)
+    note: $('stopNote').value.trim().slice(0, 300),
+    adhoc: $('stopAdhoc').checked,
+    by: $('stopAdhoc').checked ? $('stopBy').value.slice(0, 60) : ''
   };
+  if (!canEditRoute(t)) {
+    if (editingStopId) { toast(NO_EDIT_MSG); return; }
+    data.adhoc = true;
+  }
   let obj;
   if (editingStopId) {
     obj = t.stops.find(x => x.id === editingStopId);
@@ -2196,9 +2550,103 @@ $('stopForm').addEventListener('submit', ev => {
     obj = {id: uid(), done: false, created: Date.now(), ...data};
     t.stops.push(obj);
   }
-  $('stopSheet').close(); render(true); toast(editingStopId ? 'Route updated' : 'Added to the route');
+  const isNewAdhoc = !editingStopId && data.adhoc;
+  if (isNewAdhoc) {
+    markSeen(t.code, obj.id);
+    try { if (data.by) localStorage.setItem(ME_KEY, data.by); } catch {}
+  }
+  $('stopSheet').close(); render(true);
+  toast(isNewAdhoc ? 'Unplanned stop added, crew alerted' : editingStopId ? 'Route updated' : 'Added to the route');
   if (fb && t.code && obj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', obj.id), cleanStopDoc(obj));
+  if (isNewAdhoc) {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(() => render(true)).catch(() => {});
+    if ($('stopShare').checked) shareText(adhocMessage(t, obj));
+  }
 });
+/* ---------- Departure time per day ---------- */
+let editingDay = 1;
+function openDaySheet(day) {
+  const t = trip();
+  if (!canEditRoute(t)) { toast(NO_EDIT_MSG); return; }
+  editingDay = day;
+  const d = dayStartOf(t, day);
+  const firstTime = (t.stops || []).filter(x => Number(x.day) === day && x.time).map(x => x.time).sort()[0];
+  $('daySheetTitle').textContent = L('Departure time') + ' · ' + routeDayTitle(t.startDate, day);
+  $('dayStart').value = d?.start || firstTime || '06:00';
+  $('dayNotify').checked = true;
+  $('dayShare').checked = true;
+  $('dayHint').textContent = t.code
+    ? L('Everyone using this shared log gets an alert in the app.')
+    : L('This trip has no shared log yet, so only the group chat message reaches the crew.');
+  $('daySheet').showModal();
+}
+$('dayClear').addEventListener('click', () => { $('dayStart').value = ''; $('dayForm').requestSubmit(); });
+$('dayForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = trip();
+  if (!canEditRoute(t)) { toast(NO_EDIT_MSG); return; }
+  const day = editingDay, start = $('dayStart').value || '';
+  const prev = dayStartOf(t, day);
+  const notify = !!start && $('dayNotify').checked;
+  let me = ''; try { me = localStorage.getItem(ME_KEY) || ''; } catch {}
+  t.days = (t.days || []).filter(x => Number(x.day) !== day);
+  let obj = null;
+  if (start) {
+    obj = {day, start, ...(notify ? {notifyAt: Date.now(), by: me} : {notifyAt: prev?.notifyAt, by: prev?.by})};
+    t.days.push(obj);
+  }
+  if (notify && t.code) markSeen('days-' + t.code, 'd' + day + '@' + obj.notifyAt);
+  $('daySheet').close(); render(true);
+  toast(!start ? 'Departure time cleared' : notify ? 'Departure time saved, crew alerted' : 'Departure time saved');
+  if (fb && t.code) {
+    const ref = fb.doc(fb.db, 'trips', t.code, 'days', String(day));
+    if (obj) fb.setDoc(ref, cleanDayDoc(obj)); else fb.deleteDoc(ref);
+  }
+  if (notify && $('dayShare').checked) shareText(departMessage(t, day, start));
+});
+function departMessage(t, day, start) {
+  let m = L('⏰ Day {0} departure: {1}', day, start) + '\n' + routeDayTitle(t.startDate, day) + ' · ' + t.name;
+  if (t.code) m += '\n🔗 ' + shareUrl(t.code);
+  return m;
+}
+
+/* ---------- Who may edit the route ---------- */
+const accessRef = (t, uid) => fb.doc(fb.db, 'trips', t.code, 'access', uid);
+async function claimOwnership(t) {
+  if (!fb || !t.code || !myUid()) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
+  try {
+    await fb.setDoc(fb.doc(fb.db, 'trips', t.code), {ownerUid: myUid()}, {merge: true});
+    toast('You are now the owner of this trip');
+  } catch { toast('Could not claim ownership'); }
+}
+async function requestAccess(t) {
+  const me = myUid();
+  if (!fb || !t.code || !me) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
+  const name = ($('accessName')?.value || '').trim().slice(0, 60);
+  if (!name) { toast('Enter your name first'); $('accessName')?.focus(); return; }
+  try { if (!localStorage.getItem(ME_KEY)) localStorage.setItem(ME_KEY, name); } catch {}
+  try { await fb.setDoc(accessRef(t, me), {name, status: 'pending', created: Date.now()}); toast('Request sent'); }
+  catch { toast('Could not send the request'); }
+}
+async function answerAccess(t, uid, approve) {
+  if (!fb || !t.code) return;
+  const a = (t.access || []).find(x => x.id === uid);
+  try {
+    if (approve && a) { await fb.setDoc(accessRef(t, uid), {name: a.name, status: 'editor', created: a.created || Date.now()}); toast('Editor added'); }
+    else { await fb.deleteDoc(accessRef(t, uid)); toast('Access removed'); }
+  } catch { toast('Could not update access'); }
+}
+
+function adhocMessage(t, s) {
+  let m = L('🚧 UNPLANNED STOP — {0}', s.title) + '\n' + stopWhen({...s, by: ''});
+  if (s.km) m += ' · +' + s.km + ' km';
+  m += '\n';
+  if (s.place) m += '📍 ' + s.place + '\n';
+  if (s.note) m += s.note + '\n';
+  if (s.by) m += L('Added by {0}', s.by) + '\n';
+  if (t.code) m += '🔗 ' + shareUrl(t.code);
+  return m.trim();
+}
 
 $('stopDelete').addEventListener('click', () => {
   if (!askOk('Remove this stop from the route?')) return;
@@ -2304,7 +2752,7 @@ function deleteMember(m) {
 
   if (fb && t.code) {
     const batch = fb.writeBatch(fb.db);
-    batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
+    batch.set(fb.doc(fb.db, 'trips', t.code), tripMetaDoc(t), {merge: true});
     batch.delete(fb.doc(fb.db, 'trips', t.code, 'members', m));
     updatedMembers.forEach(x => batch.set(fb.doc(fb.db, 'trips', t.code, 'members', x.id), cleanMemberDoc(x)));
     removedExpIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'expenses', id)));
@@ -2489,7 +2937,8 @@ document.addEventListener('click', async e => {
     '[data-toggle-stop],[data-edit-stop],[data-toggle-gear],[data-cycle-gear],[data-del-gear],' +
     '[data-edit-member],[data-add-pillion],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
     '#shareBtn,#shareFullPlanBtn,#sharePlanBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn,' +
-    '#addFirstStopBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
+    '[data-day-start],[data-access-ok],[data-access-del],#claimOwnerBtn,#reqAccessBtn,' +
+    '#addFirstStopBtn,#adhocStopBtn,#openSyncBtn,#alertPermBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
   );
   if (!el) return;
   const t = trip();
@@ -2501,10 +2950,26 @@ document.addEventListener('click', async e => {
   else if (el.dataset.prepSub) { prepSub = el.dataset.prepSub; renderPrepView(t); }
   else if (el.dataset.expSub) { expSub = el.dataset.expSub; updateFab(); renderExpensesView(t, compute(t)); }
   else if (el.id === 'addFirstStopBtn') openStopSheet();
-  else if (el.dataset.editStop) openStopSheet(el.dataset.editStop);
+  else if (el.id === 'adhocStopBtn') openStopSheet(null, true);
+  else if (el.id === 'openSyncBtn') { renderSyncSheet(); $('syncSheet').showModal(); }
+  else if (el.id === 'alertPermBtn') {
+    Notification.requestPermission().then(p => { toast(p === 'granted' ? 'Crew alerts are on' : 'Crew alerts are blocked in your browser settings'); render(true); }).catch(() => {});
+  }
+  else if (el.dataset.editStop) { if (canEditRoute(t)) openStopSheet(el.dataset.editStop); else toast(NO_EDIT_MSG); }
+  else if (el.dataset.dayStart) openDaySheet(+el.dataset.dayStart);
+  else if (el.id === 'claimOwnerBtn') claimOwnership(t);
+  else if (el.id === 'reqAccessBtn') requestAccess(t);
+  else if (el.dataset.accessOk) answerAccess(t, el.dataset.accessOk, true);
+  else if (el.dataset.accessDel) answerAccess(t, el.dataset.accessDel, false);
   else if (el.dataset.toggleStop) {
     const s = t.stops.find(x => x.id === el.dataset.toggleStop);
-    if (s) { s.done = !s.done; render(true); if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', s.id), cleanStopDoc(s)); }
+    if (s) {
+      s.done = !s.done; render(true);
+      if (fb && t.code) {
+        const ref = fb.doc(fb.db, 'trips', t.code, 'stops', s.id);
+        if (canEditRoute(t)) fb.setDoc(ref, cleanStopDoc(s)); else fb.updateDoc(ref, {done: s.done});
+      }
+    }
   }
   else if (el.id === 'presetGearBtn') {
     const existing = new Set(t.gears.map(g => g.title.toLowerCase()));
@@ -2561,7 +3026,7 @@ document.addEventListener('click', async e => {
     render(true); toast(L("Recorded everyone's {0}/rider contribution", fmt(amt)));
     if (fb && t.code) {
       const batch = fb.writeBatch(fb.db);
-      batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
+      batch.set(fb.doc(fb.db, 'trips', t.code), tripMetaDoc(t), {merge: true});
       t.members.forEach(m => batch.set(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m)));
       batch.commit();
     }
@@ -2607,7 +3072,7 @@ document.addEventListener('click', async e => {
   }
   else if (el.id === 'unlinkCloudBtn') {
     if (!askOk(L('Disconnect this device from shared log {0}? The current data stays on this device as a private copy.', t.code))) return;
-    stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Switched to private storage on this device');
+    stopSync(); t.code = null; t.ownerUid = ''; t.access = []; save(); renderSyncSheet(); render(); toast('Switched to private storage on this device');
   }
 });
 
@@ -2652,6 +3117,7 @@ function scheduleMetaPush(t) {
 document.addEventListener('change', e => {
   const t = trip();
   if (e.target.id === 'routeStartDate') {
+    if (!canEditRoute(t)) { render(true); return; }
     t.startDate = e.target.value || '';
     render(true);
     scheduleMetaPush(t);
@@ -2922,6 +3388,7 @@ function legKm(a, b, lines) {
 }
 
 $('kmlFile').addEventListener('change', async e => {
+  if (!canEditRoute(trip())) { e.target.value = ''; toast(NO_EDIT_MSG); return; }
   const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
   e.target.value = '';
   if (!files.length) return;
@@ -2970,7 +3437,7 @@ document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn'))
 
 /* ---------- Language switch (EN / VI) ---------- */
 const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
-  '#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
+  '#daySheetTitle,#dayHint,#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
   '#stopKindPills,#memRolePills,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
 function applyStaticLang() {
   document.documentElement.lang = lang;
