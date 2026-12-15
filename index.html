@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Chốt Cung">
-<title>Chốt Cung - Kế hoạch & Chia tiền tour biker</title>
+<meta name="apple-mobile-web-app-title" content="Ride Ledger">
+<title>Ride Ledger - Biker Trip Planner & Expense Splitter</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -376,7 +376,7 @@
   .stat-box .lbl{font-size:11px;color:var(--pewter)}
   .stat-box .val{font-family:"Chakra Petch",sans-serif;font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 
-  /* Riveted Garage Work-Order Plate ("Phiếu chốt cung") */
+  /* Riveted Garage Work-Order Plate ("Settlement slip") */
   .work-plate{
     position:relative;
     background:linear-gradient(180deg, #22252F 0%, #191B22 100%);
@@ -496,72 +496,72 @@
   <header>
     <div class="cockpit-top">
       <button class="trip-btn" id="tripBtn" aria-haspopup="dialog">
-        <span class="route-badge">CUNG</span>
-        <h1 id="tripTitle">Chuyến đi</h1>
+        <span class="route-badge">TRIP</span>
+        <h1 id="tripTitle">Trip</h1>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <button class="sync-pill" id="syncBtn" aria-haspopup="dialog">
         <span class="led" aria-hidden="true"></span>
-        <span id="syncLabel">Sổ chung</span>
+        <span id="syncLabel">Shared log</span>
       </button>
     </div>
     <div class="gauges">
       <div class="gauge-cell">
-        <div class="gauge-label" id="gaugeRouteLbl">Đội xe</div>
-        <div class="odometer-val" id="gaugeRouteVal">0 xe</div>
+        <div class="gauge-label" id="gaugeRouteLbl">Crew</div>
+        <div class="odometer-val" id="gaugeRouteVal">0 bikes</div>
       </div>
       <div class="gauge-cell">
-        <div class="gauge-label" id="gaugeTotalLbl">Thực chi</div>
-        <div class="odometer-val" id="gaugeTotal">0đ</div>
+        <div class="gauge-label" id="gaugeTotalLbl">Spent</div>
+        <div class="odometer-val" id="gaugeTotal">0₫</div>
       </div>
       <div class="gauge-cell primary">
-        <div class="gauge-label" id="gaugePerLbl">Mỗi xe</div>
-        <div class="odometer-val" id="gaugePer">0đ</div>
+        <div class="gauge-label" id="gaugePerLbl">Per bike</div>
+        <div class="odometer-val" id="gaugePer">0₫</div>
       </div>
     </div>
   </header>
 
   <main>
     <!-- TAB 1: LỘ TRÌNH -->
-    <section class="view" id="view-route" aria-label="Lộ trình"></section>
+    <section class="view" id="view-route" aria-label="Route"></section>
 
     <!-- TAB 2: CHUẨN BỊ (ĐỒ ĐOÀN & CHIA PHÒNG) -->
-    <section class="view" id="view-prep" aria-label="Chuẩn bị"></section>
+    <section class="view" id="view-prep" aria-label="Prep"></section>
 
     <!-- TAB 3: ĐỘI XE -->
-    <section class="view" id="view-members" aria-label="Đội xe">
+    <section class="view" id="view-members" aria-label="Crew">
       <div class="card">
-        <h2>Thêm tay lái vào đoàn</h2>
+        <h2>Add a rider to the crew</h2>
         <form id="memberForm" class="row">
-          <input class="input grow" id="memberName" placeholder="Tên hoặc biệt danh, ví dụ: Tuấn" autocomplete="off" enterkeyhint="done" aria-label="Tên thành viên">
-          <button class="btn" type="submit">Thêm</button>
+          <input class="input grow" id="memberName" placeholder="Name or nickname, e.g. Tom" autocomplete="off" enterkeyhint="done" aria-label="Member name">
+          <button class="btn" type="submit">Add</button>
         </form>
-        <div class="hint" style="margin-top:8px">Bấm vào tên từng người bên dưới để gắn vai trò (Lead, Chốt, Thủ quỹ), loại xe/biển số và SĐT gọi nhanh.</div>
+        <div class="hint" style="margin-top:8px">Tap a rider below to set a role (Lead, Sweep, Treasurer), bike/plate and a phone number for quick calls.</div>
       </div>
       <div class="card" id="memberList"></div>
     </section>
 
     <!-- TAB 4: CHI TIÊU (THỰC CHI / QUỸ ĐOÀN / DỰ TRÙ) -->
-    <section class="view active" id="view-expenses" aria-label="Chi tiêu"></section>
+    <section class="view active" id="view-expenses" aria-label="Expenses"></section>
 
     <!-- TAB 5: CHỐT SỔ -->
-    <section class="view" id="view-summary" aria-label="Chốt sổ"></section>
+    <section class="view" id="view-summary" aria-label="Settle up"></section>
   </main>
 
-  <button class="fab" id="fab" aria-label="Thêm mới">+</button>
+  <button class="fab" id="fab" aria-label="Add new">+</button>
 
-  <nav class="tabs" aria-label="Chuyển màn hình">
+  <nav class="tabs" aria-label="Switch screen">
     <div class="inner">
       <button data-tab="route">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h5.5"/></svg>Lộ trình</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7h-4a3.5 3.5 0 010-7h5.5"/></svg>Route</button>
       <button data-tab="prep">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Chuẩn bị</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Prep</button>
       <button data-tab="members">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4a7 7 0 00-7 7v4l2 3h10l2-3v-4a7 7 0 00-7-7z"/><path d="M7 11h10l-1.5 3.5h-7z"/></svg>Đội xe</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4a7 7 0 00-7 7v4l2 3h10l2-3v-4a7 7 0 00-7-7z"/><path d="M7 11h10l-1.5 3.5h-7z"/></svg>Crew</button>
       <button data-tab="expenses" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v17l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 9h6M9 13h4"/></svg>Chi tiêu</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v17l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 9h6M9 13h4"/></svg>Expenses</button>
       <button data-tab="summary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M12 5V3M9 3h6"/></svg>Chốt sổ</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M12 5V3M9 3h6"/></svg>Settle up</button>
     </div>
   </nav>
 </div>
@@ -570,39 +570,39 @@
 <dialog class="sheet" id="expSheet" aria-labelledby="expSheetTitle">
   <form id="expForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="expSheetTitle">Ghi khoản thực chi</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <h2 id="expSheetTitle">Log an expense</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
       <div class="field">
-        <label for="expAmount">Số tiền</label>
+        <label for="expAmount">Amount</label>
         <input class="input amount-input" id="expAmount" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="next">
-        <div class="preview" id="amountPreview">Gõ tắt được: 150k, 1.5tr</div>
+        <div class="preview" id="amountPreview">Shortcuts work: 150k, 1.5m</div>
       </div>
       <div class="field">
-        <label for="expDesc">Chi cho việc gì</label>
-        <input class="input" id="expDesc" placeholder="Ví dụ: Đổ xăng đèo Bảo Lộc, Lẩu gà..." autocomplete="off" enterkeyhint="done">
+        <label for="expDesc">What was it for</label>
+        <input class="input" id="expDesc" placeholder="e.g. Fuel at the pass, hotpot dinner..." autocomplete="off" enterkeyhint="done">
       </div>
       <div class="field">
-        <span class="field-label">Hạng mục</span>
-        <div class="pills" id="catPills" role="radiogroup" aria-label="Loại chi"></div>
+        <span class="field-label">Category</span>
+        <div class="pills" id="catPills" role="radiogroup" aria-label="Expense category"></div>
       </div>
       <div class="field">
-        <span class="field-label">Nguồn tiền chi trả</span>
-        <div class="pills" id="payerPills" role="radiogroup" aria-label="Ai trả"></div>
+        <span class="field-label">Paid from</span>
+        <div class="pills" id="payerPills" role="radiogroup" aria-label="Who paid"></div>
       </div>
       <div class="field">
-        <span class="field-label">Chia cho ai <button type="button" class="link-btn" id="toggleAll">Chọn / bỏ tất cả</button></span>
-        <div class="pills" id="splitPills" aria-label="Chia cho ai"></div>
+        <span class="field-label">Split between <button type="button" class="link-btn" id="toggleAll">Select / clear all</button></span>
+        <div class="pills" id="splitPills" aria-label="Split between"></div>
       </div>
       <div class="field">
-        <label for="expDate">Ngày chạy</label>
+        <label for="expDate">Ride date</label>
         <input class="input" type="date" id="expDate">
       </div>
       <div class="stack">
-        <button class="btn block" type="submit" id="expSave">Lưu khoản chi</button>
-        <button class="btn danger block" type="button" id="expDelete" hidden>Xoá khoản này</button>
+        <button class="btn block" type="submit" id="expSave">Save expense</button>
+        <button class="btn danger block" type="button" id="expDelete" hidden>Delete this expense</button>
       </div>
     </div>
   </form>
@@ -612,46 +612,46 @@
 <dialog class="sheet" id="stopSheet" aria-labelledby="stopSheetTitle">
   <form id="stopForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="stopSheetTitle">Thêm chặng / điểm dừng</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <h2 id="stopSheetTitle">Add a leg / stop</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
       <div class="grid-2">
         <div class="field">
-          <label for="stopDay">Ngày thứ mấy</label>
+          <label for="stopDay">Day number</label>
           <input class="input" type="number" id="stopDay" min="1" max="60" value="1">
         </div>
         <div class="field">
-          <label for="stopTime">Giờ dự kiến</label>
+          <label for="stopTime">Planned time</label>
           <input class="input" type="time" id="stopTime" value="06:00">
         </div>
       </div>
       <div class="field">
-        <span class="field-label">Loại điểm dừng</span>
+        <span class="field-label">Stop type</span>
         <div class="pills" id="stopKindPills"></div>
       </div>
       <div class="field">
-        <label for="stopTitle">Tên chặng / hoạt động</label>
-        <input class="input" id="stopTitle" maxlength="160" placeholder="Ví dụ: Tập trung cây xăng Hàng Xanh, Đèo Hải Vân..." autocomplete="off">
+        <label for="stopTitle">Leg / activity name</label>
+        <input class="input" id="stopTitle" maxlength="160" placeholder="e.g. Meet at the gas station, Hai Van Pass..." autocomplete="off">
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="stopKm">Quãng đường (km)</label>
-          <input class="input" type="number" id="stopKm" min="0" max="50000" step="1" placeholder="VD: 115">
+          <label for="stopKm">Distance (km)</label>
+          <input class="input" type="number" id="stopKm" min="0" max="50000" step="1" placeholder="e.g. 115">
         </div>
         <div class="field">
-          <label for="stopPlace">Địa điểm / Link Maps</label>
-          <input class="input" id="stopPlace" maxlength="300" placeholder="Tên quán/đèo hoặc dán link" autocomplete="off">
+          <label for="stopPlace">Place / Maps link</label>
+          <input class="input" id="stopPlace" maxlength="300" placeholder="Place name or paste a link" autocomplete="off">
         </div>
       </div>
       <div class="field">
-        <label for="stopNote">Ghi chú đường đi</label>
-        <input class="input" id="stopNote" maxlength="300" placeholder="Ví dụ: Đoạn này hay bắn tốc độ 50km/h, đổ đầy bình" autocomplete="off">
+        <label for="stopNote">Road notes</label>
+        <input class="input" id="stopNote" maxlength="300" placeholder="e.g. Speed traps at 50 km/h here, fill the tank" autocomplete="off">
       </div>
       <div class="stack">
-        <button class="btn block" type="submit" id="stopSave">Lưu vào lộ trình</button>
-        <button class="btn danger block" type="button" id="stopDelete" hidden>Xoá điểm dừng này</button>
+        <button class="btn block" type="submit" id="stopSave">Save to route</button>
+        <button class="btn danger block" type="button" id="stopDelete" hidden>Delete this stop</button>
       </div>
     </div>
   </form>
@@ -661,30 +661,30 @@
 <dialog class="sheet" id="memberSheet" aria-labelledby="memberSheetTitle">
   <form id="memberEditForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="memberSheetTitle">Hồ sơ tay lái</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <h2 id="memberSheetTitle">Rider profile</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
       <div class="field">
-        <label for="memEditName">Tên / Biệt danh</label>
+        <label for="memEditName">Name / Nickname</label>
         <input class="input" id="memEditName" maxlength="60" autocomplete="off">
       </div>
       <div class="field">
-        <span class="field-label">Vai trò trong đoàn</span>
+        <span class="field-label">Role in the crew</span>
         <div class="pills" id="memRolePills"></div>
       </div>
       <div class="field">
-        <label for="memEditBike">Dòng xe & Biển số</label>
-        <input class="input" id="memEditBike" maxlength="80" placeholder="Ví dụ: CB500X - 59A3-123.45" autocomplete="off">
+        <label for="memEditBike">Bike model & plate</label>
+        <input class="input" id="memEditBike" maxlength="80" placeholder="e.g. CB500X - 59A3-123.45" autocomplete="off">
       </div>
       <div class="field">
-        <label for="memEditPhone">Số điện thoại liên lạc (gọi nhanh khi lạc đoàn)</label>
-        <input class="input" id="memEditPhone" type="tel" maxlength="24" placeholder="Ví dụ: 0909123456" autocomplete="off">
+        <label for="memEditPhone">Phone number (quick call if separated)</label>
+        <input class="input" id="memEditPhone" type="tel" maxlength="24" placeholder="e.g. 0909123456" autocomplete="off">
       </div>
       <div class="stack">
-        <button class="btn block" type="submit">Lưu hồ sơ tay lái</button>
-        <button class="btn danger block" type="button" id="memDeleteBtn">Xoá khỏi đoàn</button>
+        <button class="btn block" type="submit">Save rider profile</button>
+        <button class="btn danger block" type="button" id="memDeleteBtn">Remove from crew</button>
       </div>
     </div>
   </form>
@@ -694,27 +694,27 @@
 <dialog class="sheet" id="roomSheet" aria-labelledby="roomSheetTitle">
   <form id="roomForm" method="dialog">
     <div class="sheet-head">
-      <h2 id="roomSheetTitle">Xếp phòng / lều qua đêm</h2>
-      <button type="button" class="icon-btn" data-close aria-label="Đóng">
+      <h2 id="roomSheetTitle">Overnight rooms / tents</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
       <div class="field">
-        <label for="roomName">Tên phòng hoặc lều</label>
-        <input class="input" id="roomName" maxlength="80" placeholder="Ví dụ: Phòng đôi 1, Phòng 3 người, Lều A..." autocomplete="off">
+        <label for="roomName">Room or tent name</label>
+        <input class="input" id="roomName" maxlength="80" placeholder="e.g. Double room 1, Triple room, Tent A..." autocomplete="off">
       </div>
       <div class="field">
-        <label for="roomNote">Ghi chú (loại giường, tên homestay...)</label>
-        <input class="input" id="roomNote" maxlength="160" placeholder="Ví dụ: Homestay Đồi Thông - 2 giường đơn" autocomplete="off">
+        <label for="roomNote">Notes (bed type, homestay name...)</label>
+        <input class="input" id="roomNote" maxlength="160" placeholder="e.g. Pine Hill Homestay - 2 single beds" autocomplete="off">
       </div>
       <div class="field">
-        <span class="field-label">Chọn anh em ở chung phòng này</span>
+        <span class="field-label">Choose who shares this room</span>
         <div class="pills" id="roomMemberPills"></div>
-        <div class="hint" style="margin-top:6px">Ai đang ở phòng khác được chọn vào đây sẽ tự chuyển sang phòng này.</div>
+        <div class="hint" style="margin-top:6px">Anyone already in another room will be moved here.</div>
       </div>
       <div class="stack">
-        <button class="btn block" type="submit">Lưu phòng</button>
-        <button class="btn danger block" type="button" id="roomDeleteBtn" hidden>Xoá phòng này</button>
+        <button class="btn block" type="submit">Save room</button>
+        <button class="btn danger block" type="button" id="roomDeleteBtn" hidden>Delete this room</button>
       </div>
     </div>
   </form>
@@ -723,8 +723,8 @@
 <!-- Live Cloud Sync sheet -->
 <dialog class="sheet" id="syncSheet" aria-labelledby="syncSheetTitle">
   <div class="sheet-head">
-    <h2 id="syncSheetTitle">Sổ chung trực tuyến</h2>
-    <button type="button" class="icon-btn" data-close aria-label="Đóng">
+    <h2 id="syncSheetTitle">Live shared log</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sheet-body" id="syncBody"></div>
@@ -733,34 +733,34 @@
 <!-- Trip sheet -->
 <dialog class="sheet" id="tripSheet" aria-labelledby="tripSheetTitle">
   <div class="sheet-head">
-    <h2 id="tripSheetTitle">Danh sách cung đường</h2>
-    <button type="button" class="icon-btn" data-close aria-label="Đóng">
+    <h2 id="tripSheetTitle">Your trips</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sheet-body">
     <div id="tripList"></div>
     <form id="newTripForm" class="row" style="margin:6px 0 14px">
-      <input class="input grow" id="newTripName" placeholder="Tên cung mới, ví dụ: Hà Giang 4N3Đ" autocomplete="off" aria-label="Tên cung mới">
-      <button class="btn" type="submit">Tạo</button>
+      <input class="input grow" id="newTripName" placeholder="New trip name, e.g. Ha Giang 4D3N" autocomplete="off" aria-label="New trip name">
+      <button class="btn" type="submit">Create</button>
     </form>
 
     <form id="joinQuickForm" class="row" style="margin-bottom:20px">
-      <input class="input code-input grow" id="joinQuickCode" placeholder="NHẬP MÃ CUNG (VD: K7M4P9)" maxlength="12" autocomplete="off" aria-label="Nhập mã cung">
-      <button class="btn ghost" type="submit">Vào cung</button>
+      <input class="input code-input grow" id="joinQuickCode" placeholder="ENTER TRIP CODE (E.G. K7M4P9)" maxlength="12" autocomplete="off" aria-label="Enter trip code">
+      <button class="btn ghost" type="submit">Join trip</button>
     </form>
 
     <div class="field">
-      <label for="renameTrip">Đổi tên cung đang mở</label>
+      <label for="renameTrip">Rename current trip</label>
       <input class="input" id="renameTrip" maxlength="120" autocomplete="off">
     </div>
 
     <div class="stack">
-      <button class="btn mango block" id="installBtn" hidden>Cài app lên màn hình chính</button>
-      <p class="hint" id="iosHint" hidden>Trên iPhone: bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính" để cài app.</p>
-      <button class="btn ghost block" id="exportBtn">Xuất file dự phòng (.json)</button>
-      <button class="btn ghost block" id="importBtn">Nhập file cung đường</button>
+      <button class="btn mango block" id="installBtn" hidden>Install app to home screen</button>
+      <p class="hint" id="iosHint" hidden>On iPhone: tap Safari's Share button, then "Add to Home Screen" to install.</p>
+      <button class="btn ghost block" id="exportBtn">Export backup file (.json)</button>
+      <button class="btn ghost block" id="importBtn">Import trip file</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
-      <button class="btn danger block" id="deleteTripBtn">Xoá cung này</button>
+      <button class="btn danger block" id="deleteTripBtn">Delete this trip</button>
     </div>
   </div>
 </dialog>
@@ -805,31 +805,33 @@ const LEGACY_SVG = {
   'Di chuyển': ICONS.fuel, 'Ở': ICONS.camp, 'Vé tham quan': ICONS.ticket,
   'Vui chơi': ICONS.coffee, 'Khác': ICONS.ticket
 };
+const CAT_EN = {'Xăng dầu':'Fuel','Ăn uống':'Food','Nghỉ đêm':'Lodging','Sửa xe':'Bike repair','Cà phê / Trạm':'Coffee / Stops','Vé / Khác':'Tickets / Other','Di chuyển':'Transport','Ở':'Lodging','Vé tham quan':'Tickets','Vui chơi':'Fun','Khác':'Other'};
+const catLabel = n => CAT_EN[n] || n;
 const catSvg = n => (CATS.find(c => c.name === n)?.svg) || LEGACY_SVG[n] || ICONS.ticket;
 
 const STOP_KINDS = [
-  {id:'run', label:'Chạy cung', svg:ICONS.road},
-  {id:'fuel', label:'Đổ xăng', svg:ICONS.fuel},
-  {id:'food', label:'Ăn / Cà phê', svg:ICONS.food},
-  {id:'check', label:'Đèo / Ngắm cảnh', svg:ICONS.pin},
-  {id:'sleep', label:'Nghỉ đêm', svg:ICONS.camp}
+  {id:'run', label:'Ride', svg:ICONS.road},
+  {id:'fuel', label:'Fuel', svg:ICONS.fuel},
+  {id:'food', label:'Food / Coffee', svg:ICONS.food},
+  {id:'check', label:'Pass / Viewpoint', svg:ICONS.pin},
+  {id:'sleep', label:'Overnight', svg:ICONS.camp}
 ];
 const ROLES = [
-  {id:'', label:'Thành viên', cls:''},
-  {id:'Lead dẫn đoàn', label:'Lead dẫn đoàn', cls:'lead'},
-  {id:'Chốt đoàn', label:'Chốt đoàn', cls:'sweep'},
-  {id:'Thủ quỹ', label:'Thủ quỹ', cls:'fund'},
-  {id:'Kỹ thuật / Y tế', label:'Kỹ thuật / Y tế', cls:'tech'}
+  {id:'', label:'Member', cls:''},
+  {id:'Lead dẫn đoàn', label:'Lead rider', cls:'lead'},
+  {id:'Chốt đoàn', label:'Sweep', cls:'sweep'},
+  {id:'Thủ quỹ', label:'Treasurer', cls:'fund'},
+  {id:'Kỹ thuật / Y tế', label:'Mechanic / Medic', cls:'tech'}
 ];
 const BIKER_GEAR_PRESET = [
-  {title:'Bộ vá lụi + bơm điện mini', group:'team'},
-  {title:'Bộ đồ nghề mở ốc, tăng sên', group:'team'},
-  {title:'Túi y tế sơ cứu + thuốc cơ bản', group:'team'},
-  {title:'Dây kéo xe / dây câu bình', group:'team'},
-  {title:'Thay nhớt, kiểm tra NSD, phanh & áp suất lốp', group:'bike'},
-  {title:'Giấy tờ xe, CCCD, bằng lái A1/A2 & bảo hiểm', group:'bike'},
-  {title:'Áo mưa bộ + bọc balo chống nước', group:'bike'},
-  {title:'Sạc dự phòng + giá đỡ điện thoại đầu xe', group:'bike'}
+  {title:'Tire repair kit + mini electric pump', group:'team'},
+  {title:'Wrench set and chain tools', group:'team'},
+  {title:'First-aid kit + basic medicine', group:'team'},
+  {title:'Tow strap / jumper cables', group:'team'},
+  {title:'Oil change, check chain, brakes & tire pressure', group:'bike'},
+  {title:'Bike papers, ID, license & insurance', group:'bike'},
+  {title:'Rain suit + waterproof bag cover', group:'bike'},
+  {title:'Power bank + handlebar phone mount', group:'bike'}
 ];
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -842,19 +844,19 @@ const genRoomCode = () => {
 const validRoomCode = c => /^[A-Z2-9]{6,12}$/.test(c);
 
 const $ = id => document.getElementById(id);
-const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
+const fmt = n => Math.round(n).toLocaleString('en-US') + '₫';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 
 const normalizeTrip = raw => ({
   id: raw.id || uid(),
   code: raw.code || null,
-  name: raw.name || raw.trip || 'Cung đường',
+  name: raw.name || raw.trip || 'Trip',
   startDate: raw.startDate || '',
   treasurerId: raw.treasurerId || '',
   fundTarget: Number(raw.fundTarget) || 0,
   members: Array.isArray(raw.members) ? raw.members.map((m, i) => ({
-    id: m.id || uid(), name: m.name || 'Tay lái', created: Number(m.created) || (Date.now() + i),
+    id: m.id || uid(), name: m.name || 'Rider', created: Number(m.created) || (Date.now() + i),
     role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0
   })) : [],
   expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
@@ -882,13 +884,13 @@ function load() {
     }
   } catch {}
   let old = null; try { old = JSON.parse(localStorage.getItem('chia-tien-tour-v1')); } catch {}
-  const t = normalizeTrip({name: old?.trip || 'Đà Lạt cung đèo', members: old?.members || [], expenses: old?.expenses || []});
+  const t = normalizeTrip({name: old?.trip || 'Da Lat mountain ride', members: old?.members || [], expenses: old?.expenses || []});
   return {currentId: t.id, trips: [t]};
 }
 let state = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 const trip = () => state.trips.find(t => t.id === state.currentId) || state.trips[0];
-const nameOf = (id, t = trip()) => id === FUND_ID ? 'Quỹ đoàn' : (t.members.find(m => m.id === id) || {name: '(đã xoá)'}).name;
+const nameOf = (id, t = trip()) => id === FUND_ID ? 'Group fund' : (t.members.find(m => m.id === id) || {name: '(deleted)'}).name;
 
 function getTreasurerId(t) {
   if (t.treasurerId && t.members.some(m => m.id === t.treasurerId)) return t.treasurerId;
@@ -920,7 +922,7 @@ function extractCodeInput(raw) {
   if (!validRoomCode(code)) return;
   let existing = state.trips.find(x => x.code === code);
   if (!existing) {
-    existing = newTrip('Cung ' + code, code);
+    existing = newTrip('Trip ' + code, code);
     state.trips.push(existing);
   }
   state.currentId = existing.id;
@@ -931,11 +933,11 @@ function updateSyncPill() {
   const t = trip();
   const btn = $('syncBtn'), lbl = $('syncLabel');
   btn.classList.remove('live', 'pending');
-  if (!t.code) { lbl.textContent = 'Bật sổ chung'; return; }
+  if (!t.code) { lbl.textContent = 'Enable shared log'; return; }
   const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
   if (anyPending) {
     btn.classList.add('pending');
-    lbl.textContent = (!isOnline ? 'Offline ' : 'Đồng bộ ') + t.code;
+    lbl.textContent = (!isOnline ? 'Offline ' : 'Syncing ') + t.code;
   } else {
     btn.classList.add('live');
     lbl.textContent = t.code;
@@ -952,7 +954,7 @@ function stopSync() {
 
 function cleanTripDoc(t) {
   return {
-    name: (t.name || 'Cung đường').trim().slice(0, 120) || 'Cung đường',
+    name: (t.name || 'Trip').trim().slice(0, 120) || 'Trip',
     created: Number(t.created) || Date.now(),
     updatedAt: Date.now(),
     startDate: String(t.startDate || '').slice(0, 16),
@@ -962,7 +964,7 @@ function cleanTripDoc(t) {
 }
 function cleanMemberDoc(m) {
   return {
-    name: String(m.name || 'Tay lái').trim().slice(0, 60) || 'Tay lái',
+    name: String(m.name || 'Rider').trim().slice(0, 60) || 'Rider',
     created: Number(m.created) || Date.now(),
     role: String(m.role || '').slice(0, 40),
     bike: String(m.bike || '').trim().slice(0, 80),
@@ -972,7 +974,7 @@ function cleanMemberDoc(m) {
 }
 function cleanExpenseDoc(e) {
   return {
-    desc: String(e.desc || e.cat || 'Khoản chi').trim().slice(0, 200) || 'Khoản chi',
+    desc: String(e.desc || e.cat || 'Expense').trim().slice(0, 200) || 'Expense',
     amount: Math.min(10000000000, Math.max(1, Math.round(Number(e.amount) || 1))),
     payer: String(e.payer || '').slice(0, 40),
     cat: String(e.cat || 'Vé / Khác').slice(0, 40),
@@ -985,7 +987,7 @@ function cleanStopDoc(s) {
   return {
     day: Math.min(60, Math.max(1, Math.round(Number(s.day) || 1))),
     time: String(s.time || '').slice(0, 16),
-    title: String(s.title || 'Điểm dừng').trim().slice(0, 160) || 'Điểm dừng',
+    title: String(s.title || 'Stop').trim().slice(0, 160) || 'Stop',
     place: String(s.place || '').trim().slice(0, 300),
     km: Math.min(50000, Math.max(0, Number(s.km) || 0)),
     kind: String(s.kind || 'run').slice(0, 30),
@@ -996,7 +998,7 @@ function cleanStopDoc(s) {
 }
 function cleanGearDoc(g) {
   return {
-    title: String(g.title || 'Đồ đoàn').trim().slice(0, 160) || 'Đồ đoàn',
+    title: String(g.title || 'Group gear').trim().slice(0, 160) || 'Group gear',
     group: String(g.group || 'team').slice(0, 30),
     assignee: String(g.assignee || '').slice(0, 40),
     done: Boolean(g.done),
@@ -1005,7 +1007,7 @@ function cleanGearDoc(g) {
 }
 function cleanRoomDoc(r) {
   return {
-    name: String(r.name || 'Phòng').trim().slice(0, 80) || 'Phòng',
+    name: String(r.name || 'Room').trim().slice(0, 80) || 'Room',
     note: String(r.note || '').trim().slice(0, 160),
     members: (Array.isArray(r.members) ? r.members : []).filter(Boolean).map(x => String(x).slice(0, 40)).slice(0, 30),
     created: Number(r.created) || Date.now()
@@ -1013,7 +1015,7 @@ function cleanRoomDoc(r) {
 }
 function cleanBudgetDoc(b) {
   return {
-    title: String(b.title || 'Dự trù').trim().slice(0, 160) || 'Dự trù',
+    title: String(b.title || 'Budget item').trim().slice(0, 160) || 'Budget item',
     cat: String(b.cat || 'Vé / Khác').slice(0, 40),
     amount: Math.min(10000000000, Math.max(1, Math.round(Number(b.amount) || 1))),
     note: String(b.note || '').trim().slice(0, 200),
@@ -1078,7 +1080,7 @@ async function pushTripMeta(t) {
 }
 
 async function uploadFullTripToCloud(t, code) {
-  if (!fb) { toast('Đang tải bộ đồng bộ, thử lại sau 2 giây'); return false; }
+  if (!fb) { toast('Sync is still loading, try again in 2 seconds'); return false; }
   const batch = fb.writeBatch(fb.db);
   batch.set(fb.doc(fb.db, 'trips', code), cleanTripDoc(t));
   t.members.forEach((m, i) => { m.created = Number(m.created) || (Date.now() + i); batch.set(fb.doc(fb.db, 'trips', code, 'members', m.id), cleanMemberDoc(m)); });
@@ -1124,7 +1126,7 @@ async function initFirebase() {
 
 /* ---------- Math: Expenses, Group Fund, Budget & Settlement ---------- */
 function parseAmount(raw) {
-  let s = String(raw || '').trim().toLowerCase().replace(/\s|đ|vnd/g, '');
+  let s = String(raw || '').trim().toLowerCase().replace(/\s|đ|₫|vnd/g, '');
   if (!s) return NaN;
   let mult = 1;
   if (/(tr|triệu|m)$/.test(s)) { mult = 1e6; s = s.replace(/(tr|triệu|m)$/, ''); }
@@ -1197,20 +1199,20 @@ function settle(bal) {
 }
 
 const dayLabel = d => {
-  if (!d) return 'Không ghi ngày';
-  if (d === today()) return 'Hôm nay';
+  if (!d) return 'No date';
+  if (d === today()) return 'Today';
   const [y, m, dd] = d.split('-');
-  const wd = ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(+y, m - 1, +dd).getDay()];
+  const wd = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(+y, m - 1, +dd).getDay()];
   return `${wd}, ${+dd}/${+m}/${y}`;
 };
 
 function routeDayTitle(startDate, dayNum) {
-  if (!startDate) return `Ngày ${dayNum}`;
+  if (!startDate) return `Day ${dayNum}`;
   const [y, m, d] = startDate.split('-').map(Number);
-  if (!y || !m || !d) return `Ngày ${dayNum}`;
+  if (!y || !m || !d) return `Day ${dayNum}`;
   const dt = new Date(y, m - 1, d + (dayNum - 1));
-  const wd = ['CN','T2','T3','T4','T5','T6','T7'][dt.getDay()];
-  return `Ngày ${dayNum} (${wd}, ${dt.getDate()}/${dt.getMonth() + 1})`;
+  const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
+  return `Day ${dayNum} (${wd}, ${dt.getDate()}/${dt.getMonth() + 1})`;
 }
 
 const mapsHref = place => {
@@ -1243,12 +1245,12 @@ function render(fromSnapshot = false) {
   const doneStops = (t.stops || []).filter(x => x.done).length;
 
   $('tripTitle').textContent = t.name;
-  $('gaugeRouteLbl').textContent = totalKm > 0 ? `Lộ trình (${n} xe)` : 'Đội hình';
-  $('gaugeRouteVal').textContent = totalKm > 0 ? `${totalKm} km` : `${n} tay lái`;
-  $('gaugeTotalLbl').textContent = budgetTotal > 0 ? `Chi / Dự ${Math.round(total / budgetTotal * 100)}%` : 'Tổng thực chi';
-  $('gaugeTotal').textContent = total > 0 ? fmt(total) : (budgetTotal > 0 ? '~' + fmt(budgetTotal) : '0đ');
-  $('gaugePerLbl').textContent = total > 0 ? 'Bình quân / xe' : (budgetTotal > 0 ? 'Dự trù / xe' : 'Mỗi xe');
-  $('gaugePer').textContent = n ? fmt((total > 0 ? total : budgetTotal) / n) : '0đ';
+  $('gaugeRouteLbl').textContent = totalKm > 0 ? `Route (${n} bikes)` : 'Crew';
+  $('gaugeRouteVal').textContent = totalKm > 0 ? `${totalKm} km` : `${n} riders`;
+  $('gaugeTotalLbl').textContent = budgetTotal > 0 ? `Spent / Budget ${Math.round(total / budgetTotal * 100)}%` : 'Total spent';
+  $('gaugeTotal').textContent = total > 0 ? fmt(total) : (budgetTotal > 0 ? '~' + fmt(budgetTotal) : '0₫');
+  $('gaugePerLbl').textContent = total > 0 ? 'Avg per bike' : (budgetTotal > 0 ? 'Budget / bike' : 'Per bike');
+  $('gaugePer').textContent = n ? fmt((total > 0 ? total : budgetTotal) / n) : '0₫';
 
   syncUrlBar(t);
   if (!fromSnapshot) {
@@ -1273,17 +1275,17 @@ function renderRouteView(t, totalKm, doneStops) {
   const headHtml = `
     <div class="card">
       <div class="card-head">
-        <h2>Kế hoạch cung đường</h2>
-        ${stops.length ? '<button class="btn sm ghost" id="sharePlanBtn">Gửi lịch trình</button>' : ''}
+        <h2>Route plan</h2>
+        ${stops.length ? '<button class="btn sm ghost" id="sharePlanBtn">Share itinerary</button>' : ''}
       </div>
       <div class="grid-2" style="align-items:end">
         <div>
-          <label class="field-label" for="routeStartDate">Ngày xuất phát</label>
+          <label class="field-label" for="routeStartDate">Start date</label>
           <input class="input" type="date" id="routeStartDate" value="${esc(t.startDate)}">
         </div>
         <div class="stat-box" style="padding:11px 12px">
-          <div class="lbl">Tiến độ chạy cung</div>
-          <div class="val" style="color:var(--tach)">${stops.length ? `${doneStops}/${stops.length} trạm` : '0 trạm'}${totalKm ? `, ${totalKm}km` : ''}</div>
+          <div class="lbl">Ride progress</div>
+          <div class="val" style="color:var(--tach)">${stops.length ? `${doneStops}/${stops.length} stops` : '0 stops'}${totalKm ? `, ${totalKm}km` : ''}</div>
         </div>
       </div>
     </div>`;
@@ -1292,9 +1294,9 @@ function renderRouteView(t, totalKm, doneStops) {
     el.innerHTML = headHtml + `
       <div class="empty">
         ${ICONS.road}
-        <strong>Chưa lên lộ trình chạy cung</strong>
-        Ghi các mốc giờ xuất phát, cây xăng đổ đầy bình, đỉnh đèo nghỉ chân và homestay từng ngày. Bấm 1 chạm mở thẳng Google Maps khi đang chạy.
-        <div class="actions-row"><button class="btn" id="addFirstStopBtn">+ Thêm chặng đầu tiên</button></div>
+        <strong>No route planned yet</strong>
+        Add start times, gas stops, pass viewpoints and homestays for each day. Tap once to open Google Maps while riding.
+        <div class="actions-row"><button class="btn" id="addFirstStopBtn">+ Add the first leg</button></div>
       </div>`;
     return;
   }
@@ -1304,12 +1306,12 @@ function renderRouteView(t, totalKm, doneStops) {
   el.innerHTML = headHtml + Object.keys(byDay).sort((a, b) => a - b).map(day => {
     const list = byDay[day];
     const dayKm = list.reduce((sum, x) => sum + (Number(x.km) || 0), 0);
-    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : list.length + ' điểm'}</span></div>
+    return `<div class="day"><span>${esc(routeDayTitle(t.startDate, +day))}</span><span>${dayKm ? dayKm + ' km' : list.length + ' stops'}</span></div>
       <div class="list">${list.map(s => {
         const k = STOP_KINDS.find(x => x.id === s.kind) || STOP_KINDS[0];
         const mUrl = mapsHref(s.place);
         return `<div class="stop-row ${s.done ? 'done' : ''}">
-          <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="Đánh dấu đã qua trạm">${ICONS.check}</button>
+          <button class="check-btn ${s.done ? 'on' : ''}" data-toggle-stop="${esc(s.id)}" aria-label="Mark stop as done">${ICONS.check}</button>
           <div class="stop-body" data-edit-stop="${esc(s.id)}">
             <div class="stop-meta">
               ${s.time ? `<span class="time-tag">${esc(s.time)}</span>` : ''}
@@ -1320,7 +1322,7 @@ function renderRouteView(t, totalKm, doneStops) {
             ${s.place && !/^https?:\/\//i.test(s.place) ? `<div class="stop-note">📍 ${esc(s.place)}</div>` : ''}
             ${s.note ? `<div class="stop-note">${esc(s.note)}</div>` : ''}
           </div>
-          ${mUrl ? `<a class="map-btn" href="${esc(mUrl)}" target="_blank" rel="noopener" aria-label="Mở Google Maps">${ICONS.pin}Maps</a>` : ''}
+          ${mUrl ? `<a class="map-btn" href="${esc(mUrl)}" target="_blank" rel="noopener" aria-label="Open Google Maps">${ICONS.pin}Maps</a>` : ''}
         </div>`;
       }).join('')}</div>`;
   }).join('');
@@ -1338,24 +1340,24 @@ function renderPrepView(t) {
 
   const switchHtml = `
     <div class="seg" role="tablist">
-      <button role="tab" data-prep-sub="gear" aria-selected="${prepSub === 'gear'}">Đồ đoàn & Xe (${doneGears}/${gears.length})</button>
-      <button role="tab" data-prep-sub="rooms" aria-selected="${prepSub === 'rooms'}">Chia phòng ngủ (${rooms.length})</button>
+      <button role="tab" data-prep-sub="gear" aria-selected="${prepSub === 'gear'}">Gear & Bike (${doneGears}/${gears.length})</button>
+      <button role="tab" data-prep-sub="rooms" aria-selected="${prepSub === 'rooms'}">Rooms (${rooms.length})</button>
     </div>`;
 
   if (prepSub === 'gear') {
     const renderGearGroup = (grp, title) => {
       const items = gears.filter(g => (g.group || 'team') === grp);
       if (!items.length) return '';
-      return `<div class="day"><span>${title}</span><span>${items.filter(x => x.done).length}/${items.length} xong</span></div>
+      return `<div class="day"><span>${title}</span><span>${items.filter(x => x.done).length}/${items.length} done</span></div>
         <div class="list">${items.map(g => {
           const hasOwner = g.assignee && t.members.some(m => m.id === g.assignee);
           return `<div class="gear-row ${g.done ? 'done' : ''}">
-            <button class="check-btn ${g.done ? 'on' : ''}" data-toggle-gear="${esc(g.id)}" aria-label="Đánh dấu đã chuẩn bị">${ICONS.check}</button>
+            <button class="check-btn ${g.done ? 'on' : ''}" data-toggle-gear="${esc(g.id)}" aria-label="Mark as prepared">${ICONS.check}</button>
             <div class="gear-main">
               <div class="gear-title">${esc(g.title)}</div>
-              ${grp === 'team' ? `<button class="assign-btn ${hasOwner ? 'taken' : ''}" data-cycle-gear="${esc(g.id)}">${hasOwner ? '🎒 ' + esc(nameOf(g.assignee, t)) + ' mang' : '+ Bấm nhận mang đồ'}</button>` : '<span class="muted" style="font-size:12px">Mỗi xe tự kiểm tra</span>'}
+              ${grp === 'team' ? `<button class="assign-btn ${hasOwner ? 'taken' : ''}" data-cycle-gear="${esc(g.id)}">${hasOwner ? '🎒 ' + esc(nameOf(g.assignee, t)) + ' is bringing this' : '+ Tap to claim'}</button>` : '<span class="muted" style="font-size:12px">Each rider checks their own</span>'}
             </div>
-            <button class="icon-btn" data-del-gear="${esc(g.id)}" aria-label="Xoá mục này">
+            <button class="icon-btn" data-del-gear="${esc(g.id)}" aria-label="Remove this item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>`;
         }).join('')}</div>`;
@@ -1364,65 +1366,65 @@ function renderPrepView(t) {
     el.innerHTML = switchHtml + `
       <div class="card">
         <div class="card-head">
-          <h2>Thêm đồ nghề / việc cần làm</h2>
-          <button class="btn sm ghost" id="presetGearBtn">+ Mẫu đồ biker</button>
+          <h2>Add gear / to-do</h2>
+          <button class="btn sm ghost" id="presetGearBtn">+ Biker preset</button>
         </div>
         <form id="gearForm">
           <div class="row" style="margin-bottom:8px">
-            <input class="input grow" id="gearTitle" maxlength="160" placeholder="VD: Bộ vá lụi, Áo mưa, Kiểm tra nhông sên..." autocomplete="off">
-            <button class="btn" type="submit">Thêm</button>
+            <input class="input grow" id="gearTitle" maxlength="160" placeholder="e.g. Tire repair kit, Rain jacket, Check the chain..." autocomplete="off">
+            <button class="btn" type="submit">Add</button>
           </div>
           <div class="grid-2">
-            <select class="input" id="gearGroup" aria-label="Nhóm đồ">
-              <option value="team">Đồ chung cả đoàn</option>
-              <option value="bike">Mỗi xe tự chuẩn bị</option>
+            <select class="input" id="gearGroup" aria-label="Gear group">
+              <option value="team">Shared group gear</option>
+              <option value="bike">Each bike prepares its own</option>
             </select>
-            <select class="input" id="gearAssignee" aria-label="Ai mang">
-              <option value="">Chưa phân công ai</option>
-              ${t.members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} mang</option>`).join('')}
+            <select class="input" id="gearAssignee" aria-label="Who brings it">
+              <option value="">Unassigned</option>
+              ${t.members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} brings it</option>`).join('')}
             </select>
           </div>
         </form>
       </div>
       ${gears.length
-        ? renderGearGroup('team', 'Đồ nghề dùng chung cả đoàn') + renderGearGroup('bike', 'Kiểm tra chiến mã & đồ cá nhân')
-        : `<div class="empty">${ICONS.wrench}<strong>Checklist đồ nghề còn trống</strong>Bấm nút <b>+ Mẫu đồ biker</b> ở trên để nạp sẵn 8 món thiết yếu (vá lụi, bơm điện, y tế, nhớt phanh...) rồi phân công anh em mang.</div>`}`;
+        ? renderGearGroup('team', 'Shared group gear') + renderGearGroup('bike', 'Bike check & personal gear')
+        : `<div class="empty">${ICONS.wrench}<strong>The gear checklist is empty</strong>Tap <b>+ Biker preset</b> above to load 8 essentials (tire repair, electric pump, first aid, oil and brakes...) and assign who carries what.</div>`}`;
   } else {
     el.innerHTML = switchHtml + `
       <div class="card">
         <div class="card-head">
-          <h2>Chia cặp / nhóm ở chung phòng</h2>
-          <button class="btn sm" id="addRoomBtn">+ Thêm phòng</button>
+          <h2>Pair up / group by room</h2>
+          <button class="btn sm" id="addRoomBtn">+ Add room</button>
         </div>
-        <div class="muted" style="margin-bottom:10px">Xếp sẵn cặp ngủ phòng đôi, phòng tập thể hoặc lều để tới homestay nhận chìa khoá nhanh gọn.</div>
+        <div class="muted" style="margin-bottom:10px">Plan who shares a room or tent so check-in at the homestay is quick.</div>
         <div class="row">
-          <button class="btn sm ghost grow" data-autopair="2">Chia cặp tự động (2 người)</button>
-          <button class="btn sm ghost grow" data-autopair="3">Chia nhóm 3 người</button>
+          <button class="btn sm ghost grow" data-autopair="2">Auto-pair (2 per room)</button>
+          <button class="btn sm ghost grow" data-autopair="3">Groups of 3</button>
         </div>
       </div>
-      ${t.members.length && unassigned.length ? `<div class="unassigned-box"><strong style="color:var(--tach)">Chưa có phòng (${unassigned.length} người):</strong> ${unassigned.map(m => esc(m.name)).join(', ')}</div>` : ''}
+      ${t.members.length && unassigned.length ? `<div class="unassigned-box"><strong style="color:var(--tach)">No room yet (${unassigned.length} riders):</strong> ${unassigned.map(m => esc(m.name)).join(', ')}</div>` : ''}
       ${rooms.length ? rooms.map(r => {
         const validMems = (r.members || []).filter(id => t.members.some(m => m.id === id));
         return `<div class="room-card">
           <div class="room-head">
             <div>
-              <h3>${esc(r.name)} <span class="muted" style="font-weight:500">(${validMems.length} người)</span></h3>
+              <h3>${esc(r.name)} <span class="muted" style="font-weight:500">(${validMems.length} riders)</span></h3>
               ${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}
             </div>
-            <button class="btn sm ghost" data-edit-room="${esc(r.id)}">Xếp người</button>
+            <button class="btn sm ghost" data-edit-room="${esc(r.id)}">Assign riders</button>
           </div>
           <div class="room-badges">
-            ${validMems.length ? validMems.map(id => `<span class="rider-chip">🛏️ ${esc(nameOf(id, t))}</span>`).join('') : '<span class="muted">Chưa xếp ai vào phòng này</span>'}
+            ${validMems.length ? validMems.map(id => `<span class="rider-chip">🛏️ ${esc(nameOf(id, t))}</span>`).join('') : '<span class="muted">Nobody assigned yet</span>'}
           </div>
         </div>`;
-      }).join('') : `<div class="empty">${ICONS.camp}<strong>Chưa xếp phòng / lều qua đêm</strong>${t.members.length ? 'Bấm <b>Chia cặp tự động (2 người)</b> để app chia nhanh các cặp ngủ chung, hoặc tự tạo từng phòng.' : 'Thêm danh sách anh em ở mục Đội xe trước để chia phòng.'}</div>`}`;
+      }).join('') : `<div class="empty">${ICONS.camp}<strong>No overnight rooms yet</strong>${t.members.length ? 'Tap <b>Auto-pair (2 per room)</b> to split pairs fast, or create rooms yourself.' : 'Add your crew in the Crew tab first.'}</div>`}`;
   }
 }
 
 /* 3. Render Đội Xe */
 function renderMembersView(t) {
   const n = t.members.length;
-  $('memberList').innerHTML = n ? `<h2>Đội hình chạy cung (${n} tay lái)</h2>` + t.members.map(m => {
+  $('memberList').innerHTML = n ? `<h2>Riding crew (${n} riders)</h2>` + t.members.map(m => {
     const rObj = ROLES.find(r => r.id === m.role);
     const cleanTel = String(m.phone || '').replace(/[^\d+]/g, '');
     const roomObj = (t.rooms || []).find(r => (r.members || []).includes(m.id));
@@ -1433,17 +1435,17 @@ function renderMembersView(t) {
         <div class="who-info">
           <div class="who-name">
             <span>${esc(m.name)}</span>
-            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(m.role)}</span>` : ''}
+            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(rObj?.label || m.role)}</span>` : ''}
           </div>
-          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : 'Bấm để thêm vai trò, xe & SĐT'}</div>
+          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : 'Tap to add role, bike & phone'}</div>
         </div>
       </div>
-      ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="Gọi ${esc(m.name)}">${ICONS.phone}Gọi</a>` : ''}
+      ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="Call ${esc(m.name)}">${ICONS.phone}Call</a>` : ''}
     </div>`;
-  }).join('') : `<div class="muted">Chưa có ai trong đoàn. Nhập tên từng người ở ô phía trên.</div>`;
+  }).join('') : `<div class="muted">Nobody in the crew yet. Add names in the box above.</div>`;
 }
 
-/* 4. Render Chi Tiêu (Thực chi | Quỹ đoàn | Dự trù) */
+/* 4. Render Chi Tiêu (Thực chi | Group fund | Dự trù) */
 function renderExpensesView(t, calc) {
   const el = $('view-expenses');
   const {total, fundCollected, fundSpent, fundRemaining, treasId, budgetTotal} = calc;
@@ -1451,17 +1453,17 @@ function renderExpensesView(t, calc) {
 
   const segHtml = `
     <div class="seg" role="tablist">
-      <button role="tab" data-exp-sub="log" aria-selected="${expSub === 'log'}">Thực chi (${t.expenses.length})</button>
-      <button role="tab" data-exp-sub="fund" aria-selected="${expSub === 'fund'}">Quỹ đoàn</button>
-      <button role="tab" data-exp-sub="budget" aria-selected="${expSub === 'budget'}">Dự trù</button>
+      <button role="tab" data-exp-sub="log" aria-selected="${expSub === 'log'}">Spent (${t.expenses.length})</button>
+      <button role="tab" data-exp-sub="fund" aria-selected="${expSub === 'fund'}">Group fund</button>
+      <button role="tab" data-exp-sub="budget" aria-selected="${expSub === 'budget'}">Budget</button>
     </div>`;
 
   if (expSub === 'log') {
     if (!t.expenses.length) {
       const motoSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l3 4.5h2.5M13 6h3l2.5 11.5M8 10l-2-3H4"/></svg>';
       el.innerHTML = segHtml + (n
-        ? `<div class="empty">${motoSvg}<strong>Chưa ghi chặng chi nào</strong>Bấm nút + màu cam ở góc dưới để ghi xăng, ăn uống, nghỉ đêm (chọn trả từ <b>Quỹ đoàn</b> hoặc cá nhân ứng đều được).</div>`
-        : `<div class="empty">${motoSvg}<strong>Chưa có anh em nào trong đoàn</strong>Thêm danh sách đội xe trước rồi mới chia tiền dọc đường được.<div class="actions-row"><button class="btn" data-goto="members">Lập đội xe</button></div></div>`);
+        ? `<div class="empty">${motoSvg}<strong>No expenses logged yet</strong>Tap the orange + button to log fuel, food and lodging (pay from the <b>Group fund</b> or have a rider cover it).</div>`
+        : `<div class="empty">${motoSvg}<strong>Nobody in the crew yet</strong>Add your crew first, then you can split costs on the road.<div class="actions-row"><button class="btn" data-goto="members">Build the crew</button></div></div>`);
       return;
     }
     const sorted = [...t.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.ts - a.ts));
@@ -1475,45 +1477,45 @@ function renderExpensesView(t, calc) {
         return `<button class="item" data-edit="${esc(e.id)}">
           <span class="cat-dot" aria-hidden="true">${catSvg(e.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(e.desc)}</span>
-          <span class="item-sub">${isFund ? 'Trích Quỹ đoàn' : esc(nameOf(e.payer, t)) + ' ứng'}, ${all ? 'chia cả đoàn' : 'chia ' + e.split.length + ' người'}</span></span>
+          <span class="item-sub">${isFund ? 'Paid from group fund' : esc(nameOf(e.payer, t)) + ' paid'}, ${all ? 'split with everyone' : 'split ' + e.split.length + ' people'}</span></span>
           <span class="item-amt">${fmt(e.amount)}</span></button>`;
       }).join('')}</div>`;
     }).join('');
   } else if (expSub === 'fund') {
     el.innerHTML = segHtml + (!n
-      ? `<div class="empty">${ICONS.fund}<strong>Cần có danh sách đội xe trước</strong>Thêm thành viên vào đoàn để thu quỹ chung.<div class="actions-row"><button class="btn" data-goto="members">Lập đội xe</button></div></div>`
+      ? `<div class="empty">${ICONS.fund}<strong>Build your crew first</strong>Add riders to the crew to collect the group fund.<div class="actions-row"><button class="btn" data-goto="members">Build the crew</button></div></div>`
       : `<div class="stat-grid">
-          <div class="stat-box"><div class="lbl">Tổng quỹ thu</div><div class="val" style="color:var(--chrome)">${fmt(fundCollected)}</div></div>
-          <div class="stat-box"><div class="lbl">Đã trích chi</div><div class="val" style="color:var(--amber)">${fmt(fundSpent)}</div></div>
-          <div class="stat-box"><div class="lbl">Quỹ còn lại</div><div class="val" style="color:${fundRemaining < 0 ? 'var(--redline)' : 'var(--green)'}">${fmt(fundRemaining)}</div></div>
+          <div class="stat-box"><div class="lbl">Collected</div><div class="val" style="color:var(--chrome)">${fmt(fundCollected)}</div></div>
+          <div class="stat-box"><div class="lbl">Spent from fund</div><div class="val" style="color:var(--amber)">${fmt(fundSpent)}</div></div>
+          <div class="stat-box"><div class="lbl">Fund balance</div><div class="val" style="color:${fundRemaining < 0 ? 'var(--redline)' : 'var(--green)'}">${fmt(fundRemaining)}</div></div>
         </div>
         <div class="card">
-          <h2>Thiết lập Quỹ đoàn</h2>
+          <h2>Group fund setup</h2>
           <div class="grid-2" style="margin-bottom:10px">
             <div>
-              <label class="field-label" for="treasurerSelect">Thủ quỹ giữ tiền</label>
+              <label class="field-label" for="treasurerSelect">Treasurer holding the cash</label>
               <select class="input" id="treasurerSelect">
                 ${t.members.map(m => `<option value="${esc(m.id)}" ${m.id === treasId ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="field-label" for="fundTargetInput">Mức thu / người</label>
-              <input class="input" id="fundTargetInput" inputmode="decimal" placeholder="VD: 500k" value="${t.fundTarget ? t.fundTarget.toLocaleString('vi-VN') : ''}">
+              <label class="field-label" for="fundTargetInput">Contribution per rider</label>
+              <input class="input" id="fundTargetInput" inputmode="decimal" placeholder="e.g. 500k" value="${t.fundTarget ? t.fundTarget.toLocaleString('en-US') : ''}">
             </div>
           </div>
-          <button class="btn sm ghost block" id="collectAllFundBtn">Đánh dấu cả đoàn đã đóng đủ mức thu này</button>
-          <div class="hint" style="margin-top:8px">Khi ghi khoản chi, chọn nguồn tiền <b>Quỹ đoàn</b>. Phần quỹ còn dư (hoặc thiếu) trong tay Thủ quỹ sẽ tự động được cấn trừ chuẩn xác ở tab Chốt sổ!</div>
+          <button class="btn sm ghost block" id="collectAllFundBtn">Mark everyone as paid in full</button>
+          <div class="hint" style="margin-top:8px">When logging an expense, pick <b>Group fund</b> as the source. Any leftover (or shortfall) held by the treasurer is settled automatically in the Settle up tab!</div>
         </div>
         <div class="card">
-          <h2>Đã đóng vào quỹ</h2>
+          <h2>Paid into the fund</h2>
           ${t.members.map(m => {
             const paid = Number(m.fundPaid) || 0;
             const ok = t.fundTarget > 0 && paid >= t.fundTarget;
             return `<div class="member">
-              <div><strong>${esc(m.name)}</strong>${m.id === treasId ? ' <span class="role-tag fund">Giữ quỹ</span>' : ''}<br>
-                <span class="${paid > 0 ? 'pos' : 'muted'}" style="font-size:13px">${paid > 0 ? 'Đã đóng ' + fmt(paid) : 'Chưa đóng quỹ'}${ok ? ' ✓' : ''}</span>
+              <div><strong>${esc(m.name)}</strong>${m.id === treasId ? ' <span class="role-tag fund">Holds fund</span>' : ''}<br>
+                <span class="${paid > 0 ? 'pos' : 'muted'}" style="font-size:13px">${paid > 0 ? 'Paid ' + fmt(paid) : 'Not paid yet'}${ok ? ' ✓' : ''}</span>
               </div>
-              <button class="btn sm ghost" data-set-fund="${esc(m.id)}">Nhập số tiền</button>
+              <button class="btn sm ghost" data-set-fund="${esc(m.id)}">Enter amount</button>
             </div>`;
           }).join('')}
         </div>`);
@@ -1522,26 +1524,26 @@ function renderExpensesView(t, calc) {
     const diff = budgetTotal - total;
     el.innerHTML = segHtml + `
       <div class="stat-grid">
-        <div class="stat-box"><div class="lbl">Tổng dự trù</div><div class="val" style="color:var(--tach)">${fmt(budgetTotal)}</div></div>
-        <div class="stat-box"><div class="lbl">Dự trù / người</div><div class="val">${n ? fmt(budgetTotal / n) : '0đ'}</div></div>
-        <div class="stat-box"><div class="lbl">${diff >= 0 ? 'Còn dư ngân sách' : 'Vượt dự trù'}</div><div class="val" style="color:${diff >= 0 ? 'var(--green)' : 'var(--redline)'}">${fmt(Math.abs(diff))}</div></div>
+        <div class="stat-box"><div class="lbl">Total budget</div><div class="val" style="color:var(--tach)">${fmt(budgetTotal)}</div></div>
+        <div class="stat-box"><div class="lbl">Budget / rider</div><div class="val">${n ? fmt(budgetTotal / n) : '0₫'}</div></div>
+        <div class="stat-box"><div class="lbl">${diff >= 0 ? 'Under budget' : 'Over budget'}</div><div class="val" style="color:${diff >= 0 ? 'var(--green)' : 'var(--redline)'}">${fmt(Math.abs(diff))}</div></div>
       </div>
       ${budgetTotal > 0 ? `<div class="card" style="padding:12px 15px">
-        <div class="cat-bar-top"><span>Thực chi ${fmt(total)} / Dự trù ${fmt(budgetTotal)}</span><span class="display" style="font-weight:700;color:${pct > 100 ? 'var(--redline)' : 'var(--tach)'}">${pct}%</span></div>
+        <div class="cat-bar-top"><span>Spent ${fmt(total)} / Budget ${fmt(budgetTotal)}</span><span class="display" style="font-weight:700;color:${pct > 100 ? 'var(--redline)' : 'var(--tach)'}">${pct}%</span></div>
         <div class="cat-track" style="height:8px;margin-top:8px"><div class="cat-fill ${pct > 100 ? 'over' : ''}" style="width:${Math.min(100, pct)}%"></div></div>
       </div>` : ''}
       <div class="card">
-        <h2>Thêm khoản dự trù trước chuyến</h2>
+        <h2>Add a pre-trip budget item</h2>
         <form id="budgetForm">
           <div class="grid-2" style="margin-bottom:8px">
-            <input class="input" id="budTitle" maxlength="160" placeholder="VD: Xăng 600km, Homestay..." autocomplete="off">
-            <input class="input" id="budAmount" inputmode="decimal" placeholder="Tổng tiền (VD: 1.2tr)" autocomplete="off">
+            <input class="input" id="budTitle" maxlength="160" placeholder="e.g. Fuel for 600 km, Homestay..." autocomplete="off">
+            <input class="input" id="budAmount" inputmode="decimal" placeholder="Total (e.g. 1.2m)" autocomplete="off">
           </div>
           <div class="row">
-            <select class="input grow" id="budCat" aria-label="Hạng mục dự trù">
-              ${CATS.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('')}
+            <select class="input grow" id="budCat" aria-label="Budget category">
+              ${CATS.map(c => `<option value="${esc(c.name)}">${esc(catLabel(c.name))}</option>`).join('')}
             </select>
-            <button class="btn" type="submit">Thêm</button>
+            <button class="btn" type="submit">Add</button>
           </div>
         </form>
       </div>
@@ -1549,12 +1551,12 @@ function renderExpensesView(t, calc) {
         <div class="item" style="cursor:default">
           <span class="cat-dot">${catSvg(b.cat)}</span>
           <span class="item-main"><span class="item-title">${esc(b.title)}</span>
-          <span class="item-sub">${esc(b.cat || 'Vé / Khác')}${n ? ', ~' + fmt(b.amount / n) + '/người' : ''}</span></span>
+          <span class="item-sub">${esc(catLabel(b.cat || 'Vé / Khác'))}${n ? ', ~' + fmt(b.amount / n) + '/rider' : ''}</span></span>
           <span class="item-amt">${fmt(b.amount)}</span>
-          <button class="icon-btn" data-del-budget="${esc(b.id)}" aria-label="Xoá dự trù">
+          <button class="icon-btn" data-del-budget="${esc(b.id)}" aria-label="Delete budget item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>`).join('')}</div>`
-      : `<div class="empty">${ICONS.ticket}<strong>Chưa có bảng dự trù kinh phí</strong>Lên dự toán xăng xe, ăn ở trước chuyến để báo anh em mỗi người cần chuẩn bị khoảng bao nhiêu lúa.</div>`}`;
+      : `<div class="empty">${ICONS.ticket}<strong>No budget yet</strong>Estimate fuel, food and lodging before the trip so everyone knows roughly how much to bring.</div>`}`;
   }
 }
 
@@ -1568,47 +1570,47 @@ function renderSummaryView(t, calc) {
 
   $('view-summary').innerHTML = `
     <div class="work-plate">
-      <div class="rivets"><span class="rivet-dot"></span><span>Phiếu chốt cung${t.code ? ' (' + esc(t.code) + ')' : ''}</span><span class="rivet-dot"></span></div>
-      <div class="muted">Bình quân thực chi mỗi tay lái</div>
-      <div class="per">${n ? fmt(total / n) : '0đ'} <small>/ người</small></div>
+      <div class="rivets"><span class="rivet-dot"></span><span>Settlement slip${t.code ? ' (' + esc(t.code) + ')' : ''}</span><span class="rivet-dot"></span></div>
+      <div class="muted">Average spend per rider</div>
+      <div class="per">${n ? fmt(total / n) : '0₫'} <small>/ rider</small></div>
       <div class="muted" style="margin:4px 0 12px">
-        Tổng thực chi ${fmt(total)} cho ${n} tay lái (${t.expenses.length} khoản)${budgetTotal > 0 ? `<br>Dự trù ban đầu: ${fmt(budgetTotal)} (${n ? fmt(budgetTotal / n) + '/người' : ''})` : ''}
+        Total spent ${fmt(total)} across ${n} riders (${t.expenses.length} expenses)${budgetTotal > 0 ? `<br>Original budget: ${fmt(budgetTotal)} (${n ? fmt(budgetTotal / n) + '/rider' : ''})` : ''}
       </div>
       ${catEntries.map(([c, v]) => {
         const pct = total ? Math.max(4, Math.round(v / total * 100)) : 0;
         return `<div class="cat-bar-row">
-          <div class="cat-bar-top"><span class="cat-bar-name">${catSvg(c)} ${esc(c)}</span><span>${fmt(v)}</span></div>
+          <div class="cat-bar-top"><span class="cat-bar-name">${catSvg(c)} ${esc(catLabel(c))}</span><span>${fmt(v)}</span></div>
           <div class="cat-track"><div class="cat-fill" style="width:${pct}%"></div></div>
         </div>`;
       }).join('')}
     </div>
 
     ${hasFund && treasId ? `<div class="card">
-      <h2>Quyết toán Quỹ đoàn</h2>
-      <div class="muted">Thủ quỹ <b>${esc(nameOf(treasId, t))}</b> thu tổng <b>${fmt(fundCollected)}</b>, đã trích quỹ chi <b>${fmt(fundSpent)}</b> → quỹ hiện ${fundRemaining >= 0 ? `còn dư <b style="color:var(--green)">${fmt(fundRemaining)}</b>` : `âm <b style="color:var(--redline)">${fmt(-fundRemaining)}</b>`}. Số dư quỹ này đã được cộng thẳng vào lệnh chuyển khoản chốt sổ bên dưới để chỉ cần chuyển 1 lượt là xong sạch!</div>
+      <h2>Group fund reconciliation</h2>
+      <div class="muted">Treasurer <b>${esc(nameOf(treasId, t))}</b> collected <b>${fmt(fundCollected)}</b>, spent <b>${fmt(fundSpent)}</b> from the fund, so the fund now ${fundRemaining >= 0 ? `has a surplus of <b style="color:var(--green)">${fmt(fundRemaining)}</b>` : `is short by <b style="color:var(--redline)">${fmt(-fundRemaining)}</b>`}. This balance is already included in the transfers below, so one round of payments settles everything!</div>
     </div>` : ''}
 
-    <div class="card"><h2>Lệnh chuyển khoản chốt sổ</h2>
-      ${(!t.expenses.length && !fundCollected) ? '<div class="muted">Ghi các khoản chi xong, app tự tính cách chuyển ít lệnh nhất ở đây.</div>'
-        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from, t))}</b><span class="verb">bắn cho</span><b>${esc(nameOf(x.to, t))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
-        : '<div class="ok">Anh em đã cân bằng tiền nong, không ai nợ ai.</div>'}
+    <div class="card"><h2>Final transfers</h2>
+      ${(!t.expenses.length && !fundCollected) ? '<div class="muted">Log some expenses and the app will work out the fewest transfers here.</div>'
+        : tr.length ? tr.map(x => `<div class="transfer"><span><b>${esc(nameOf(x.from, t))}</b><span class="verb">pays</span><b>${esc(nameOf(x.to, t))}</b></span><span class="amt">${fmt(x.amount)}</span></div>`).join('')
+        : '<div class="ok">Everyone is square, nobody owes anyone.</div>'}
       <div class="stack" style="margin-top:12px">
-        ${(t.expenses.length || fundCollected) ? '<button class="btn block" id="shareBtn">Gửi bảng chốt sổ chi tiêu</button>' : ''}
-        <button class="btn ghost block" id="shareFullPlanBtn">Gửi bản kế hoạch tour đầy đủ ra Zalo</button>
+        ${(t.expenses.length || fundCollected) ? '<button class="btn block" id="shareBtn">Share the settlement summary</button>' : ''}
+        <button class="btn ghost block" id="shareFullPlanBtn">Share the full trip plan</button>
       </div>
     </div>
 
-    ${n ? `<div class="card"><h2>Bảng cân đối từng người</h2>${t.members.map(m => {
+    ${n ? `<div class="card"><h2>Balance per rider</h2>${t.members.map(m => {
       const b = bal[m.id], d = b.paid - b.share;
       const isTreas = hasFund && m.id === treasId;
       const detailParts = [];
-      if (b.fundPaid > 0) detailParts.push(`đóng quỹ ${fmt(b.fundPaid)}`);
-      if (b.directPaid > 0) detailParts.push(`ứng riêng ${fmt(b.directPaid)}`);
-      if (isTreas && fundRemaining !== 0) detailParts.push(fundRemaining > 0 ? `đang giữ quỹ dư ${fmt(fundRemaining)}` : `bù quỹ âm ${fmt(-fundRemaining)}`);
-      if (!detailParts.length) detailParts.push('chưa chi 0đ');
+      if (b.fundPaid > 0) detailParts.push(`fund ${fmt(b.fundPaid)}`);
+      if (b.directPaid > 0) detailParts.push(`paid directly ${fmt(b.directPaid)}`);
+      if (isTreas && fundRemaining !== 0) detailParts.push(fundRemaining > 0 ? `holding surplus fund ${fmt(fundRemaining)}` : `covering fund deficit ${fmt(-fundRemaining)}`);
+      if (!detailParts.length) detailParts.push('nothing paid');
       return `<div class="person"><div class="person-top"><span>${esc(m.name)}</span>
-        <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : 'muted'}">${d > 0.5 ? '+' + fmt(d) + ' (nhận lại)' : d < -0.5 ? '-' + fmt(-d) + ' (bù thêm)' : 'cân bằng'}</span></div>
-        <div class="person-sub"> Phần chịu ${fmt(b.share)} (${detailParts.join(', ')})</div></div>`;
+        <span class="${d > 0.5 ? 'pos' : d < -0.5 ? 'neg' : 'muted'}">${d > 0.5 ? '+' + fmt(d) + ' (gets back)' : d < -0.5 ? '-' + fmt(-d) + ' (owes)' : 'even'}</span></div>
+        <div class="person-sub"> Share ${fmt(b.share)} (${detailParts.join(', ')})</div></div>`;
     }).join('')}</div>` : ''}`;
 }
 
@@ -1617,10 +1619,10 @@ function updateFab() {
   const fab = $('fab');
   if (currentTab === 'route') {
     fab.hidden = false;
-    fab.setAttribute('aria-label', 'Thêm chặng lộ trình');
+    fab.setAttribute('aria-label', 'Add a route leg');
   } else if (currentTab === 'expenses' && expSub === 'log') {
     fab.hidden = false;
-    fab.setAttribute('aria-label', 'Ghi khoản thực chi');
+    fab.setAttribute('aria-label', 'Log an expense');
   } else {
     fab.hidden = true;
   }
@@ -1650,16 +1652,16 @@ function renderSyncSheet() {
   const body = $('syncBody');
   if (!t.code) {
     body.innerHTML = `
-      <p class="muted" style="margin-top:0">Biến cung <strong>${esc(t.name)}</strong> thành sổ chung để cả đoàn cùng mở trên điện thoại: cùng xem lộ trình Maps, tự nhận mang đồ nghề, xem phòng ngủ và nhập chi tiêu thời gian thực. Mất sóng trên đèo vẫn dùng được, có 4G tự đồng bộ lên.</p>
+      <p class="muted" style="margin-top:0">Turn <strong>${esc(t.name)}</strong> into a shared log so the whole crew can open it on their phones: see the Maps route, claim gear, check rooms and log expenses in real time. It still works with no signal on a mountain pass and syncs once you are back online.</p>
       <div class="stack">
-        <button class="btn block" id="enableCloudBtn">Tạo mã sổ chung cho cung này</button>
+        <button class="btn block" id="enableCloudBtn">Create a shared code for this trip</button>
       </div>
       <hr class="divider">
       <div class="field" style="margin-bottom:0">
-        <label for="syncJoinInput">Hoặc vào sổ chung bạn bè đã tạo</label>
+        <label for="syncJoinInput">Or join a shared log a friend created</label>
         <form id="syncJoinForm" class="row">
-          <input class="input code-input grow" id="syncJoinInput" placeholder="MÃ CUNG (VD: K7M4P9)" maxlength="60" autocomplete="off">
-          <button class="btn ghost" type="submit">Vào</button>
+          <input class="input code-input grow" id="syncJoinInput" placeholder="TRIP CODE (E.G. K7M4P9)" maxlength="60" autocomplete="off">
+          <button class="btn ghost" type="submit">Join</button>
         </form>
       </div>`;
   } else {
@@ -1667,35 +1669,35 @@ function renderSyncSheet() {
     const anyPending = !isOnline || !fb || Object.values(pendingState).some(Boolean);
     body.innerHTML = `
       <div class="room-box">
-        <div class="muted">Mã cung của đoàn</div>
+        <div class="muted">Crew trip code</div>
         <div class="room-code">${esc(t.code)}</div>
         <div style="font-size:13px;color:${anyPending ? 'var(--tach)' : 'var(--green)'};font-weight:600">
-          ${!isOnline ? 'Đang mất mạng — vẫn thao tác bình thường, có sóng tự đẩy lên' : anyPending ? 'Đang đồng bộ dữ liệu lên đám mây...' : 'Đang kết nối trực tuyến thời gian thực'}
+          ${!isOnline ? 'Offline: keep working as normal, it will sync when you have signal' : anyPending ? 'Syncing to the cloud...' : 'Connected live in real time'}
         </div>
         <div class="room-url">${esc(url)}</div>
       </div>
       <div class="stack">
-        <button class="btn block" id="shareLinkBtn">Gửi link mời cả đoàn vào cung</button>
-        <button class="btn ghost block" id="copyCodeBtn">Sao chép mã cung (${esc(t.code)})</button>
-        <button class="btn danger block" id="unlinkCloudBtn">Ngắt sổ chung (chỉ giữ bản riêng trên máy)</button>
+        <button class="btn block" id="shareLinkBtn">Send the invite link to the crew</button>
+        <button class="btn ghost block" id="copyCodeBtn">Copy trip code (${esc(t.code)})</button>
+        <button class="btn danger block" id="unlinkCloudBtn">Disconnect shared log (keep a private copy on this device)</button>
       </div>
-      <p class="hint" style="margin-top:12px">Mẹo: trên iPhone nếu cài app ra màn hình chính, mở app lên rồi nhập mã <strong>${esc(t.code)}</strong> một lần là lần sau mở icon tự đồng bộ luôn.</p>`;
+      <p class="hint" style="margin-top:12px">Tip: on iPhone, if you install the app to your home screen, open it and enter the code <strong>${esc(t.code)}</strong> once and it will sync automatically every time you open the icon.</p>`;
   }
 }
 $('syncBtn').addEventListener('click', () => { renderSyncSheet(); $('syncSheet').showModal(); });
 
 function joinByCode(rawInput) {
   const code = extractCodeInput(rawInput);
-  if (!validRoomCode(code)) { toast('Mã cung gồm 6-12 chữ/số (không có 0, 1, I, O)'); return; }
+  if (!validRoomCode(code)) { toast('Trip codes are 6-12 letters/digits (no 0, 1, I or O)'); return; }
   let target = state.trips.find(x => x.code === code);
   if (!target) {
-    target = newTrip('Cung ' + code, code);
+    target = newTrip('Trip ' + code, code);
     state.trips.push(target);
   }
   state.currentId = target.id;
   $('syncSheet').close(); $('tripSheet').close();
   render(); go('route');
-  toast('Đã vào sổ chung ' + code);
+  toast('Joined shared log ' + code);
 }
 
 /* ---------- Route Stop Sheet ---------- */
@@ -1709,8 +1711,8 @@ function openStopSheet(id = null) {
   const s = id ? (t.stops || []).find(x => x.id === id) : null;
   editingStopId = s ? s.id : null;
   const maxDay = (t.stops || []).reduce((m, x) => Math.max(m, Number(x.day) || 1), 1);
-  $('stopSheetTitle').textContent = s ? 'Sửa điểm dừng / chặng' : 'Thêm chặng / điểm dừng';
-  $('stopSave').textContent = s ? 'Lưu thay đổi' : 'Lưu vào lộ trình';
+  $('stopSheetTitle').textContent = s ? 'Edit stop / leg' : 'Add a leg / stop';
+  $('stopSave').textContent = s ? 'Save changes' : 'Save to route';
   $('stopDelete').hidden = !s;
   $('stopDay').value = s ? s.day : maxDay;
   $('stopTime').value = s ? (s.time || '') : '06:00';
@@ -1728,7 +1730,7 @@ $('stopForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
   const title = $('stopTitle').value.trim().slice(0, 160);
-  if (!title) { toast('Nhập tên chặng hoặc điểm dừng'); $('stopTitle').focus(); return; }
+  if (!title) { toast('Enter a leg or stop name'); $('stopTitle').focus(); return; }
   const data = {
     day: Math.min(60, Math.max(1, parseInt($('stopDay').value, 10) || 1)),
     time: String($('stopTime').value || '').slice(0, 16),
@@ -1746,15 +1748,15 @@ $('stopForm').addEventListener('submit', ev => {
     obj = {id: uid(), done: false, created: Date.now(), ...data};
     t.stops.push(obj);
   }
-  $('stopSheet').close(); render(true); toast(editingStopId ? 'Đã cập nhật lộ trình' : 'Đã thêm vào lộ trình');
+  $('stopSheet').close(); render(true); toast(editingStopId ? 'Route updated' : 'Added to the route');
   if (fb && t.code && obj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', obj.id), cleanStopDoc(obj));
 });
 
 $('stopDelete').addEventListener('click', () => {
-  if (!confirm('Xoá điểm dừng này khỏi lộ trình?')) return;
+  if (!confirm('Remove this stop from the route?')) return;
   const t = trip(), id = editingStopId;
   t.stops = t.stops.filter(x => x.id !== id);
-  $('stopSheet').close(); render(true); toast('Đã xoá điểm dừng');
+  $('stopSheet').close(); render(true); toast('Stop deleted');
   if (fb && t.code && id) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'stops', id));
 });
 
@@ -1763,7 +1765,7 @@ $('memberForm').addEventListener('submit', e => {
   e.preventDefault();
   const t = trip(), name = $('memberName').value.trim().slice(0, 60);
   if (!name) return;
-  if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('Tên này đã có trong đoàn'); return; }
+  if (t.members.some(m => m.name.toLowerCase() === name.toLowerCase())) { toast('That name is already in the crew'); return; }
   const member = {id: uid(), name, created: Date.now(), role: '', bike: '', phone: '', fundPaid: 0};
   t.members.push(member);
   $('memberName').value = ''; render(true); $('memberName').focus();
@@ -1787,7 +1789,7 @@ $('memberEditForm').addEventListener('submit', ev => {
   const t = trip(), m = t.members.find(x => x.id === editingMemberId);
   if (!m) return;
   const newName = $('memEditName').value.trim().slice(0, 60);
-  if (!newName) { toast('Tên không được để trống'); return; }
+  if (!newName) { toast('Name cannot be empty'); return; }
   m.name = newName;
   m.role = document.querySelector('#memRolePills input:checked')?.value || '';
   m.bike = $('memEditBike').value.trim().slice(0, 80);
@@ -1796,7 +1798,7 @@ $('memberEditForm').addEventListener('submit', ev => {
     t.treasurerId = m.id;
     if (fb && t.code) pushTripMeta(t);
   }
-  $('memberSheet').close(); render(true); toast('Đã lưu hồ sơ tay lái');
+  $('memberSheet').close(); render(true); toast('Rider profile saved');
   if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
 });
 
@@ -1809,7 +1811,7 @@ $('memDeleteBtn').addEventListener('click', () => {
 function deleteMember(m) {
   const t = trip();
   const used = t.expenses.some(ex => ex.payer === m || (ex.split || []).includes(m));
-  if (!confirm(used ? `${nameOf(m, t)} đã có trong các khoản chi. Xoá người này sẽ xoá luôn khoản họ trả và chia lại phần còn lại. Tiếp tục?` : `Xoá ${nameOf(m, t)} khỏi đoàn?`)) return;
+  if (!confirm(used ? `${nameOf(m, t)} is in existing expenses. Removing them also deletes the expenses they paid and re-splits the rest. Continue?` : `Remove ${nameOf(m, t)} from the crew?`)) return;
   const removedExpIds = [], updatedExps = [], updatedRooms = [], updatedGears = [];
   t.expenses = t.expenses.filter(ex => {
     if (ex.payer === m) { removedExpIds.push(ex.id); return false; }
@@ -1854,12 +1856,12 @@ function deleteMember(m) {
 let editingRoomId = null;
 function openRoomSheet(id = null) {
   const t = trip();
-  if (!t.members.length) { toast('Thêm đội xe trước để xếp phòng'); go('members'); return; }
+  if (!t.members.length) { toast('Add your crew first to assign rooms'); go('members'); return; }
   const r = id ? (t.rooms || []).find(x => x.id === id) : null;
   editingRoomId = r ? r.id : null;
-  $('roomSheetTitle').textContent = r ? 'Sửa phòng / lều' : 'Thêm phòng / lều mới';
+  $('roomSheetTitle').textContent = r ? 'Edit room / tent' : 'Add a new room / tent';
   $('roomDeleteBtn').hidden = !r;
-  $('roomName').value = r ? r.name : `Phòng ${(t.rooms?.length || 0) + 1}`;
+  $('roomName').value = r ? r.name : `Room ${(t.rooms?.length || 0) + 1}`;
   $('roomNote').value = r ? (r.note || '') : '';
   const inThisRoom = new Set(r ? (r.members || []) : []);
   $('roomMemberPills').innerHTML = t.members.map(m => {
@@ -1873,7 +1875,7 @@ function openRoomSheet(id = null) {
 $('roomForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const t = trip();
-  const name = ($('roomName').value.trim() || 'Phòng').slice(0, 80);
+  const name = ($('roomName').value.trim() || 'Room').slice(0, 80);
   const note = $('roomNote').value.trim().slice(0, 160);
   const chosen = [...document.querySelectorAll('#roomMemberPills input:checked')].map(i => i.value);
   const changedOtherRooms = [];
@@ -1892,7 +1894,7 @@ $('roomForm').addEventListener('submit', ev => {
     roomObj = {id: uid(), name, note, members: chosen, created: Date.now()};
     t.rooms.push(roomObj);
   }
-  $('roomSheet').close(); render(true); toast('Đã lưu sắp xếp phòng');
+  $('roomSheet').close(); render(true); toast('Rooms saved');
   if (fb && t.code && roomObj) {
     const batch = fb.writeBatch(fb.db);
     batch.set(fb.doc(fb.db, 'trips', t.code, 'rooms', roomObj.id), cleanRoomDoc(roomObj));
@@ -1902,22 +1904,22 @@ $('roomForm').addEventListener('submit', ev => {
 });
 
 $('roomDeleteBtn').addEventListener('click', () => {
-  if (!confirm('Xoá phòng này?')) return;
+  if (!confirm('Delete this room?')) return;
   const t = trip(), id = editingRoomId;
   t.rooms = t.rooms.filter(x => x.id !== id);
-  $('roomSheet').close(); render(true); toast('Đã xoá phòng');
+  $('roomSheet').close(); render(true); toast('Room deleted');
   if (fb && t.code && id) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'rooms', id));
 });
 
 function autoPairRooms(size) {
   const t = trip();
-  if (!t.members.length) { toast('Thêm đội xe trước khi chia phòng'); go('members'); return; }
+  if (!t.members.length) { toast('Add your crew before assigning rooms'); go('members'); return; }
   const assigned = new Set();
   t.rooms.forEach(r => (r.members || []).forEach(id => assigned.add(id)));
   let pool = t.members.filter(m => !assigned.has(m.id)).map(m => m.id);
   let wipeExisting = false;
   if (!pool.length) {
-    if (!confirm(`Tất cả đã có phòng. Chia lại từ đầu theo nhóm ${size} người/phòng?`)) return;
+    if (!confirm(`Everyone already has a room. Re-split from scratch in groups of ${size}?`)) return;
     wipeExisting = true;
     pool = t.members.map(m => m.id);
   }
@@ -1928,15 +1930,15 @@ function autoPairRooms(size) {
     const chunk = pool.slice(i, i + size);
     const r = {
       id: uid(),
-      name: `Phòng ${t.rooms.length + 1} (${chunk.length} người)`,
-      note: chunk.length === 2 ? 'Phòng đôi' : chunk.length === 1 ? 'Phòng đơn / ghép thêm' : `Phòng ${chunk.length} người`,
+      name: `Room ${t.rooms.length + 1} (${chunk.length} riders)`,
+      note: chunk.length === 2 ? 'Double room' : chunk.length === 1 ? 'Single room / add more' : `Room for ${chunk.length}`,
       members: chunk,
       created: Date.now() + i
     };
     t.rooms.push(r);
     createdRooms.push(r);
   }
-  render(true); toast(`Đã xếp ${createdRooms.length} phòng`);
+  render(true); toast(`Set up ${createdRooms.length} rooms`);
   if (fb && t.code) {
     const batch = fb.writeBatch(fb.db);
     oldIds.forEach(id => batch.delete(fb.doc(fb.db, 'trips', t.code, 'rooms', id)));
@@ -1949,7 +1951,7 @@ function autoPairRooms(size) {
 let editingId = null;
 function openExpense(id) {
   const t = trip();
-  if (!t.members.length) { toast('Thêm đội xe trước đã'); go('members'); $('memberName').focus(); return; }
+  if (!t.members.length) { toast('Add your crew first'); go('members'); $('memberName').focus(); return; }
   const e = id ? t.expenses.find(x => x.id === id) : null;
   editingId = e ? e.id : null;
   const calc = compute(t);
@@ -1957,18 +1959,18 @@ function openExpense(id) {
   const defaultPayer = (lastPayer === FUND_ID || t.members.some(m => m.id === lastPayer)) ? lastPayer : (calc.fundCollected > 0 ? FUND_ID : t.members[0].id);
   const payer = e ? e.payer : defaultPayer;
   const split = new Set(e ? e.split : t.members.map(m => m.id));
-  $('expSheetTitle').textContent = e ? 'Sửa khoản chi' : 'Ghi khoản thực chi';
-  $('expSave').textContent = e ? 'Lưu thay đổi' : 'Lưu khoản chi';
+  $('expSheetTitle').textContent = e ? 'Edit expense' : 'Log an expense';
+  $('expSave').textContent = e ? 'Save changes' : 'Save expense';
   $('expDelete').hidden = !e;
-  $('expAmount').value = e ? e.amount.toLocaleString('vi-VN') : '';
+  $('expAmount').value = e ? e.amount.toLocaleString('en-US') : '';
   $('expDesc').value = e ? e.desc : '';
   $('expDate').value = e ? (e.date || '') : today();
 
   const curCat = e ? e.cat : 'Xăng dầu';
   const catList = CATS.some(c => c.name === curCat) ? CATS : [...CATS, {name: curCat, svg: catSvg(curCat)}];
-  $('catPills').innerHTML = catList.map(c => pill('radio', 'cat', c.name, `${c.svg}${esc(c.name)}`, curCat === c.name)).join('');
+  $('catPills').innerHTML = catList.map(c => pill('radio', 'cat', c.name, `${c.svg}${esc(catLabel(c.name))}`, curCat === c.name)).join('');
 
-  const fundLabel = `${ICONS.fund}Quỹ đoàn` + (calc.fundCollected > 0 ? ` (còn ${fmt(calc.fundRemaining)})` : '');
+  const fundLabel = `${ICONS.fund}Group fund` + (calc.fundCollected > 0 ? ` (${fmt(calc.fundRemaining)} left)` : '');
   $('payerPills').innerHTML = pill('radio', 'payer', FUND_ID, fundLabel, payer === FUND_ID)
     + t.members.map(m => pill('radio', 'payer', m.id, esc(m.name), m.id === payer)).join('');
   $('splitPills').innerHTML = t.members.map(m => pill('checkbox', 'split', m.id, esc(m.name), split.has(m.id))).join('');
@@ -1978,7 +1980,7 @@ function openExpense(id) {
 }
 function updatePreview() {
   const v = $('expAmount').value, n = parseAmount(v);
-  $('amountPreview').textContent = !v ? 'Gõ tắt được: 150k, 1.5tr' : n > 10000000000 ? 'Số tiền tối đa 10 tỷ' : n ? '= ' + fmt(n) : 'Số tiền chưa đúng';
+  $('amountPreview').textContent = !v ? 'Shortcuts work: 150k, 1.5m' : n > 10000000000 ? 'Maximum amount is 10 billion' : n ? '= ' + fmt(n) : 'Invalid amount';
 }
 $('expAmount').addEventListener('input', updatePreview);
 $('toggleAll').addEventListener('click', () => {
@@ -1992,9 +1994,9 @@ $('expForm').addEventListener('submit', ev => {
   const cat = (document.querySelector('#catPills input:checked')?.value || 'Vé / Khác').slice(0, 40);
   const payer = document.querySelector('#payerPills input:checked')?.value;
   const split = [...document.querySelectorAll('#splitPills input:checked')].map(i => i.value).slice(0, 60);
-  if (!amount || amount > 10000000000) { toast('Nhập số tiền hợp lệ, ví dụ 250000 hoặc 250k'); $('expAmount').focus(); return; }
-  if (!payer) { toast('Chọn nguồn tiền chi trả'); return; }
-  if (!split.length) { toast('Chọn ít nhất 1 người để chia'); return; }
+  if (!amount || amount > 10000000000) { toast('Enter a valid amount, e.g. 250000 or 250k'); $('expAmount').focus(); return; }
+  if (!payer) { toast('Choose who paid'); return; }
+  if (!split.length) { toast('Pick at least 1 person to split with'); return; }
   const desc = ($('expDesc').value.trim() || cat).slice(0, 200);
   const date = String($('expDate').value || '').slice(0, 16);
   let expObj;
@@ -2006,14 +2008,14 @@ $('expForm').addEventListener('submit', ev => {
     t.expenses.push(expObj);
   }
   localStorage.setItem(KEY + ':lastPayer', payer);
-  $('expSheet').close(); render(true); toast(editingId ? 'Đã lưu thay đổi' : 'Đã ghi khoản chi');
+  $('expSheet').close(); render(true); toast(editingId ? 'Changes saved' : 'Expense saved');
   if (fb && t.code && expObj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', expObj.id), cleanExpenseDoc(expObj));
 });
 $('expDelete').addEventListener('click', () => {
-  if (!confirm('Xoá khoản chi này?')) return;
+  if (!confirm('Delete this expense?')) return;
   const t = trip(), delId = editingId;
   t.expenses = t.expenses.filter(x => x.id !== delId);
-  $('expSheet').close(); render(true); toast('Đã xoá khoản chi');
+  $('expSheet').close(); render(true); toast('Expense deleted');
   if (fb && t.code && delId) fb.deleteDoc(fb.doc(fb.db, 'trips', t.code, 'expenses', delId));
 });
 
@@ -2050,8 +2052,8 @@ document.addEventListener('click', async e => {
         t.gears.push(g); added.push(g);
       }
     });
-    if (!added.length) { toast('Bộ mẫu đồ biker đã có đủ trong danh sách'); return; }
-    render(true); toast(`Đã nạp ${added.length} món đồ biker`);
+    if (!added.length) { toast('The biker preset is already in your list'); return; }
+    render(true); toast(`Loaded ${added.length} biker items`);
     if (fb && t.code) {
       const batch = fb.writeBatch(fb.db);
       added.forEach(g => batch.set(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)));
@@ -2063,7 +2065,7 @@ document.addEventListener('click', async e => {
     if (g) { g.done = !g.done; render(true); if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'gears', g.id), cleanGearDoc(g)); }
   }
   else if (el.dataset.cycleGear) {
-    if (!t.members.length) { toast('Thêm thành viên ở tab Đội xe để phân công'); return; }
+    if (!t.members.length) { toast('Add riders in the Crew tab to assign gear'); return; }
     const g = t.gears.find(x => x.id === el.dataset.cycleGear);
     if (!g) return;
     const opts = ['', ...t.members.map(m => m.id)];
@@ -2083,11 +2085,11 @@ document.addEventListener('click', async e => {
   else if (el.dataset.autopair) autoPairRooms(Number(el.dataset.autopair) || 2);
   else if (el.id === 'collectAllFundBtn') {
     const amt = parseAmount($('fundTargetInput')?.value || String(t.fundTarget || ''));
-    if (!amt || amt > 10000000000) { toast('Nhập mức thu / người hợp lệ trước (VD: 500k)'); $('fundTargetInput')?.focus(); return; }
+    if (!amt || amt > 10000000000) { toast('Enter a valid contribution per rider first (e.g. 500k)'); $('fundTargetInput')?.focus(); return; }
     t.fundTarget = amt;
     if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
     t.members.forEach(m => m.fundPaid = amt);
-    render(true); toast(`Đã ghi nhận cả đoàn đóng ${fmt(amt)}/người`);
+    render(true); toast(`Recorded everyone's ${fmt(amt)}/rider contribution`);
     if (fb && t.code) {
       const batch = fb.writeBatch(fb.db);
       batch.set(fb.doc(fb.db, 'trips', t.code), cleanTripDoc(t));
@@ -2099,13 +2101,13 @@ document.addEventListener('click', async e => {
     const m = t.members.find(x => x.id === el.dataset.setFund);
     if (!m) return;
     const def = m.fundPaid ? String(m.fundPaid) : (t.fundTarget ? String(t.fundTarget) : '500k');
-    const raw = prompt(`Số tiền ${m.name} đã đóng vào Quỹ đoàn (nhập 0 nếu chưa đóng, gõ tắt 500k được):`, def);
+    const raw = prompt(`Amount ${m.name} has paid into the Group fund (enter 0 if unpaid, shortcuts like 500k work):`, def);
     if (raw === null) return;
     const val = raw.trim() === '0' ? 0 : parseAmount(raw);
-    if (isNaN(val) || val < 0 || val > 10000000000) { toast('Số tiền chưa hợp lệ'); return; }
+    if (isNaN(val) || val < 0 || val > 10000000000) { toast('Invalid amount'); return; }
     m.fundPaid = val;
     if (!t.treasurerId) t.treasurerId = getTreasurerId(t);
-    render(true); toast(`Đã cập nhật quỹ của ${m.name}`);
+    render(true); toast(`Updated ${m.name}'s fund`);
     if (fb && t.code) {
       pushTripMeta(t);
       fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'members', m.id), cleanMemberDoc(m));
@@ -2119,24 +2121,24 @@ document.addEventListener('click', async e => {
   else if (el.id === 'shareBtn') shareText(resultText());
   else if (el.id === 'shareFullPlanBtn' || el.id === 'sharePlanBtn') shareText(fullPlanText());
   else if (el.id === 'enableCloudBtn') {
-    el.disabled = true; el.textContent = 'Đang tạo sổ chung...';
+    el.disabled = true; el.textContent = 'Creating shared log...';
     const code = genRoomCode();
     const ok = await uploadFullTripToCloud(t, code);
-    if (ok) { renderSyncSheet(); render(true); toast('Đã bật sổ chung mã ' + code); }
-    else { el.disabled = false; el.textContent = 'Tạo mã sổ chung cho cung này'; }
+    if (ok) { renderSyncSheet(); render(true); toast('Shared log enabled, code ' + code); }
+    else { el.disabled = false; el.textContent = 'Create a shared code for this trip'; }
   }
   else if (el.id === 'shareLinkBtn') {
     const url = shareUrl(t.code);
-    const msg = `🏍️ Kế hoạch & Sổ chi tiêu chung cung "${t.name}" (Mã: ${t.code})\nAnh em bấm link xem lộ trình Maps, nhận đồ nghề, xem phòng ngủ & ghi chi tiêu trực tiếp:\n${url}`;
+    const msg = `🏍️ Trip plan & shared expense log "${t.name}" (Code: ${t.code})\nTap the link to see the Maps route, claim gear, check rooms and log expenses live:\n${url}`;
     shareText(msg, url);
   }
   else if (el.id === 'copyCodeBtn') {
-    try { await navigator.clipboard.writeText(t.code); toast('Đã sao chép mã ' + t.code); }
-    catch { prompt('Mã cung:', t.code); }
+    try { await navigator.clipboard.writeText(t.code); toast('Copied code ' + t.code); }
+    catch { prompt('Trip code:', t.code); }
   }
   else if (el.id === 'unlinkCloudBtn') {
-    if (!confirm(`Ngắt kết nối máy này khỏi sổ chung ${t.code}? Bản dữ liệu hiện tại vẫn giữ riêng trên máy này.`)) return;
-    stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Đã chuyển về chế độ lưu riêng trên máy');
+    if (!confirm(`Disconnect this device from shared log ${t.code}? The current data stays on this device as a private copy.`)) return;
+    stopSync(); t.code = null; save(); renderSyncSheet(); render(); toast('Switched to private storage on this device');
   }
 });
 
@@ -2161,10 +2163,10 @@ document.addEventListener('submit', e => {
     const title = ($('budTitle').value.trim() || $('budCat').value).slice(0, 160);
     const amount = parseAmount($('budAmount').value);
     const cat = $('budCat').value || 'Vé / Khác';
-    if (!amount || amount > 10000000000) { toast('Nhập số tiền dự trù hợp lệ, ví dụ 1.2tr'); $('budAmount').focus(); return; }
+    if (!amount || amount > 10000000000) { toast('Enter a valid budget amount, e.g. 1.2m'); $('budAmount').focus(); return; }
     const b = {id: uid(), title, cat, amount, note: '', created: Date.now()};
     t.budgets.push(b);
-    render(true); toast('Đã thêm khoản dự trù');
+    render(true); toast('Budget item added');
     if (fb && t.code) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'budgets', b.id), cleanBudgetDoc(b));
   }
 });
@@ -2206,28 +2208,28 @@ document.querySelectorAll('dialog.sheet').forEach(d => d.addEventListener('click
 /* ---------- Share Text Builders ---------- */
 function resultText() {
   const t = trip(), calc = compute(t), {bal, total, fundCollected, fundSpent, fundRemaining, treasId} = calc, n = t.members.length;
-  let s = `🏍️ CHỐT CUNG: ${t.name}\nTổng thực chi: ${fmt(total)} | ${n} tay lái | Bình quân: ${fmt(n ? total / n : 0)}/người\n`;
+  let s = `🏍️ TRIP SETTLEMENT: ${t.name}\nTotal spent: ${fmt(total)} | ${n} riders | Average: ${fmt(n ? total / n : 0)}/rider\n`;
   if (fundCollected > 0 || fundSpent > 0) {
-    s += `Quỹ đoàn (${nameOf(treasId, t)} giữ): thu ${fmt(fundCollected)}, chi từ quỹ ${fmt(fundSpent)}, còn ${fmt(fundRemaining)}\n`;
+    s += `Group fund (held by ${nameOf(treasId, t)}): collected ${fmt(fundCollected)}, spent ${fmt(fundSpent)}, balance ${fmt(fundRemaining)}\n`;
   }
   s += '\n';
-  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (${nameOf(e.payer, t)} chi)\n`);
+  t.expenses.forEach(e => s += `• ${e.desc}: ${fmt(e.amount)} (paid by ${nameOf(e.payer, t)})\n`);
   const tr = settle(bal);
-  s += `\n⚡ Chuyển khoản chốt sổ cuối cùng:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from, t)} chuyển ${nameOf(x.to, t)}: ${fmt(x.amount)}`).join('\n') : 'Anh em đã cân bằng, không ai nợ ai.');
-  if (t.code) s += `\n\n🔗 Sổ chung (${t.code}): ${shareUrl(t.code)}`;
+  s += `\n⚡ Final transfers:\n` + (tr.length ? tr.map(x => `- ${nameOf(x.from, t)} pays ${nameOf(x.to, t)}: ${fmt(x.amount)}`).join('\n') : 'Everyone is square, nobody owes anyone.');
+  if (t.code) s += `\n\n🔗 Shared log (${t.code}): ${shareUrl(t.code)}`;
   return s;
 }
 
 function fullPlanText() {
   const t = trip(), calc = compute(t), n = t.members.length;
   const totalKm = (t.stops || []).reduce((sum, x) => sum + (Number(x.km) || 0), 0);
-  let s = `🏍️ KẾ HOẠCH CHẠY CUNG: ${t.name.toUpperCase()}\n`;
-  if (t.startDate) s += `Khởi hành: ${t.startDate}`;
-  if (totalKm) s += `${t.startDate ? ' | ' : ''}Tổng lộ trình: ~${totalKm} km`;
-  s += `\nĐội hình (${n} xe): ` + (n ? t.members.map(m => m.name + (m.role ? ` [${m.role}]` : '')).join(', ') : 'Chưa cập nhật') + '\n';
+  let s = `🏍️ TRIP PLAN: ${t.name.toUpperCase()}\n`;
+  if (t.startDate) s += `Departure: ${t.startDate}`;
+  if (totalKm) s += `${t.startDate ? ' | ' : ''}Total route: ~${totalKm} km`;
+  s += `\nCrew (${n} bikes): ` + (n ? t.members.map(m => m.name + (m.role ? ` [${m.role}]` : '')).join(', ') : 'Not set yet') + '\n';
 
   if (t.stops?.length) {
-    s += `\n📍 LỘ TRÌNH CHI TIẾT:\n`;
+    s += `\n📍 ITINERARY:\n`;
     const stops = [...t.stops].sort((a, b) => (a.day - b.day) || String(a.time || '99:99').localeCompare(String(b.time || '99:99')));
     let curDay = 0;
     stops.forEach(st => {
@@ -2236,28 +2238,28 @@ function fullPlanText() {
     });
   }
   if (t.rooms?.length) {
-    s += `\n🛏️ XẾP PHÒNG / LỀU:\n`;
+    s += `\n🛏️ ROOMS / TENTS:\n`;
     t.rooms.forEach(r => {
       const names = (r.members || []).map(id => nameOf(id, t)).join(', ');
-      s += `• ${r.name}${r.note ? ` (${r.note})` : ''}: ${names || 'Trống'}\n`;
+      s += `• ${r.name}${r.note ? ` (${r.note})` : ''}: ${names || 'Empty'}\n`;
     });
   }
   const teamGears = (t.gears || []).filter(g => (g.group || 'team') === 'team');
   if (teamGears.length) {
-    s += `\n🧰 ĐỒ ĐOÀN PHÂN CÔNG:\n`;
-    teamGears.forEach(g => s += `• ${g.done ? '☑' : '☐'} ${g.title}${g.assignee ? ` → ${nameOf(g.assignee, t)} mang` : ''}\n`);
+    s += `\n🧰 GROUP GEAR ASSIGNMENTS:\n`;
+    teamGears.forEach(g => s += `• ${g.done ? '☑' : '☐'} ${g.title}${g.assignee ? ` → ${nameOf(g.assignee, t)} brings it` : ''}\n`);
   }
   if (calc.budgetTotal > 0) {
-    s += `\n💰 DỰ TRÙ KINH PHÍ: ${fmt(calc.budgetTotal)} (~${n ? fmt(calc.budgetTotal / n) : '0đ'}/người)${t.fundTarget ? ` | Đóng quỹ đầu chuyến: ${fmt(t.fundTarget)}/người` : ''}\n`;
+    s += `\n💰 BUDGET: ${fmt(calc.budgetTotal)} (~${n ? fmt(calc.budgetTotal / n) : '0₫'}/rider)${t.fundTarget ? ` | Fund contribution: ${fmt(t.fundTarget)}/rider` : ''}\n`;
   }
-  if (t.code) s += `\n🔗 Mở Sổ chung trực tuyến (${t.code}): ${shareUrl(t.code)}`;
+  if (t.code) s += `\n🔗 Open the live shared log (${t.code}): ${shareUrl(t.code)}`;
   return s;
 }
 
 async function shareText(text, copyFallback = text) {
   if (navigator.share) { try { await navigator.share({text}); return; } catch (err) { if (err.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(copyFallback); toast('Đã sao chép, dán vào nhóm Zalo/Messenger là xong'); }
-  catch { prompt('Sao chép nội dung này:', copyFallback); }
+  try { await navigator.clipboard.writeText(copyFallback); toast('Copied, paste it into your group chat'); }
+  catch { prompt('Copy this text:', copyFallback); }
 }
 
 /* ---------- Trips Management ---------- */
@@ -2268,49 +2270,49 @@ function openTrips() {
     const km = (x.stops || []).reduce((s, st) => s + (Number(st.km) || 0), 0);
     return `<button class="trip-opt" data-trip="${esc(x.id)}" aria-current="${x.id === t.id}">
       <span><strong>${esc(x.name)}</strong>${x.code ? `<span class="tag-cloud">${esc(x.code)}</span>` : ''}<br>
-      <span class="muted">${x.members.length} tay lái${km ? `, ${km}km` : ''}, ${x.expenses.length} khoản chi</span></span>
+      <span class="muted">${x.members.length} riders${km ? `, ${km}km` : ''}, ${x.expenses.length} expenses</span></span>
       <span class="display" style="font-weight:700;color:var(--tach)">${fmt(total || budgetTotal)}</span></button>`;
   }).join('');
   $('renameTrip').value = t.name;
-  $('deleteTripBtn').textContent = t.code ? `Rời sổ chung ${t.code} trên máy này` : 'Xoá cung này';
+  $('deleteTripBtn').textContent = t.code ? `Leave shared log ${t.code} on this device` : 'Delete this trip';
   $('tripSheet').showModal();
 }
 $('tripBtn').addEventListener('click', openTrips);
 
 $('renameTrip').addEventListener('input', e => {
   const t = trip();
-  t.name = (e.target.value || 'Cung đường').slice(0, 120);
+  t.name = (e.target.value || 'Trip').slice(0, 120);
   render(true);
   scheduleMetaPush(t);
 });
 
 $('newTripForm').addEventListener('submit', e => {
   e.preventDefault();
-  const name = ($('newTripName').value.trim() || 'Cung đường mới').slice(0, 120);
+  const name = ($('newTripName').value.trim() || 'New trip').slice(0, 120);
   const t = newTrip(name);
   const cur = trip();
-  if (cur.members.length && confirm(`Giữ nguyên đội xe ${cur.members.length} người (kèm thông tin xe & SĐT) từ "${cur.name}" sang cung mới?`)) {
+  if (cur.members.length && confirm(`Keep the same ${cur.members.length} riders (with bike & phone info) from "${cur.name}" in the new trip?`)) {
     t.members = cur.members.map((m, i) => ({
       id: uid(), name: m.name, role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: 0, created: Date.now() + i
     }));
   }
   state.trips.push(t); state.currentId = t.id;
   $('newTripName').value = ''; $('tripSheet').close(); render();
-  go('route'); toast(`Đã mở cung "${name}"`);
+  go('route'); toast(`Opened trip "${name}"`);
 });
 
 $('deleteTripBtn').addEventListener('click', () => {
   const t = trip();
   const msg = t.code
-    ? `Gỡ sổ chung "${t.name}" (${t.code}) khỏi máy này? Dữ liệu trên đám mây vẫn giữ cho cả đoàn, khi cần nhập lại mã ${t.code} là vào lại được.`
-    : `Xoá cung "${t.name}" cùng toàn bộ lịch trình và khoản chi trên máy này?`;
+    ? `Remove shared log "${t.name}" (${t.code}) from this device? The cloud data stays for the whole crew, and you can rejoin any time with code ${t.code}.`
+    : `Delete trip "${t.name}" with its whole route and expenses on this device?`;
   if (!confirm(msg)) return;
   if (t.code) stopSync();
   state.trips = state.trips.filter(x => x.id !== t.id);
-  if (!state.trips.length) state.trips.push(newTrip('Cung đường mới'));
+  if (!state.trips.length) state.trips.push(newTrip('New trip'));
   state.currentId = state.trips[0].id;
   $('tripSheet').close(); render(); go('route');
-  toast(t.code ? 'Đã rời sổ chung trên máy này' : 'Đã xoá cung đường');
+  toast(t.code ? 'Left the shared log on this device' : 'Trip deleted');
 });
 
 $('exportBtn').addEventListener('click', async () => {
@@ -2322,7 +2324,7 @@ $('exportBtn').addEventListener('click', async () => {
     try { await navigator.share({files: [file], title: t.name}); return; } catch (err) { if (err.name === 'AbortError') return; }
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fname; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Đã lưu file ' + fname);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Saved file ' + fname);
 });
 $('importBtn').addEventListener('click', () => $('importFile').click());
 $('importFile').addEventListener('change', async e => {
@@ -2334,8 +2336,8 @@ $('importFile').addEventListener('change', async e => {
     if (!Array.isArray(src.members) || !Array.isArray(src.expenses)) throw 0;
     const t = normalizeTrip({...src, id: uid(), code: null});
     state.trips.push(t); state.currentId = t.id;
-    $('tripSheet').close(); render(); go('route'); toast(`Đã nhập "${t.name}"`);
-  } catch { toast('File không đúng định dạng của app này'); }
+    $('tripSheet').close(); render(); go('route'); toast(`Imported "${t.name}"`);
+  } catch { toast("That file is not in this app's format"); }
 });
 
 /* ---------- Install (PWA) ---------- */
