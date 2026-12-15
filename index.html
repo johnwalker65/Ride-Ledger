@@ -538,6 +538,23 @@
   .crew-alert .ca-item span{color:#D9E2DC;font-size:12px}
   .crew-alert .ca-btns{display:flex;gap:8px;margin-top:10px}
   .crew-alert .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+  .lineup-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+  .lineup-row:last-child{border-bottom:none}
+  .pos-badge{flex:0 0 36px;height:36px;border-radius:50%;background:#EADFC6;color:var(--ink);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px}
+  .pos-badge.lead{background:var(--brand);color:#fff}
+  .pos-badge.sweep{background:var(--forest);color:#fff}
+  .lineup-main{flex:1;min-width:0}
+  .lineup-list{margin-top:6px}
+  .lineup-list .lineup-row{padding-left:0;padding-right:0}
+  .lineup-list .lineup-row.pillion-row{padding:6px 0 12px 46px;border-top:none}
+  .lineup-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+  .lineup-actions .lineup-role{margin-top:0;width:auto;flex:1 1 130px;max-width:190px}
+  .lineup-main .who-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+  .lineup-sub{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-word}
+  .lineup-role{margin-top:7px;padding:6px 10px;font-size:13px;min-height:0;width:100%;max-width:220px}
+  .mv{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+  .mv-btn{width:38px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;padding:0}
+  .mv-btn:disabled{opacity:.35}
   .day-start{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 2px 8px;font-size:13px;color:var(--muted)}
   .day-start b{font-family:"Barlow Condensed",sans-serif;font-size:16px;color:var(--accent);background:#FFF1E2;border-radius:999px;padding:0 9px}
   .day-start em{font-style:normal}
@@ -605,7 +622,7 @@
           </div>
           <select class="input" id="memberSeat" aria-label="Seat" style="margin-top:8px"></select>
         </form>
-        <div class="hint" style="margin-top:8px">Tap a person below to set role, bike/plate, phone and seat. Pillion passengers count as crew members too.</div>
+        <div class="hint" style="margin-top:8px">Tap a name to edit bike/plate, phone and seat. Use the arrows to set the riding order and the menu to assign roles. Pillion passengers count as crew members too.</div>
       </div>
       <div class="card" id="memberList"></div>
     </section>
@@ -672,6 +689,29 @@
       <div class="stack">
         <button class="btn block" type="submit" id="expSave">Save expense</button>
         <button class="btn danger block" type="button" id="expDelete" hidden>Delete this expense</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Who are you sheet -->
+<dialog class="sheet" id="meSheet" aria-labelledby="meSheetTitle">
+  <form id="meForm" method="dialog">
+    <div class="sheet-head">
+      <h2 id="meSheetTitle">Who are you?</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="hint" style="margin-top:0">Pick your name so the owner can find you when giving edit rights.</p>
+      <div class="pills" id="mePills"></div>
+      <div class="field" style="margin-top:12px">
+        <label for="meOther">Another name</label>
+        <input class="input" id="meOther" maxlength="60" autocomplete="off">
+      </div>
+      <div class="stack">
+        <button class="btn block" type="submit">Save my name</button>
+        <button class="btn ghost block" type="button" id="meLater">Later</button>
       </div>
     </div>
   </form>
@@ -885,6 +925,37 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Who are you?": "Bạn là ai trong đoàn?",
+"Pick your name so the owner can find you when giving edit rights.": "Chọn tên của bạn để chủ hành trình tìm thấy bạn khi cấp quyền sửa.",
+"Another name": "Tên khác",
+"Save my name": "Lưu tên của tôi",
+"Later": "Để sau",
+"Name saved": "Đã lưu tên",
+"Choose my name": "Chọn tên của tôi",
+"You are registered as {0}.": "Bạn đã đăng ký với tên {0}.",
+"View only. The owner decides who can edit the route.": "Chỉ xem. Chủ hành trình quyết định ai được sửa lộ trình.",
+"You are the owner. Only you and the people you allow can edit the route, My Maps and departure times.": "Bạn là chủ hành trình. Chỉ bạn và người bạn cho phép mới sửa được lộ trình, My Maps và giờ xuất phát.",
+"People appear here after they open the trip and choose their name.": "Mọi người sẽ hiện ở đây sau khi mở hành trình và chọn tên của mình.",
+"Editor": "Được sửa",
+"Allow editing": "Cấp quyền sửa",
+"Remove editing": "Gỡ quyền sửa",
+"Editing allowed for {0}": "Đã cấp quyền sửa cho {0}",
+"Editing removed for {0}": "Đã gỡ quyền sửa của {0}",
+"Tap a name to edit bike/plate, phone and seat. Use the arrows to set the riding order and the menu to assign roles. Pillion passengers count as crew members too.": "Bấm vào tên để sửa xe/biển số, số điện thoại và chỗ ngồi. Dùng mũi tên để xếp thứ tự chạy, dùng ô chọn để phân vai. Người ngồi sau cũng tính là thành viên của đoàn.",
+"Lineup": "Đội hình",
+"Convoy lineup": "Đội hình chạy",
+"Share lineup": "Chia sẻ đội hình",
+"Riding order from the front. Position 1 leads and the last bike sweeps. Tap a name to edit the profile.": "Thứ tự chạy từ đầu đoàn. Vị trí 1 dẫn đoàn, xe cuối chốt đoàn. Bấm tên để sửa hồ sơ.",
+"Add the crew first, then set who rides where.": "Thêm thành viên trước, rồi xếp ai chạy vị trí nào.",
+"Only the owner or approved editors can change the lineup.": "Chỉ chủ hành trình hoặc người được cấp quyền mới đổi được đội hình.",
+"Position {0}": "Vị trí {0}",
+"Front": "Đầu đoàn",
+"Rear": "Chốt đoàn",
+"Move forward": "Dời lên trước",
+"Move back": "Dời ra sau",
+"Own bike ({0})": "Tự lái xe ({0})",
+"Pillion of {0} ({1})": "Ngồi sau {0} ({1})",
+"🏍️ CONVOY LINEUP: {0}": "🏍️ ĐỘI HÌNH CHẠY: {0}",
 "Route editing": "Quyền chỉnh lộ trình",
 "This trip has no owner yet, so anyone with the code can edit the route. If you created it, claim it to lock the route.": "Hành trình này chưa có chủ nên ai có mã cũng sửa được lộ trình. Nếu bạn là người tạo, hãy nhận quyền chủ để khoá lại.",
 "I created this trip, claim ownership": "Tôi là người tạo, nhận quyền chủ",
@@ -1397,7 +1468,7 @@ const normalizeTrip = raw => ({
   members: Array.isArray(raw.members) ? raw.members.map((m, i) => ({
     id: m.id || uid(), name: m.name || 'Rider', created: Number(m.created) || (Date.now() + i),
     role: m.role || '', bike: m.bike || '', phone: m.phone || '', fundPaid: Number(m.fundPaid) || 0,
-    pillionOf: m.pillionOf || ''
+    pillionOf: m.pillionOf || '', pos: Number(m.pos) || 0
   })) : [],
   expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
   stops: Array.isArray(raw.stops) ? raw.stops : [],
@@ -1439,9 +1510,12 @@ const nameOf = (id, t = trip()) => id === FUND_ID ? L('Group fund') : (t.members
 const riderOf = (m, t = trip()) => m.pillionOf ? t.members.find(x => x.id === m.pillionOf && x.id !== m.id && !x.pillionOf) : undefined;
 const pillionsOf = (rid, t = trip()) => t.members.filter(x => x.pillionOf === rid && riderOf(x, t));
 const bikeCount = (t = trip()) => t.members.filter(m => !riderOf(m, t)).length;
+/* Riding order: bikes sorted by their lineup position (unplaced ones last, in join order). */
+const bikeSort = (a, b) => ((a.pos || 1e9) - (b.pos || 1e9)) || ((a.created || 0) - (b.created || 0));
+const lineupBikes = (t = trip()) => t.members.filter(m => !riderOf(m, t)).sort(bikeSort);
 const crewOrder = (t = trip()) => {
   const out = [];
-  t.members.filter(m => !riderOf(m, t)).forEach(m => { out.push(m); pillionsOf(m.id, t).forEach(p => out.push(p)); });
+  lineupBikes(t).forEach(m => { out.push(m); pillionsOf(m.id, t).forEach(p => out.push(p)); });
   return out;
 };
 
@@ -1555,7 +1629,8 @@ function cleanMemberDoc(m) {
     bike: String(m.bike || '').trim().slice(0, 80),
     phone: String(m.phone || '').trim().slice(0, 24),
     fundPaid: Math.max(0, Math.min(10000000000, Math.round(Number(m.fundPaid) || 0))),
-    ...(m.pillionOf ? {pillionOf: String(m.pillionOf).slice(0, 40)} : {})
+    ...(m.pillionOf ? {pillionOf: String(m.pillionOf).slice(0, 40)} : {}),
+    ...(Number(m.pos) > 0 ? {pos: Math.min(999, Math.round(Number(m.pos)))} : {})
   };
 }
 function cleanExpenseDoc(e) {
@@ -1663,7 +1738,7 @@ function attachSync(code) {
   watchCol('rooms', 'rooms', (a, b) => (a.created || 0) - (b.created || 0));
   watchCol('budgets', 'budgets', (a, b) => (a.created || 0) - (b.created || 0));
   watchCol('days', 'days', (a, b) => (a.day || 0) - (b.day || 0), checkDayAlerts);
-  watchCol('access', 'access', (a, b) => (a.created || 0) - (b.created || 0), refreshSyncSheet);
+  watchCol('access', 'access', (a, b) => (a.created || 0) - (b.created || 0), onAccessSnap);
 }
 
 /* ---------- Unplanned stops: crew alerts ---------- */
@@ -1997,7 +2072,7 @@ function renderRouteView(t, totalKm, doneStops) {
         <button class="btn sm" id="adhocStopBtn">🚧 ${L('Unplanned stop')}</button>
         ${t.code && 'Notification' in window && Notification.permission === 'default' ? `<button class="btn sm ghost" id="alertPermBtn">🔔 ${L('Turn on crew alerts')}</button>` : ''}
       </div>
-      ${t.code && !canEditRoute(t) ? `<div class="viewer-note">🔒 <span>${L('View only. The owner can let you edit the route.')}</span> <button class="btn sm ghost" id="openSyncBtn">${L('Ask for edit access')}</button></div>` : ''}
+      ${t.code && !canEditRoute(t) ? `<div class="viewer-note">🔒 <span>${L('View only. The owner decides who can edit the route.')}</span></div>` : ''}
     </div>`;
 
   if (!stops.length) {
@@ -2139,11 +2214,11 @@ function renderPrepView(t) {
 function seatOptions(t, forId = null) {
   const me = forId ? t.members.find(x => x.id === forId) : null;
   const iHavePillion = me ? pillionsOf(me.id, t).length > 0 : false;
-  const list = [{value: '', label: L('Own bike (rider)'), ok: true}];
+  const list = [{value: '', label: me && me.bike ? L('Own bike ({0})', me.bike) : L('Own bike (rider)'), ok: true}];
   if (!iHavePillion) {
     crewOrder(t).filter(r => !riderOf(r, t) && r.id !== forId).forEach(r => {
       const taken = pillionsOf(r.id, t).some(p => p.id !== forId);
-      list.push({value: r.id, label: L('Pillion of {0}', r.name), ok: !taken});
+      list.push({value: r.id, label: r.bike ? L('Pillion of {0} ({1})', r.name, r.bike) : L('Pillion of {0}', r.name), ok: !taken});
     });
   }
   return {list, iHavePillion};
@@ -2159,32 +2234,100 @@ function renderSeatSelect(t) {
 function renderMembersView(t) {
   const n = t.members.length;
   renderSeatSelect(t);
-  $('memberList').innerHTML = n ? `<h2>${esc(L('Riding crew ({0} riders, {1} bikes)', n, bikeCount(t)))}</h2>` + crewOrder(t).map(m => {
-    const rObj = ROLES.find(r => r.id === m.role);
-    const cleanTel = String(m.phone || '').replace(/[^\d+]/g, '');
-    const roomObj = (t.rooms || []).find(r => (r.members || []).includes(m.id));
-    const rider = riderOf(m, t);
-    const subParts = [rider ? L('Pillion of {0}', rider.name) : m.bike, roomObj ? roomObj.name : '', m.phone].filter(Boolean);
-    const canAddPillion = !rider && !pillionsOf(m.id, t).length;
-    return `<div class="member ${rider ? 'pillion' : ''}">
-      <div class="who" data-edit-member="${esc(m.id)}">
-        <span class="avatar" aria-hidden="true">${esc(m.name.trim()[0]?.toUpperCase() || '?')}</span>
-        <div class="who-info">
-          <div class="who-name">
-            <span>${esc(m.name)}</span>
-            ${rider ? `<span class="role-tag seat">${esc(L('Pillion'))}</span>` : ''}
-            ${m.role ? `<span class="role-tag ${rObj?.cls || ''}">${esc(rObj ? roleName(rObj) : m.role)}</span>` : ''}
-          </div>
-          <div class="who-sub">${subParts.length ? subParts.map(esc).join(', ') : esc(L('Tap to add role, bike & phone'))}</div>
-        </div>
+  if (!n) { $('memberList').innerHTML = `<div class="muted">${L('Nobody in the crew yet. Add names in the box above.')}</div>`; return; }
+  const bikes = lineupBikes(t);
+  const edit = canEditRoute(t);
+  const tel = m => String(m.phone || '').replace(/[^\d+]/g, '');
+  const callBtn = m => tel(m) ? `<a class="call-btn" href="tel:${esc(tel(m))}" aria-label="${esc(L('Call {0}', m.name))}">${ICONS.phone}${L('Call')}</a>` : '';
+  const roleOf = m => ROLES.find(r => r.id === m.role);
+  const roleSel = m => edit
+    ? `<select class="input lineup-role" data-lineup-role="${esc(m.id)}" aria-label="${esc(L('Role in the crew'))}">${ROLES.map(r => `<option value="${esc(r.id)}" ${(m.role || '') === r.id ? 'selected' : ''}>${esc(roleName(r))}</option>`).join('')}</select>`
+    : (m.role ? `<span class="role-tag ${roleOf(m)?.cls || ''}">${esc(roleOf(m) ? roleName(roleOf(m)) : m.role)}</span>` : '');
+  const subOf = m => {
+    const room = (t.rooms || []).find(r => (r.members || []).includes(m.id));
+    const parts = [m.bike, room ? room.name : '', m.phone].filter(Boolean);
+    return parts.length ? esc(parts.join(', ')) : esc(L('Tap to add role, bike & phone'));
+  };
+  const rows = bikes.map((m, i) => {
+    const pill = pillionsOf(m.id, t)[0];
+    const badge = i === 0 ? 'lead' : (i === bikes.length - 1 && bikes.length > 1 ? 'sweep' : '');
+    let h = `<div class="lineup-row">
+      <div class="pos-badge ${badge}" aria-label="${esc(L('Position {0}', i + 1))}">${i + 1}</div>
+      <div class="lineup-main">
+        <div class="who-name" data-edit-member="${esc(m.id)}" style="cursor:pointer"><span>${esc(m.name)}</span>${i === 0 ? `<span class="role-tag lead">${esc(L('Front'))}</span>` : ''}${badge === 'sweep' ? `<span class="role-tag sweep">${esc(L('Rear'))}</span>` : ''}</div>
+        <div class="lineup-sub" data-edit-member="${esc(m.id)}" style="cursor:pointer">${subOf(m)}</div>
+        <div class="lineup-actions">${roleSel(m)}${callBtn(m)}${pill ? '' : `<button class="pillion-btn" data-add-pillion="${esc(m.id)}">${esc(L('+ Pillion'))}</button>`}</div>
       </div>
-      <div class="m-actions">
-        ${canAddPillion ? `<button class="pillion-btn" data-add-pillion="${esc(m.id)}">${esc(L('+ Pillion'))}</button>` : ''}
-        ${cleanTel ? `<a class="call-btn" href="tel:${esc(cleanTel)}" aria-label="${esc(L('Call {0}', m.name))}">${ICONS.phone}${L('Call')}</a>` : ''}
+      ${edit ? `<div class="mv"><button class="mv-btn" data-lineup-up="${esc(m.id)}" ${i === 0 ? 'disabled' : ''} aria-label="${esc(L('Move forward'))}">▲</button><button class="mv-btn" data-lineup-down="${esc(m.id)}" ${i === bikes.length - 1 ? 'disabled' : ''} aria-label="${esc(L('Move back'))}">▼</button></div>` : ''}
+    </div>`;
+    if (pill) h += `<div class="lineup-row pillion-row">
+      <div class="lineup-main">
+        <div class="who-name" data-edit-member="${esc(pill.id)}" style="cursor:pointer"><span>↳ ${esc(pill.name)}</span><span class="role-tag seat">${esc(L('Pillion'))}</span></div>
+        <div class="lineup-sub" data-edit-member="${esc(pill.id)}" style="cursor:pointer">${subOf(pill)}</div>
+        <div class="lineup-actions">${roleSel(pill)}${callBtn(pill)}</div>
       </div>
     </div>`;
-  }).join('') : `<div class="muted">${L('Nobody in the crew yet. Add names in the box above.')}</div>`;
+    return h;
+  }).join('');
+  $('memberList').innerHTML = `<div class="card-head"><h2>${esc(L('Riding crew ({0} riders, {1} bikes)', n, bikeCount(t)))}</h2><button class="btn sm ghost" id="shareLineupBtn">${L('Share lineup')}</button></div>
+    <div class="hint">${L('Riding order from the front. Position 1 leads and the last bike sweeps. Tap a name to edit the profile.')}</div>
+    ${edit ? '' : `<div class="viewer-note">🔒 <span>${L('Only the owner or approved editors can change the lineup.')}</span></div>`}
+    <div class="lineup-list">${rows}</div>`;
 }
+
+function saveMembers(t, list) {
+  if (!(fb && t.code) || !list.length) return;
+  const batch = fb.writeBatch(fb.db);
+  list.forEach(x => batch.set(fb.doc(fb.db, 'trips', t.code, 'members', x.id), cleanMemberDoc(x)));
+  batch.commit();
+}
+function moveLineup(id, dir) {
+  const t = trip();
+  if (!canEditRoute(t)) { toast(NO_EDIT_MSG); return; }
+  const list = lineupBikes(t);
+  const i = list.findIndex(m => m.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  const changed = [];
+  list.forEach((m, k) => { if (m.pos !== k + 1) { m.pos = k + 1; changed.push(m); } });
+  render(true);
+  saveMembers(t, changed);
+}
+function setLineupRole(id, role) {
+  const t = trip(), m = t.members.find(x => x.id === id);
+  if (!m) return;
+  if (!canEditRoute(t)) { toast(NO_EDIT_MSG); render(true); return; }
+  const changed = new Set([m]);
+  m.role = role;
+  const unique = role === 'Lead dẫn đoàn' || role === 'Chốt đoàn';
+  if (unique) {
+    t.members.forEach(x => { if (x !== m && x.role === role) { x.role = ''; changed.add(x); } });
+    if (!riderOf(m, t)) {
+      const list = lineupBikes(t).filter(x => x !== m);
+      if (role === 'Lead dẫn đoàn') list.unshift(m); else list.push(m);
+      list.forEach((x, k) => { if (x.pos !== k + 1) { x.pos = k + 1; changed.add(x); } });
+    }
+  }
+  let metaChanged = false;
+  if (role === 'Thủ quỹ' && !t.treasurerId) { t.treasurerId = m.id; metaChanged = true; }
+  render(true);
+  saveMembers(t, [...changed]);
+  if (metaChanged && fb && t.code) pushTripMeta(t);
+}
+function lineupText(t) {
+  let s = L('🏍️ CONVOY LINEUP: {0}', t.name.toUpperCase()) + '\n';
+  lineupBikes(t).forEach((m, i) => {
+    const rObj = ROLES.find(r => r.id === m.role);
+    const pill = pillionsOf(m.id, t)[0];
+    s += `${i + 1}. ${m.name}${m.bike ? ' (' + m.bike + ')' : ''}${pill ? ' + ' + pill.name + ' (' + L('Pillion') + ')' : ''}${m.role ? ' [' + (rObj ? roleName(rObj) : m.role) + ']' : ''}\n`;
+  });
+  if (t.code) s += '\n🔗 ' + shareUrl(t.code);
+  return s.trim();
+}
+document.addEventListener('change', e => {
+  const sel = e.target.closest?.('[data-lineup-role]');
+  if (sel) setLineupRole(sel.dataset.lineupRole, sel.value);
+});
 
 /* 4. Render Chi Tiêu (Thực chi | Group fund | Dự trù) */
 function renderExpensesView(t, calc) {
@@ -2389,28 +2532,29 @@ function toast(msg) { msg = L(msg); const t = $('toast'); t.textContent = msg; t
 
 /* ---------- Live Sync Sheet UI ---------- */
 function refreshSyncSheet() {
-  if ($('syncSheet').open && document.activeElement?.id !== 'accessName') renderSyncSheet();
+  if ($('syncSheet').open) renderSyncSheet();
 }
 function accessSectionHtml(t) {
-  const me = myUid(), list = t.access || [];
+  const me = myUid(), list = [...(t.access || [])].sort((x, y) => (x.created || 0) - (y.created || 0));
   let h = `<hr class="divider"><h3 class="sub-h">${L('Route editing')}</h3>`;
   if (!me) return h + `<p class="hint">${L('Sign-in for permissions is not ready yet. Check your connection and reopen the app.')}</p>`;
   if (!t.ownerUid) {
     return h + `<p class="hint">${L('This trip has no owner yet, so anyone with the code can edit the route. If you created it, claim it to lock the route.')}</p><button class="btn block" id="claimOwnerBtn">${L('I created this trip, claim ownership')}</button>`;
   }
-  const row = (a, btns) => `<div class="access-row"><span>${esc(a.name)}</span><span class="row" style="gap:6px;flex:0 0 auto">${btns}</span></div>`;
   if (isOwnerOf(t)) {
-    const pending = list.filter(a => a.status === 'pending'), editors = list.filter(a => a.status === 'editor');
-    h += `<p class="hint">${L('You are the owner. Only you and the people you approve can edit the route, My Maps and departure times.')}</p>`;
-    if (pending.length) h += `<div class="label-sm">${L('Requests')}</div>` + pending.map(a => row(a, `<button class="btn sm" data-access-ok="${esc(a.id)}">${L('Approve')}</button><button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Decline')}</button>`)).join('');
-    h += `<div class="label-sm">${L('Editors')}</div>` + (editors.length ? editors.map(a => row(a, `<button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Remove')}</button>`)).join('') : `<p class="hint">${L('No editors yet.')}</p>`);
+    h += `<p class="hint">${L('You are the owner. Only you and the people you allow can edit the route, My Maps and departure times.')}</p>`;
+    h += list.length
+      ? list.map(a => `<div class="access-row"><span>${esc(a.name)}${a.status === 'editor' ? ` <span class="role-tag fund">${esc(L('Editor'))}</span>` : ''}</span><span class="row" style="gap:6px;flex:0 0 auto">${a.status === 'editor'
+          ? `<button class="btn sm ghost" data-access-del="${esc(a.id)}">${L('Remove editing')}</button>`
+          : `<button class="btn sm" data-access-ok="${esc(a.id)}">${L('Allow editing')}</button>`}</span></div>`).join('')
+      : `<p class="hint">${L('People appear here after they open the trip and choose their name.')}</p>`;
     return h;
   }
   const mine = myAccess(t);
-  if (mine?.status === 'editor') return h + `<p class="hint">✅ ${L('You can edit the route, My Maps and departure times.')}</p><button class="btn ghost block" data-access-del="${esc(me)}">${L('Give up edit access')}</button>`;
-  if (mine?.status === 'pending') return h + `<p class="hint">⏳ ${L('Request sent, waiting for the owner to approve.')}</p><button class="btn ghost block" data-access-del="${esc(me)}">${L('Cancel request')}</button>`;
-  let nm = ''; try { nm = localStorage.getItem(ME_KEY) || ''; } catch {}
-  return h + `<p class="hint">🔒 ${L('View only. Ask the owner for permission to edit the route.')}</p><div class="row"><input class="input grow" id="accessName" maxlength="60" placeholder="${esc(L('Your name'))}" value="${esc(nm)}" autocomplete="off"><button class="btn" id="reqAccessBtn">${L('Request edit access')}</button></div>`;
+  if (mine?.status === 'editor') return h + `<p class="hint">✅ ${L('You can edit the route, My Maps and departure times.')}</p>`;
+  h += `<p class="hint">🔒 ${L('View only. The owner decides who can edit the route.')}</p>`;
+  if (mine) return h + `<p class="hint">${L('You are registered as {0}.', esc(mine.name))}</p>`;
+  return h + `<button class="btn block" id="chooseNameBtn">${L('Choose my name')}</button>`;
 }
 
 function renderSyncSheet() {
@@ -2619,21 +2763,53 @@ async function claimOwnership(t) {
     toast('You are now the owner of this trip');
   } catch { toast('Could not claim ownership'); }
 }
-async function requestAccess(t) {
+/* Every device that opens a shared trip tells the owner who it is (once), so the owner can grant editing by name. */
+let whoBusy = '', accessSyncedCode = '';
+async function registerSelf(t, name, silent) {
   const me = myUid();
-  if (!fb || !t.code || !me) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
-  const name = ($('accessName')?.value || '').trim().slice(0, 60);
-  if (!name) { toast('Enter your name first'); $('accessName')?.focus(); return; }
-  try { if (!localStorage.getItem(ME_KEY)) localStorage.setItem(ME_KEY, name); } catch {}
-  try { await fb.setDoc(accessRef(t, me), {name, status: 'pending', created: Date.now()}); toast('Request sent'); }
-  catch { toast('Could not send the request'); }
+  if (!fb || !t.code || !me || !name) return;
+  whoBusy = t.code;
+  try { localStorage.setItem(ME_KEY, name); } catch {}
+  try { await fb.setDoc(accessRef(t, me), {name, status: 'viewer', created: Date.now()}); if (!silent) toast('Name saved'); }
+  catch { whoBusy = ''; }
 }
-async function answerAccess(t, uid, approve) {
-  if (!fb || !t.code) return;
+function openWhoSheet() {
+  const t = trip();
+  $('mePills').innerHTML = t.members.map(m => pill('radio', 'meName', m.name, esc(m.name), false)).join('');
+  $('meOther').value = '';
+  $('meSheet').showModal();
+}
+function onAccessSnap(snap, code) {
+  if (!snap.metadata.fromCache) accessSyncedCode = code;
+  refreshSyncSheet();
+  maybePromptWho();
+}
+function maybePromptWho() {
+  const t = trip();
+  if (!fb || !t.code || accessSyncedCode !== t.code || !t.ownerUid || isOwnerOf(t) || !myUid() || myAccess(t) || whoBusy === t.code) return;
+  try { if (sessionStorage.getItem('ride-ledger-who-skip')) return; } catch {}
+  let me = ''; try { me = localStorage.getItem(ME_KEY) || ''; } catch {}
+  if (me) { registerSelf(t, me, true); return; }
+  if (document.querySelector('dialog[open]')) return;
+  openWhoSheet();
+}
+$('meForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = ($('meOther').value.trim() || document.querySelector('#mePills input:checked')?.value || '').slice(0, 60);
+  if (!name) { toast('Enter your name first'); return; }
+  $('meSheet').close();
+  registerSelf(trip(), name, false);
+});
+$('meLater').addEventListener('click', () => {
+  try { sessionStorage.setItem('ride-ledger-who-skip', '1'); } catch {}
+  $('meSheet').close();
+});
+async function setAccessLevel(t, uid, editor) {
   const a = (t.access || []).find(x => x.id === uid);
+  if (!fb || !t.code || !a) return;
   try {
-    if (approve && a) { await fb.setDoc(accessRef(t, uid), {name: a.name, status: 'editor', created: a.created || Date.now()}); toast('Editor added'); }
-    else { await fb.deleteDoc(accessRef(t, uid)); toast('Access removed'); }
+    await fb.setDoc(accessRef(t, uid), {name: a.name, status: editor ? 'editor' : 'viewer', created: a.created || Date.now()});
+    toast(editor ? L('Editing allowed for {0}', a.name) : L('Editing removed for {0}', a.name));
   } catch { toast('Could not update access'); }
 }
 
@@ -2688,6 +2864,11 @@ function openMemberSheet(id) {
   $('memSeatHint').textContent = L('This rider has a pillion, so they must ride their own bike.');
   $('memberSheet').showModal();
 }
+
+$('memEditBike').addEventListener('input', () => {
+  const first = document.querySelector('#memSeatPills label:first-child span');
+  if (first) { const v = $('memEditBike').value.trim().slice(0, 80); first.textContent = v ? L('Own bike ({0})', v) : L('Own bike (rider)'); }
+});
 
 $('memberEditForm').addEventListener('submit', ev => {
   ev.preventDefault();
@@ -2937,7 +3118,7 @@ document.addEventListener('click', async e => {
     '[data-toggle-stop],[data-edit-stop],[data-toggle-gear],[data-cycle-gear],[data-del-gear],' +
     '[data-edit-member],[data-add-pillion],[data-edit-room],[data-autopair],[data-set-fund],[data-del-budget],' +
     '#shareBtn,#shareFullPlanBtn,#sharePlanBtn,#enableCloudBtn,#shareLinkBtn,#copyCodeBtn,#unlinkCloudBtn,' +
-    '[data-day-start],[data-access-ok],[data-access-del],#claimOwnerBtn,#reqAccessBtn,' +
+    '[data-day-start],[data-access-ok],[data-access-del],[data-lineup-up],[data-lineup-down],#shareLineupBtn,#claimOwnerBtn,#chooseNameBtn,' +
     '#addFirstStopBtn,#adhocStopBtn,#openSyncBtn,#alertPermBtn,#presetGearBtn,#addRoomBtn,#collectAllFundBtn'
   );
   if (!el) return;
@@ -2957,10 +3138,13 @@ document.addEventListener('click', async e => {
   }
   else if (el.dataset.editStop) { if (canEditRoute(t)) openStopSheet(el.dataset.editStop); else toast(NO_EDIT_MSG); }
   else if (el.dataset.dayStart) openDaySheet(+el.dataset.dayStart);
+  else if (el.dataset.lineupUp) moveLineup(el.dataset.lineupUp, -1);
+  else if (el.dataset.lineupDown) moveLineup(el.dataset.lineupDown, 1);
+  else if (el.id === 'shareLineupBtn') shareText(lineupText(t));
   else if (el.id === 'claimOwnerBtn') claimOwnership(t);
-  else if (el.id === 'reqAccessBtn') requestAccess(t);
-  else if (el.dataset.accessOk) answerAccess(t, el.dataset.accessOk, true);
-  else if (el.dataset.accessDel) answerAccess(t, el.dataset.accessDel, false);
+  else if (el.id === 'chooseNameBtn') openWhoSheet();
+  else if (el.dataset.accessOk) setAccessLevel(t, el.dataset.accessOk, true);
+  else if (el.dataset.accessDel) setAccessLevel(t, el.dataset.accessDel, false);
   else if (el.dataset.toggleStop) {
     const s = t.stops.find(x => x.id === el.dataset.toggleStop);
     if (s) {

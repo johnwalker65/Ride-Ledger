@@ -84,7 +84,7 @@ service cloud.firestore {
     // Strict schema validator for /trips/{tripId}/members/{memberId} (create and update).
     function isValidMember(data) {
       return data.keys().hasAll(['name', 'created'])
-        && data.keys().hasOnly(['name', 'created', 'role', 'bike', 'phone', 'fundPaid', 'pillionOf'])
+        && data.keys().hasOnly(['name', 'created', 'role', 'bike', 'phone', 'fundPaid', 'pillionOf', 'pos'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 60
@@ -93,6 +93,7 @@ service cloud.firestore {
         && (!('bike' in data) || (data.bike is string && data.bike.size() <= 80))
         && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
         && (!('pillionOf' in data) || (data.pillionOf is string && data.pillionOf.size() <= 40))
+        && (!('pos' in data) || ((data.pos is int || data.pos is float) && data.pos >= 1 && data.pos <= 999))
         && (!('fundPaid' in data) || (
           (data.fundPaid is int || data.fundPaid is float)
           && data.fundPaid >= 0
@@ -171,7 +172,7 @@ service cloud.firestore {
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 60
-        && (data.status == 'pending' || data.status == 'editor')
+        && (data.status == 'viewer' || data.status == 'editor' || data.status == 'pending')
         && isValidTimestampNum(data.created);
     }
 
@@ -249,13 +250,13 @@ service cloud.firestore {
 
       match /access/{uid} {
         allow get, list: if validTripId(tripId);
-        // Anyone signed in may ask for edit access for themselves (always as 'pending').
+        // Anyone signed in may register themselves by name, always as a plain viewer.
         allow create: if validTripId(tripId)
           && signedIn()
           && request.auth.uid == uid
           && isValidAccess(request.resource.data)
-          && request.resource.data.status == 'pending';
-        // Only the owner approves; a person may withdraw their own entry.
+          && request.resource.data.status == 'viewer';
+        // Only the owner can grant or remove editing; a person may delete their own entry.
         allow update: if validTripId(tripId)
           && isOwner(tripId)
           && isValidAccess(request.resource.data);

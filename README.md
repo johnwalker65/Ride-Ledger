@@ -26,11 +26,16 @@ Link chạy trực tiếp: https://johnwalker65.github.io/tour-fee-cal/
 - **Giao diện sáng** kiểu biker phiêu lưu: nền giấy cát, đường đèo ở đầu trang, màu cam hoàng hôn và xanh rừng, font Barlow Condensed cho tiêu đề và số tiền.
 - **Người ngồi sau (Pillion):** ở tab Đội xe, chọn ô *Chỗ ngồi* khi thêm người, hoặc bấm nút **+ Ngồi sau** trên thẻ của rider. Người ngồi sau được ghép với rider, tính là một thành viên của đoàn (chia tiền, xếp phòng, quỹ đoàn như bình thường). Mỗi xe tối đa một người ngồi sau; xoá rider thì người ngồi sau tự thành rider riêng. Cần deploy lại `firestore.rules` để sổ chung đồng bộ trường `pillionOf`.
 
+## Đội hình & tên xe (v6.6)
+
+- Ngay trong tab **Crew**: xếp thứ tự chạy từ đầu đoàn (nút ▲ ▼), vị trí 1 là đầu đoàn, xe cuối là chốt đoàn. Chọn vai ngay trên từng dòng: chọn **Lead dẫn đoàn** thì tự lên đầu, chọn **Chốt đoàn** thì tự xuống cuối, mỗi vai chỉ một người. Có nút chia sẻ đội hình vào nhóm chat, nút gọi và nút thêm người ngồi sau ngay trên từng dòng.
+- Chỉ chủ hành trình và người được cấp quyền mới đổi đội hình (chặn trong app, chưa chặn ở Firestore). 
+- Lựa chọn chỗ ngồi hiện tên xe thay cho chữ rider: **Tự lái xe (CB500X)**, **Ngồi sau Tí (CB500X)**. Điền tên xe ở hồ sơ thành viên. **Cần deploy lại `firestore.rules`** (thêm trường `pos`).
 ## Giờ xuất phát & phân quyền (v6.5)
 
 - Đầu mỗi ngày trong tab Route có dòng **Xuất phát**: bấm **Đặt giờ xuất phát**, tick **Thông báo cho cả đoàn** để mọi máy đang mở app nhận banner, tuỳ chọn gửi luôn vào nhóm chat.
 - **Chỉ chủ hành trình và người được cấp quyền** mới sửa lộ trình, nhập My Maps, đổi ngày bắt đầu và đặt giờ xuất phát. Thành viên khác vẫn tick hoàn thành điểm dừng và báo điểm phát sinh.
-- Người tạo mã hành trình tự thành chủ. Hành trình cũ chưa có chủ: mở **Mã hành trình** rồi bấm **Tôi là người tạo, nhận quyền chủ**. Thành viên bấm **Xin quyền sửa**, chủ duyệt trong cùng màn hình.
+- Người tạo mã hành trình tự thành chủ. Hành trình cũ chưa có chủ: mở **Mã hành trình** rồi bấm **Tôi là người tạo, nhận quyền chủ**. Lần đầu mở hành trình chung, mỗi thành viên chọn tên của mình một lần; chủ vào **Mã hành trình** > **Quyền chỉnh lộ trình** và bấm **Cấp quyền sửa** cho ai tuỳ ý.
 - Phân quyền được chặn ở `firestore.rules` bằng đăng nhập ẩn danh Firebase. **Phải bật Authentication > Sign-in method > Anonymous** trong Firebase Console và deploy lại rules. Danh tính nằm trong trình duyệt của máy: xoá dữ liệu trình duyệt hoặc gỡ app cài trên màn hình chính sẽ mất quyền chủ.
 ## Điểm phát sinh (v6.4)
 
