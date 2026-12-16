@@ -786,6 +786,15 @@
   .join-card{background:linear-gradient(150deg,#EFE7F5,#FBF7F2);border:1px solid #DDD0E8}
   .join-card div{color:#4A2F69}
   .input:focus{box-shadow:0 0 0 4px rgba(238,106,28,.16)}
+  .install-hero{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .install-icon{width:58px;height:58px;border-radius:16px;flex:0 0 auto;box-shadow:0 6px 16px rgba(43,42,90,.22)}
+  .install-perks{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 13px;margin-bottom:14px;font-size:13px}
+  .install-perk{display:flex;align-items:center;gap:9px;padding:5px 0}
+  .install-perk + .install-perk{border-top:1px solid var(--line2)}
+  .install-perk svg{width:18px;height:18px;color:var(--brand);flex:0 0 auto}
+  .install-steps{background:linear-gradient(150deg,#EFE7F5,#FBF7F2);border:1.5px solid #DDD0E8;border-radius:16px;padding:13px 14px;margin-bottom:14px;font-size:14px}
+  .install-step{display:flex;align-items:center;gap:10px;padding:6px 0;font-weight:500}
+  .install-step svg{width:22px;height:22px;color:var(--forest);flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -1190,6 +1199,16 @@
     </div>
     <div class="brand-foot"><img src="icons/logo-full.png" alt="The Nomad Republic" loading="lazy"></div>
   </div>
+</dialog>
+
+<!-- Mobile Install App Prompt sheet -->
+<dialog class="sheet" id="installSheet" aria-labelledby="installSheetTitle">
+  <div class="sheet-head">
+    <h2 id="installSheetTitle">Install app to Home Screen?</h2>
+    <button type="button" class="icon-btn" id="installCloseBtn" aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body" id="installBody"></div>
 </dialog>
 
 <input type="file" id="kmlFile" multiple hidden>
@@ -1703,7 +1722,22 @@ const VI = {
 "Trip code": "Mã hành trình",
 "Create trip code": "Tạo mã hành trình",
  "Spent · {0}% budget": "Đã chi · {0}% dự trù",
- "{0} file(s) could not be read and will be skipped.": "{0} file không đọc được và sẽ bị bỏ qua."
+ "{0} file(s) could not be read and will be skipped.": "{0} file không đọc được và sẽ bị bỏ qua.",
+ "Install app to Home Screen?": "Cài app ra màn hình chính?",
+ "Open full-screen like a native app and keep your route & expenses working offline on mountain passes.": "Mở toàn màn hình như app thật, xem lộ trình & ghi chi tiêu mượt cả khi mất sóng trên đèo.",
+ "Full-screen, one-tap launch from Home Screen": "Mở nhanh 1 chạm từ màn hình chính, không vướng thanh trình duyệt",
+ "Works offline when you lose signal on the road": "Mất sóng 4G trên đèo vẫn xem lộ trình và ghi chi tiêu được",
+ "Add to Home Screen": "Thêm vào màn hình chính",
+ "App added to your home screen!": "Đã thêm app vào màn hình chính!",
+ "You opened this link inside a chat app (Zalo / Messenger). Open it in Chrome or Safari to add it to your Home Screen.": "Bạn đang mở link trong ứng dụng chat (Zalo / Messenger). Hãy mở bằng Chrome hoặc Safari để thêm vào màn hình chính.",
+ "Open in Chrome": "Mở bằng Chrome",
+ "Copy link to open in Safari": "Sao chép link để mở bằng Safari",
+ "Tap the ⋯ menu at the top corner and choose Open in browser / Safari.": "Bấm menu ⋯ ở góc trên cùng rồi chọn Mở bằng trình duyệt / Safari.",
+ "2 quick taps on iPhone / iPad:": "2 bước nhanh trên iPhone / iPad:",
+ "1. Tap Safari's Share button at the bottom (or top) bar.": "1. Bấm nút Chia sẻ của Safari ở thanh dưới (hoặc góc trên).",
+ "2. Scroll down and tap \"Add to Home Screen\", then tap Add.": "2. Kéo xuống chọn \"Thêm vào MH chính\" (Add to Home Screen) rồi bấm Thêm.",
+ "Tip: Trip code {0} has been copied so you can paste it right after opening the icon.": "Mẹo: Đã sao chép sẵn mã hành trình {0} để bạn dán ngay khi mở biểu tượng app.",
+ "Tap your browser's ⋮ menu and choose \"Add to Home screen\" or \"Install app\".": "Bấm menu ⋮ của trình duyệt rồi chọn \"Thêm vào màn hình chính\" hoặc \"Cài đặt ứng dụng\"."
 };
 let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'vi' ? 'vi' : 'en'; } catch { return 'en'; } })();
 const L = (en, ...args) => {
@@ -1924,6 +1958,7 @@ function updateSyncPill() {
     lbl.textContent = t.code;
   }
   if ($('syncSheet').open) renderSyncSheet();
+  if ($('installSheet').open) renderInstallSheet();
 }
 
 function stopSync() {
@@ -4047,15 +4082,197 @@ $('importFile').addEventListener('change', async e => {
   } catch { toast("That file is not in this app's format"); }
 });
 
-/* ---------- Install (PWA) ---------- */
+/* ---------- Install (PWA & Mobile Home Screen Prompt) ---------- */
+const INSTALL_SNOOZE_KEY = 'ride-ledger-install-snooze';
+const INSTALL_DONE_KEY = 'ride-ledger-installed';
+const INSTALL_SNOOZE_MS = 3 * 24 * 60 * 60 * 1000; // 3 days when user taps "Later"
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').hidden = false; });
-$('installBtn').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').hidden = true;
+let installGuideMode = false;
+let installAutoTimer = null;
+
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ua = navigator.userAgent || '';
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua));
+const isAndroid = /android/i.test(ua);
+const isMobile = isIOS || isAndroid || /mobile/i.test(ua) || (matchMedia('(pointer: coarse)').matches && window.innerWidth <= 900);
+const isInAppWebView = /zalo|fban|fbav|instagram|line\/|tiktok/i.test(ua);
+
+function snoozeInstallPrompt() {
+  try { localStorage.setItem(INSTALL_SNOOZE_KEY, String(Date.now() + INSTALL_SNOOZE_MS)); } catch {}
+}
+
+function canAutoPromptInstall() {
+  if (standalone || !isMobile || location.protocol === 'file:') return false;
+  try {
+    if (localStorage.getItem(INSTALL_DONE_KEY) === '1') return false;
+    if (Date.now() < Number(localStorage.getItem(INSTALL_SNOOZE_KEY) || 0)) return false;
+  } catch {}
+  return true;
+}
+
+function renderInstallSheet() {
+  $('installSheetTitle').textContent = L('Install app to Home Screen?');
+  const t = trip();
+  const shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>';
+  const plusBoxIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+  const heroHtml = `
+    <div class="install-hero">
+      <img class="install-icon" src="icons/icon-192.png" alt="Ride Ledger" width="58" height="58">
+      <div>
+        <strong style="font-size:16px;display:block">The Nomad Republic</strong>
+        <span class="muted">${esc(L('Open full-screen like a native app and keep your route & expenses working offline on mountain passes.'))}</span>
+      </div>
+    </div>`;
+
+  if (installGuideMode) {
+    if (isInAppWebView) {
+      const cleanHref = location.href.replace(/^https?:\/\//i, '');
+      const chromeIntent = `intent://${cleanHref}#Intent;scheme=https;package=com.android.chrome;end`;
+      $('installBody').innerHTML = heroHtml + `
+        <div class="install-steps">
+          <div style="margin-bottom:8px;font-weight:600">${esc(L('You opened this link inside a chat app (Zalo / Messenger). Open it in Chrome or Safari to add it to your Home Screen.'))}</div>
+          <div class="hint">${esc(L('Tap the ⋯ menu at the top corner and choose Open in browser / Safari.'))}</div>
+        </div>
+        <div class="stack">
+          ${isAndroid
+            ? `<a class="btn block" href="${esc(chromeIntent)}" style="text-align:center;display:block">${esc(L('Open in Chrome'))}</a>`
+            : `<button class="btn block" type="button" id="installCopyUrlBtn">${esc(L('Copy link to open in Safari'))}</button>`}
+          <button class="btn ghost block" type="button" id="installLaterBtn">${esc(L('Later'))}</button>
+        </div>`;
+      return;
+    }
+    if (isIOS) {
+      $('installBody').innerHTML = heroHtml + `
+        <div class="install-steps">
+          <div style="font-weight:700;margin-bottom:6px">${esc(L('2 quick taps on iPhone / iPad:'))}</div>
+          <div class="install-step">${shareIcon}<span>${esc(L("1. Tap Safari's Share button at the bottom (or top) bar."))}</span></div>
+          <div class="install-step">${plusBoxIcon}<span>${esc(L('2. Scroll down and tap "Add to Home Screen", then tap Add.'))}</span></div>
+          ${t?.code ? `<div class="hint" style="margin-top:8px">${esc(L('Tip: Trip code {0} has been copied so you can paste it right after opening the icon.', t.code))}</div>` : ''}
+        </div>
+        <div class="stack">
+          <button class="btn block" type="button" id="installGotItBtn">${esc(L('Got it'))}</button>
+        </div>`;
+      return;
+    }
+    $('installBody').innerHTML = heroHtml + `
+      <div class="install-steps">
+        <div class="install-step">${plusBoxIcon}<span>${esc(L('Tap your browser\'s ⋮ menu and choose "Add to Home screen" or "Install app".'))}</span></div>
+      </div>
+      <div class="stack">
+        <button class="btn block" type="button" id="installGotItBtn">${esc(L('Got it'))}</button>
+      </div>`;
+    return;
+  }
+
+  $('installBody').innerHTML = heroHtml + `
+    <div class="install-perks">
+      <div class="install-perk">${plusBoxIcon}<span>${esc(L('Full-screen, one-tap launch from Home Screen'))}</span></div>
+      <div class="install-perk">${ICONS.road}<span>${esc(L('Works offline when you lose signal on the road'))}</span></div>
+    </div>
+    <div class="stack">
+      <button class="btn block" type="button" id="installAcceptBtn">${esc(L('Add to Home Screen'))}</button>
+      <button class="btn ghost block" type="button" id="installLaterBtn">${esc(L('Later'))}</button>
+    </div>`;
+}
+
+function openInstallSheet(guideOnly = false) {
+  if (standalone) return;
+  installGuideMode = guideOnly;
+  renderInstallSheet();
+  if (!$('installSheet').open) $('installSheet').showModal();
+}
+
+function scheduleAutoInstallPrompt(delay = 1400) {
+  if (!canAutoPromptInstall()) return;
+  clearTimeout(installAutoTimer);
+  installAutoTimer = setTimeout(() => {
+    if (!canAutoPromptInstall() || $('installSheet').open) return;
+    // If joining a shared trip via ?cung= link, let #meSheet finish first
+    if (typeof pendingJoinCode === 'string' && pendingJoinCode) {
+      scheduleAutoInstallPrompt(1200);
+      return;
+    }
+    const openDlg = document.querySelector('dialog[open]');
+    if (openDlg) {
+      openDlg.addEventListener('close', () => scheduleAutoInstallPrompt(600), {once: true});
+      return;
+    }
+    openInstallSheet(false);
+  }, delay);
+}
+
+async function triggerInstallAction() {
+  if (deferredPrompt) {
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice?.outcome === 'accepted') {
+      try { localStorage.setItem(INSTALL_DONE_KEY, '1'); } catch {}
+      $('installBtn').hidden = true;
+      if ($('installSheet').open) $('installSheet').close();
+      toast('App added to your home screen!');
+    } else {
+      snoozeInstallPrompt();
+      if ($('installSheet').open) $('installSheet').close();
+    }
+    return;
+  }
+  if (isIOS && trip()?.code) {
+    try { await navigator.clipboard.writeText(trip().code); } catch {}
+  }
+  installGuideMode = true;
+  renderInstallSheet();
+  if (!$('installSheet').open) $('installSheet').showModal();
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!standalone) $('installBtn').hidden = false;
+  scheduleAutoInstallPrompt(500);
 });
-const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('iosHint').hidden = false;
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  try { localStorage.setItem(INSTALL_DONE_KEY, '1'); } catch {}
+  $('installBtn').hidden = true;
+  if ($('installSheet').open) $('installSheet').close();
+  toast('App added to your home screen!');
+});
+
+$('installBtn').addEventListener('click', () => {
+  if ($('tripSheet').open) $('tripSheet').close();
+  triggerInstallAction();
+});
+
+$('installCloseBtn').addEventListener('click', () => {
+  snoozeInstallPrompt();
+  $('installSheet').close();
+});
+$('installSheet').addEventListener('cancel', () => snoozeInstallPrompt());
+$('installSheet').addEventListener('close', () => { if (typeof maybePromptWho === 'function') maybePromptWho(); });
+$('installSheet').addEventListener('click', e => {
+  if (e.target === $('installSheet')) snoozeInstallPrompt();
+  const btn = e.target.closest('#installAcceptBtn,#installLaterBtn,#installGotItBtn,#installCopyUrlBtn');
+  if (!btn) return;
+  if (btn.id === 'installAcceptBtn') triggerInstallAction();
+  else if (btn.id === 'installLaterBtn' || btn.id === 'installGotItBtn') {
+    snoozeInstallPrompt();
+    $('installSheet').close();
+  } else if (btn.id === 'installCopyUrlBtn') {
+    navigator.clipboard?.writeText(location.href).then(
+      () => toast('Copied, paste it into your group chat'),
+      () => askText(L('Copy this text:'), location.href)
+    );
+  }
+});
+
+if (!standalone && isMobile) {
+  $('installBtn').hidden = false;
+  if (isIOS) $('iosHint').hidden = false;
+  scheduleAutoInstallPrompt(1600);
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
 
 
@@ -4227,7 +4444,7 @@ document.addEventListener('click', e => { if (e.target.closest('#importKmlBtn'))
 /* ---------- Language switch (EN / VI) ---------- */
 const STATIC_SKIP = '#tripTitle,#syncLabel,#gaugeRouteLbl,#gaugeRouteVal,#gaugeTotalLbl,#gaugeTotal,#gaugePerLbl,#gaugePer,#amountPreview,#deleteTripBtn,' +
   '#daySheetTitle,#dayHint,#stopSheetTitle,#stopSave,#expSheetTitle,#expSave,#roomSheetTitle,#syncBody,#tripList,#memberList,#catPills,#payerPills,#splitPills,' +
-  '#importSummary,#welcomeTitle,#meSheetTitle,#joinName,#joinCounts,#mePills,#meSeat,#meJoinBtn,#meLater,#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast';
+  '#importSummary,#welcomeTitle,#meSheetTitle,#joinName,#joinCounts,#mePills,#meSeat,#meJoinBtn,#meLater,#stopKindPills,#memRolePills,#memRoleHint,#roomMemberPills,#memSeatPills,#memSeatHint,#memberSeat,#langBtn,#fab,#toast,#installSheetTitle,#installBody';
 function applyStaticLang() {
   document.documentElement.lang = lang;
   document.title = L('Ride Ledger - Biker Trip Planner & Expense Splitter');
@@ -4266,6 +4483,7 @@ function setLang(next) {
   applyStaticLang();
   render(true);
   if ($('syncSheet').open) renderSyncSheet();
+  if ($('installSheet').open) renderInstallSheet();
 }
 $('langBtn').addEventListener('click', () => setLang(lang === 'vi' ? 'en' : 'vi'));
 $('welcomeLang').addEventListener('click', () => setLang(lang === 'vi' ? 'en' : 'vi'));
