@@ -1219,6 +1219,15 @@
 const LANG_KEY = 'ride-ledger-lang';
 const DEFAULT_TRIP = 'Nomad Republic';
 const VI = {
+"Turn on notifications": "Bật thông báo",
+"Turn off notifications": "Tắt thông báo",
+"Notifications are on for this trip": "Đã bật thông báo cho hành trình này",
+"Notifications are off for this trip": "Đã tắt thông báo cho hành trình này",
+"On iPhone, add the app to your Home Screen first, open it from there, then turn on notifications": "Trên iPhone: thêm app ra Màn hình chính, mở app từ đó rồi mới bật thông báo được",
+"This browser does not support notifications": "Trình duyệt này không hỗ trợ thông báo",
+"Join the trip with your name first": "Hãy tham gia hành trình bằng tên của bạn trước",
+"Notifications are blocked in your browser settings": "Thông báo đang bị chặn trong cài đặt trình duyệt",
+"Could not turn on notifications. Check your connection and try again.": "Chưa bật được thông báo. Kiểm tra mạng rồi thử lại.",
 "Import route from My Maps": "Nhập lộ trình từ My Maps",
 "Departure date": "Ngày xuất phát",
 "Optional. You can change it later in Route plan.": "Không bắt buộc. Có thể đổi sau trong phần Lộ trình.",
@@ -2211,6 +2220,70 @@ function checkDayAlerts(snap, code) {
   writeSeen(key, seen.concat(fresh.map(idOf)));
   showCrewAlert(fresh.map(d => { const x = d.data(); return {id: idOf(d), kind: 'depart', day: x.day, start: x.start, by: x.by, title: L('Day {0} departure: {1}', x.day, x.start)}; }));
 }
+/* ---------- Web Push (crew notifications while the app is closed) ---------- */
+const VAPID_PUBLIC_KEY = 'BBW_BXTCW_IePA6VqdEm4EYBWwziZtyss7eRga4fjC4bX6NZiTtEvXBTzkoeFD4_W2bvH1m5UKu_H9Tvm2SA5oo';
+const PUSH_KEY = 'ride-ledger-push-';
+const pushOn = code => { try { return !!code && !!localStorage.getItem(PUSH_KEY + code) && Notification.permission === 'granted'; } catch { return false; } };
+let pushBusy = false;
+function pushBtnHtml(t) {
+  if (!t.code) return '';
+  return pushOn(t.code)
+    ? `<button class="btn sm ghost" id="alertPermBtn">🔕 ${L('Turn off notifications')}</button>`
+    : `<button class="btn sm ghost" id="alertPermBtn">🔔 ${L('Turn on notifications')}</button>`;
+}
+function vapidKeyBytes() {
+  return Uint8Array.from(atob(VAPID_PUBLIC_KEY.replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0));
+}
+async function togglePush() {
+  const t = trip(), code = t.code;
+  if (!code || pushBusy) return;
+  const me = myUid();
+  if (pushOn(code)) {
+    try { localStorage.removeItem(PUSH_KEY + code); } catch {}
+    if (fb && me) fb.deleteDoc(fb.doc(fb.db, 'trips', code, 'push', me)).catch(() => {});
+    render(true); toast('Notifications are off for this trip');
+    return;
+  }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    toast(/iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? 'On iPhone, add the app to your Home Screen first, open it from there, then turn on notifications'
+      : 'This browser does not support notifications');
+    return;
+  }
+  if (!fb || !me) { toast('Sign-in for permissions is not ready yet. Check your connection and reopen the app.'); return; }
+  if (!isOwnerOf(t) && !myAccess(t)) { toast('Join the trip with your name first'); openWhoSheet(); return; }
+  pushBusy = true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') { toast('Notifications are blocked in your browser settings'); return; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription()
+      || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: vapidKeyBytes()});
+    const j = sub.toJSON();
+    await fb.setDoc(fb.doc(fb.db, 'trips', code, 'push', me), {endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, lang: lang === 'en' ? 'en' : 'vi', created: Date.now()});
+    try { localStorage.setItem(PUSH_KEY + code, '1'); } catch {}
+    toast('Notifications are on for this trip');
+  } catch { toast('Could not turn on notifications. Check your connection and try again.'); }
+  finally { pushBusy = false; render(true); }
+}
+/* Ask the server to notify the rest of the crew. Call only after the event is stored on the server. */
+async function notifyCrew(code, kind, id) {
+  try {
+    const user = fb?.auth?.currentUser;
+    if (!user) return;
+    await fetch('/api/notify', {
+      method: 'POST',
+      headers: {'content-type': 'application/json', authorization: 'Bearer ' + await user.getIdToken()},
+      body: JSON.stringify({code, kind, id: String(id)})
+    });
+  } catch {}
+}
+navigator.serviceWorker?.addEventListener('message', e => {
+  if (e.data?.type !== 'open-trip') return;
+  const target = state.trips.find(x => x.code && x.code === e.data.code);
+  if (!target) return;
+  if (state.currentId !== target.id) { location.href = '?c=' + target.code; return; }
+  go('route');
+});
 function pushNotify(title, body) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const opts = {body, icon: 'icons/icon-192.png', tag: 'unplanned-stop'};
@@ -2533,7 +2606,7 @@ function renderRouteView(t, totalKm, doneStops) {
       <div class="route-actions">
         ${t.code ? '' : `<button class="btn sm" id="openSyncBtn">🔗 ${L('Create trip code')}</button>`}
         <button class="btn sm" id="adhocStopBtn">🚧 ${L('Unplanned stop')}</button>
-        ${t.code && 'Notification' in window && Notification.permission === 'default' ? `<button class="btn sm ghost" id="alertPermBtn">🔔 ${L('Turn on crew alerts')}</button>` : ''}
+        ${pushBtnHtml(t)}
       </div>
       ${t.code && !canEditRoute(t) ? `<div class="viewer-note">🔒 <span>${L('View only. The owner decides who can edit the route.')}</span></div>` : ''}
     </div>`;
@@ -3196,7 +3269,10 @@ $('stopForm').addEventListener('submit', ev => {
   }
   $('stopSheet').close(); render(true);
   toast(isNewAdhoc ? 'Unplanned stop added, crew alerted' : editingStopId ? 'Route updated' : 'Added to the route');
-  if (fb && t.code && obj) fb.setDoc(fb.doc(fb.db, 'trips', t.code, 'stops', obj.id), cleanStopDoc(obj));
+  if (fb && t.code && obj) {
+    const code = t.code, sent = fb.setDoc(fb.doc(fb.db, 'trips', code, 'stops', obj.id), cleanStopDoc(obj));
+    if (isNewAdhoc) Promise.resolve(sent).then(() => notifyCrew(code, 'adhoc', obj.id), () => {});
+  }
   if (isNewAdhoc) {
     if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(() => render(true)).catch(() => {});
     if ($('stopShare').checked) shareText(adhocMessage(t, obj));
@@ -3239,7 +3315,10 @@ $('dayForm').addEventListener('submit', ev => {
   toast(!start ? 'Departure time cleared' : notify ? 'Departure time saved, crew alerted' : 'Departure time saved');
   if (fb && t.code) {
     const ref = fb.doc(fb.db, 'trips', t.code, 'days', String(day));
-    if (obj) fb.setDoc(ref, cleanDayDoc(obj)); else fb.deleteDoc(ref);
+    if (obj) {
+      const code = t.code, sent = fb.setDoc(ref, cleanDayDoc(obj));
+      if (notify) Promise.resolve(sent).then(() => notifyCrew(code, 'depart', day), () => {});
+    } else fb.deleteDoc(ref);
   }
   if (notify && $('dayShare').checked) shareText(departMessage(t, day, start));
 });
@@ -3393,6 +3472,7 @@ $('meForm').addEventListener('submit', async ev => {
     render(true);
     toast(L('You joined the trip. Now {0}', crewCountText(t)));
     await batch.commit();
+    notifyCrew(t.code, 'join', me);
   } catch { whoBusy = ''; toast('Could not join the trip'); }
 });
 $('meLater').addEventListener('click', () => {
@@ -3746,9 +3826,7 @@ document.addEventListener('click', async e => {
   else if (el.id === 'addFirstStopBtn') openStopSheet();
   else if (el.id === 'adhocStopBtn') openStopSheet(null, true);
   else if (el.id === 'openSyncBtn') { renderSyncSheet(); $('syncSheet').showModal(); }
-  else if (el.id === 'alertPermBtn') {
-    Notification.requestPermission().then(p => { toast(p === 'granted' ? 'Crew alerts are on' : 'Crew alerts are blocked in your browser settings'); render(true); }).catch(() => {});
-  }
+  else if (el.id === 'alertPermBtn') togglePush();
   else if (el.dataset.editStop) { if (canEditRoute(t)) openStopSheet(el.dataset.editStop); else toast(NO_EDIT_MSG); }
   else if (el.dataset.dayStart) openDaySheet(+el.dataset.dayStart);
   else if (el.dataset.lineupUp) moveLineup(el.dataset.lineupUp, -1);

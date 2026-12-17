@@ -64,3 +64,14 @@ App đã có sẵn code App Check nhưng đang tắt (`APP_CHECK_SITE_KEY` trong
 2. Firebase Console > **App Check** > tab **Apps** > chọn app web > **reCAPTCHA** > dán **Secret key**.
 3. Dán **Site key** vào hằng số `APP_CHECK_SITE_KEY` trong `index.html`, commit và push, đợi Cloudflare triển khai.
 4. Dùng app vài ngày, xem trang App Check thấy phần lớn yêu cầu đã "Verified" thì mới bấm **Enforce** cho **Cloud Firestore** và **Authentication**. Bật enforce quá sớm sẽ chặn những điện thoại chưa cập nhật bản mới.
+
+## Push notifications (v7.9)
+
+Crew members can tap "Turn on notifications" in a shared trip and get a push for unplanned stops,
+departure times and new people joining, even with the app closed. On iPhone this needs the app
+added to the Home Screen (iOS 16.4+).
+
+- `functions/api/notify.js` is a Cloudflare Pages Function that sends the pushes.
+- It needs one secret in Cloudflare Pages (Settings → Variables and Secrets, Production):
+  `VAPID_PRIVATE_KEY`. The matching public key is in `index.html` and `notify.js`.
+- Subscriptions are stored in `trips/{code}/push/{uid}`; deploy `firestore.rules` before the app.

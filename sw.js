@@ -1,5 +1,5 @@
 // Chốt Cung - service worker: lưu app, font và Firebase SDK để chạy offline trên đèo.
-const VERSION = 'v7.8.0';
+const VERSION = 'v7.9.0';
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = 'runtime-v4';
 const ASSETS = [
@@ -17,6 +17,27 @@ self.addEventListener('activate', e => {
       .then(keys => Promise.all(keys.filter(k => k !== SHELL && k !== RUNTIME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+// Thông báo đẩy từ /api/notify
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json(); } catch {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Ride Ledger', {
+    body: d.body || '', tag: d.tag, icon: 'icons/icon-192.png', data: {url: d.url || '/'}
+  }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || './', self.location.origin);
+  if (url.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(async list => {
+    const w = list[0];
+    if (!w) return self.clients.openWindow(url.href);
+    await w.focus();
+    w.postMessage({type: 'open-trip', code: url.searchParams.get('c') || ''});
+  }));
 });
 
 self.addEventListener('fetch', e => {

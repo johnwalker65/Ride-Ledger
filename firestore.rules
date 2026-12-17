@@ -281,6 +281,34 @@ service cloud.firestore {
           && (request.auth.uid == uid || isOwner(tripId));
       }
 
+      // Web Push subscriptions, one per device (anonymous uid). Only people in the trip can read
+      // them; /api/notify reads them with the caller's token, so this is also its access check.
+      match /push/{uid} {
+        allow get, list: if validTripId(tripId)
+          && signedIn()
+          && (isOwner(tripId)
+            || exists(/databases/$(database)/documents/trips/$(tripId)/access/$(request.auth.uid)));
+        allow create, update: if validTripId(tripId)
+          && signedIn()
+          && request.auth.uid == uid
+          && (isOwner(tripId)
+            || existsAfter(/databases/$(database)/documents/trips/$(tripId)/access/$(request.auth.uid)))
+          && request.resource.data.keys().hasAll(['endpoint', 'p256dh', 'auth', 'lang', 'created'])
+          && request.resource.data.keys().hasOnly(['endpoint', 'p256dh', 'auth', 'lang', 'created'])
+          && request.resource.data.endpoint is string
+          && request.resource.data.endpoint.size() <= 1000
+          && request.resource.data.endpoint.matches('^https://(fcm[.]googleapis[.]com|([a-z0-9-]+[.])*push[.]apple[.]com|([a-z0-9-]+[.])*push[.]services[.]mozilla[.]com|([a-z0-9-]+[.])*notify[.]windows[.]com)/.+$')
+          && request.resource.data.p256dh is string
+          && request.resource.data.p256dh.size() <= 200
+          && request.resource.data.auth is string
+          && request.resource.data.auth.size() <= 100
+          && request.resource.data.lang in ['vi', 'en']
+          && isValidTimestampNum(request.resource.data.created);
+        allow delete: if validTripId(tripId)
+          && signedIn()
+          && (request.auth.uid == uid || isOwner(tripId));
+      }
+
       // Write-only secrets: no client can ever read them, only the rules do.
       match /recovery/{docId} {
         allow read: if false;
